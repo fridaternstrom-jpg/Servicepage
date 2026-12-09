@@ -5,12 +5,17 @@
     --ok-color: rgba(32, 177, 32, 0.71);
     --no-color: rgba(255, 0, 0, 0.73);
     --done-color: rgba(32, 177, 32, 0.4);
+    --gray-accent: #737373;
+}
+
+* {
+    box-sizing: inherit;
 }
 
 body {
     margin: 0;
-   box-sizing: border-box;
-   font-family: "Khula", sans-serif;
+    box-sizing: border-box;
+    font-family: "Funnel Sans", sans-serif;
 }
 
 /* Header */
@@ -29,13 +34,13 @@ header {
 
 header p {
     color: white;
-    font-weight: 600;
+    font-weight: 400;
     margin: 0;
 }
 
 /* Main */
 
-#main-content {
+#form-content {
     display: flex;
     justify-content: center;
     margin: 0 10px 0;
@@ -47,9 +52,9 @@ fieldset {
 }
 
 #log-in {
-font-size: 1.2rem;
-font-weight: 400;
-margin-top: 30px;
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-top: 30px;
 }
 
 #form-inputs {
@@ -65,6 +70,10 @@ margin-top: 30px;
     font-size: 1.4rem;
 }
 
+.log-in-form label {
+    font-weight: 300;
+}
+
 .form-info {
     margin-top: 2px;
     font-size: 0.8rem;
@@ -77,12 +86,151 @@ margin-top: 30px;
     margin-top: 30px;
     background-color: var(--primary-color);
     color: white;
-    padding: 10px 80px 10px 80px;
+    padding: 20px 80px 20px 80px;
     font-size: 1.9rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     align-self: center;
     font-family: "Khula", sans-serif;
     border-radius: 10px;
 }
 
+/* Text och länkar */
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gray-line-section {
+    border-top: var(--gray-accent) solid 1px;
+    border-bottom: var(--gray-accent) solid 1px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    width: calc(100% - 18px);
+}
+
+.info-text-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 15px 0 15px;
+}
+
+.info-header {
+    margin-top: 50px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 1.7rem;
+}
+
+.gray-line-section a {
+    color: black;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    display: block;
+    margin-bottom: 50px;
+}
+
+#gray-bottom {
+    border-top: none;
+    margin-top: 0;
+}
+
+#header-bottom {
+    margin-top: 0;
+}
+
+/* För hjälpknapps-sektionen */
+
+.help-containment {
+    display: flex;
+    align-items: center;
+}
+
+.help-button {
+    background-color: var(--bright-accent);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 300;
+    border-color: var(--gray-accent);
+    margin: 0 auto 50px;
+    cursor: pointer;
+}
+
+.help-button a {
+    color: black;
+    text-decoration: none;
+    padding: 5px 10px;
+}
+
+/* Footern */
+
+.footer-top {
+    background-color: var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+.footer-p {
+    color: white;
+    font-weight: 400;
+    font-size: 1.2rem;
+    margin-top: 40px;
+}
+
+#footer-logo {
+    width: 25%;
+    margin-bottom: 20px;
+}
+
+.footer-bottom {
+    margin: 0;
+    background-color: var(--accent-color);
+    
+}
+
+.footer-content {
+    width: 100%;
+     border-bottom: var(--gray-accent) solid 1px;
+     width: calc(100% - 18px);
+     display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#contact-info {
+    width: 70%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.footer-bottom h3 {
+    padding: 0;
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+}
+
+.footer-bottom p {
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin: 2px;
+    
+}
+
+.footer-bottom a {
+    color: black;
+    font-weight: 300;
+    font-size: 1.1rem;
+}
+
+.last-a {
+    margin-bottom: 10px;
+}
