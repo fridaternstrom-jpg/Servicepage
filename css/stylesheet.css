@@ -57,7 +57,7 @@ margin-top: 30px;
     flex-direction: column;
 }
 
-#log-in-form input {
+.log-in-form input {
     margin-top: 5px;
     border-color: black;
     border-radius: 10px;
@@ -65,7 +65,24 @@ margin-top: 30px;
     font-size: 1.4rem;
 }
 
-forminfo {
-    
+.form-info {
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: gray;
+    align-self: end;
+    margin-right: 10px;
+}
+
+#log-in-button {
+    margin-top: 30px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 80px 10px 80px;
+    font-size: 1.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: center;
+    font-family: "Khula", sans-serif;
+    border-radius: 10px;
 }
 

@@ -17,15 +17,19 @@
 
 <body>
     <div id="main-content">
-        <form id="log-in-form">
+        <form class="log-in-form">
             <fieldset>
                 <legend>
                     <h1 id="log-in">Logga in för att kunna boka färdtjänst</h1>
                 </legend>
                 <div id="form-inputs">
                 <label for="customer-nr">Kundnummer:</label>
-                <input type="text" inputmode="numeric" id="customer-nr" name="customer-nr">
+                <input type="text" inputmode="numeric" id="customer-nr" name="customer-nr" maxlength="6">
                 <p class="form-info">6 siffror</p>
+                <label for="PIN">PIN-kod:</label>
+                <input type="password"  inputmode="numeric" id="PIN" name="PIN" maxlength="4">
+                <p class="form-info">4 siffror</p>
+                <button type="submit" value="Logga in" id="log-in-button">Logga in</button>
             </div>
             </fieldset>
         </form>
