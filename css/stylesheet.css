@@ -1,0 +1,22 @@
+:root {
+    --primary-color: #726DA8;
+    --accent-color: #A0D2DB;
+    --bright-accent: #BEE7E8;
+    --ok-color: rgba(32, 177, 32, 0.71);
+    --no-color: rgba(255, 0, 0, 0.73);
+    --done-color: rgba(32, 177, 32, 0.4);
+}
+
+body {
+    margin: 0;
+   box-sizing: border-box;
+}
+
+header {
+    padding: 40px;
+    background-color: var(--primary-color);
+}
+
+header p {
+    color: white;
+}
