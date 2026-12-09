@@ -191,25 +191,30 @@ fieldset {
 .footer-bottom {
     margin: 0;
     background-color: var(--accent-color);
-    
+padding-bottom: 50px;
 }
 
 .footer-content {
     width: 100%;
-     border-bottom: var(--gray-accent) solid 1px;
-     width: calc(100% - 18px);
-     display: flex;
+    border-bottom: var(--gray-accent) solid 1px;
+    width: calc(100% - 40px);
+    margin: 0 auto;
+    display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 #contact-info {
-    width: 70%;
     margin-top: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0;
+    max-width: 300px;
+}
+
+/* Tillåter inte att webbläsaren bryter raden med text/siffror */
+.no-break {
+    white-space: nowrap;
 }
 
 .footer-bottom h3 {
@@ -222,15 +227,41 @@ fieldset {
     font-weight: 500;
     font-size: 1.1rem;
     margin: 2px;
-    
+    align-self: start;
 }
 
 .footer-bottom a {
     color: black;
     font-weight: 300;
     font-size: 1.1rem;
+    align-self: start;
 }
 
 .last-a {
+    margin-bottom: 15px;
+}
+
+#about-us {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 300px;
+}
+
+#last-footer-content {
+    border-bottom: none;
+}
+
+#social-media {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.media-container {
+    margin-top: 10px;
     margin-bottom: 10px;
 }
