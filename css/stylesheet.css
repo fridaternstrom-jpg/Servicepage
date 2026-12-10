@@ -20,12 +20,12 @@ body {
 
 /* Header */
 
-header {
+#logo-box {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
     padding: 60px 5px 10px;
     background-color: var(--primary-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
 }
 
 #top-logo {
@@ -135,7 +135,9 @@ fieldset {
 
 #gray-bottom {
     border-top: none;
+    border-bottom: none;
     margin-top: 0;
+    margin-bottom: 0;
 }
 
 #header-bottom {
@@ -147,6 +149,9 @@ fieldset {
 .help-containment {
     display: flex;
     align-items: center;
+    border-top: var(--gray-accent) solid 1px;
+    width: calc(100% - 18px);
+    margin: 0 auto;
 }
 
 .help-button {
@@ -156,7 +161,7 @@ fieldset {
     font-size: 1rem;
     font-weight: 300;
     border-color: var(--gray-accent);
-    margin: 0 auto 50px;
+    margin: 60px auto;
     cursor: pointer;
 }
 
@@ -268,6 +273,36 @@ padding-bottom: 50px;
 
 /* Styling specifik för index.html */
 
+#nav-box {
+    background-color: var(--bright-accent);
+    display: flex;
+    justify-content: end;
+}
+
+#hamburger-menu {
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: red;
+}
+
+#hamburger-menu:hover {
+    background-color: yellow;
+}
+
+.menu {
+    display: none;
+}
+
+.menu.open {
+display: flex;
+    justify-content: space-between;
+}
+
+
 #menu-containment {
     border: solid var(--gray-accent) 1px;
     border-radius: 10px;
@@ -275,27 +310,56 @@ padding-bottom: 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 20px;
+    padding-bottom: 40px;
 }
 
 #menu-containment h1 {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: 500;
-    margin-left: 30px;
+    margin-left: 20%;
     align-self: start;
+    margin-bottom: 0;
 }
 
 .big-button {
-    margin-left: 20px;
-    margin-right: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 500;
     background-color: var(--accent-color);
     color: black;
     text-decoration: none;
     border: solid var(--gray-accent) 1px;
-    border-radius: 5px;
-    padding: 5px 80px;
+    border-radius: 10px;
+    padding: 5px 10px 10px;
+   width: calc(100% - 40px);
+   max-width: 350px;
+    height: 100px;
 }
+
+#profile-button-containment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 60px;
+}
+
+.purple-button {
+display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: 500;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border: solid var(--gray-accent) 1px;
+    border-radius: 10px;
+    padding: 5px 20px 10px;
+    width: calc(100% - 60px);
+    max-width: 400px;
+    height: 100px;
+}
+

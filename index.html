@@ -13,8 +13,23 @@
     <title>We-go</title>
 </head>
 <header>
-    <img id="top-logo" src="images/logo.svg">
+    <div id="logo-box">
+        <img id="top-logo" src="images/logo.svg">
     <p>Färdtjänst för Lunds kommun</p>
+</div>
+    <div id="nav-box">
+        <button id="hamburger-menu" aria-label="Öppna menyn">
+                <span>Meny</span>
+                <i class="fa-solid fa-bars fa-xl" id="burger"></i>
+        </button>
+    
+        <nav class="menu">
+        <ul>
+            <li class="nav-li">Start</li>
+            <li class="nav-li">Nåt annat</li>
+        </ul>
+    </nav>
+</div>
 </header>
 
 <body>
@@ -24,16 +39,23 @@
     <i class="fa-solid fa-bus-simple fa-xl" style="color: #000000;"></i>
     <span>Boka resa</span>
 </a>
+<a href="seebooking.html" class="big-button">
+    <i class="fa-solid fa-calendar fa-xl" style="color: #000000;"></i>
+    <span>Se bokade resor</span>
+</a>
+<a href="seebooking.html" class="big-button">
+    <i class="fa-solid fa-circle-xmark fa-xl" style="color: #000000;"></i>
+    <span>Avboka</span>
+</a>
+</div>
+
+<div id="profile-button-containment">
+    <a href="myprofile.html" class="purple-button">
+        <i class="fa-solid fa-user fa-xl" style="color: rgb(255, 255, 255);"></i>
+        <span>Min profil</span>
+    </a>
 </div>
     
-    
-
-
-
-
-
-
-
 <div class="help-containment">
     <button class="help-button"><a href="#">Hjälp</a></button>
 </div>
