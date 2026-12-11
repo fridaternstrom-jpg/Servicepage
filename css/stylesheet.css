@@ -163,12 +163,13 @@ fieldset {
     border-color: var(--gray-accent);
     margin: 60px auto;
     cursor: pointer;
-}
-
-.help-button a {
     color: black;
     text-decoration: none;
     padding: 5px 10px;
+}
+
+.help-button:hover {
+    background-color: var(--primary-color);
 }
 
 /* Footern */
@@ -196,7 +197,7 @@ fieldset {
 .footer-bottom {
     margin: 0;
     background-color: var(--accent-color);
-padding-bottom: 50px;
+    padding-bottom: 50px;
 }
 
 .footer-content {
@@ -222,7 +223,7 @@ padding-bottom: 50px;
     white-space: nowrap;
 }
 
-.footer-bottom h3 {
+.footer-bottom h2 {
     padding: 0;
     margin: 0 0 10px;
     font-size: 1.3rem;
@@ -273,6 +274,7 @@ padding-bottom: 50px;
 
 /* Styling specifik för index.html */
 
+/* Navigering med utfällbar meny för mobil */
 #nav-container {
     display: flex;
     flex-direction: column;
@@ -294,8 +296,33 @@ padding-bottom: 50px;
     background-color: var(--bright-accent);
 }
 
-#close-menu {
+#hamburger-menu:hover {
+    background-color: var(--accent-color);
+    border-radius: 5px;
+}
+
+.hidden {
     display: none;
+}
+
+.close-menu {
+    display: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: var(--bright-accent);
+}
+
+.close-menu:hover {
+    background-color: var(--accent-color);
+    border-radius: 5px;
+}
+
+.close-menu.visible {
+    display: block;
 }
 
 .menu {
@@ -303,7 +330,7 @@ padding-bottom: 50px;
 }
 
 .menu.open {
-display: flex;
+    display: flex;
     justify-content: space-between;
 }
 
@@ -327,6 +354,104 @@ display: flex;
     margin-bottom: 0;
 }
 
+/* Fortsättning navigering, för varje li-element */
+
+.menu ul {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.menu li {
+    list-style: none;
+}
+
+.menu a {
+    color: black;
+    text-decoration: none;
+    padding: 10px 10px 10px 30px;
+    width: 100%;
+}
+
+.li-header {
+    font-size: 1.4rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-li {
+    background-color: var(--accent-color);
+    border-top: var(--gray-accent) solid 1px;
+    display: flex;
+    flex-direction: column;
+}
+
+.li-with-arrow:hover {
+    background-color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.menu-arrow {
+     padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: var(--accent-color);
+}
+
+.menu-arrow:hover {
+    background-color: var(--primary-color);
+}
+
+#start-menu-arrow.hidden {
+    display: none;
+}
+
+#start-menu-close-arrow:hover {
+    background-color: var(--primary-color);
+}
+
+#start-menu-close-arrow.visible {
+    display: block;
+}
+
+.submenu {
+    display: none;
+}
+
+.submenu.open {
+    display: block;
+}
+
+.sub-li {
+    background-color: white;
+    border-top: var(--gray-accent) solid 1px;
+}
+
+.li-sub {
+    font-size: 1.3rem;
+    font-weight: 300;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.li-sub:hover {
+    background-color: var(--bright-accent);
+    text-decoration: underline;
+}
+
+.li-wo-arrow:hover {
+    background-color: #726DA8;
+    text-decoration: underline;
+}
+
+
+
+
+/* Här börjar själva sidan */
 .big-button {
     display: flex;
     flex-direction: column;
@@ -339,8 +464,8 @@ display: flex;
     border: solid var(--gray-accent) 1px;
     border-radius: 10px;
     padding: 5px 10px 10px;
-   width: calc(100% - 40px);
-   max-width: 350px;
+    width: calc(100% - 40px);
+    max-width: 350px;
     height: 100px;
 }
 
@@ -352,7 +477,7 @@ display: flex;
 }
 
 .purple-button {
-display: flex;
+    display: flex;
     flex-direction: column;
     align-items: center;
     font-size: 1.8rem;
@@ -367,4 +492,3 @@ display: flex;
     max-width: 400px;
     height: 100px;
 }
-

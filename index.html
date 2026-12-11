@@ -12,9 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     <title>We-go</title>
 </head>
+
+<body>
 <header>
     <div id="logo-box">
-        <img id="top-logo" src="images/logo.svg">
+        <img id="top-logo" alt="Hem" src="images/logo.svg">
     <p>Färdtjänst för Lunds kommun</p>
 </div>
 <div id="nav-container">
@@ -23,23 +25,50 @@
                 <span>Meny</span>
                 <i class="fa-solid fa-bars fa-xl" id="burger"></i>
         </button>
-    <button id="close-menu" aria-label="Stäng menyn">
+    <button class="close-menu" aria-label="Stäng menyn">
         <span>Stäng</span>
-        <!-- Ikon här -->
+        <i class="fa-solid fa-circle-xmark" style="color: #000000;"></i>
     </button>
     </div>
     
         <nav class="menu">
         <ul>
-            <li class="nav-li">Start</li>
-            <li class="nav-li">Nåt annat</li>
+            <li class="nav-li">
+                <div class="li-header">
+                    <a href="index.html" class="li-with-arrow"> <span>Startmeny</span> </a>
+                    <button id="start-menu-arrow" class="menu-arrow"><i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                </button>
+            <button id="start-menu-close-arrow" class="menu-arrow"><i class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
+            </button>
+            </div>
+                <ul class="submenu">
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
+                </ul>
+            </li>
+            <li class="nav-li li-wo-arrow"><a href="myprofile.html" class="li-header">Min profil</a></li>
+            <li class="nav-li">
+                <div class="li-header">
+                <a href="info.html" class="li-with-arrow"> <span>Information om färdtjänst</span></a>
+                <button id="info-arrow"><i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                </button>
+                <button id="info-close-arrow"><i class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
+            </button>
+            </div>
+        <ul class="submenu">
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
+                </ul>
+        
+        </li>
         </ul>
-    </nav>
-
-</div>
+    </nav></div>
 </header>
 
-<body>
+
+    <main>
 <div id="menu-containment">
 <h1>Menyval</h1>
 <a href="booking.html" class="big-button">
@@ -64,15 +93,15 @@
 </div>
     
 <div class="help-containment">
-    <button class="help-button"><a href="#">Hjälp</a></button>
+    <a href="#" class="help-button">Hjälp</a>
 </div>
-
+</main>
 <footer>
 
 <!-- lila sektion i footern -->
     <div class="footer-top">
     <p class="footer-p">Färdtjänst för Lunds kommun</p>
-    <img src="images/logo.svg" id="footer-logo">
+    <img src="images/logo.svg" alt="Hem" id="footer-logo">
 </div>
 
 <!-- blå sektion i footern -->
@@ -81,7 +110,7 @@
     <div class="footer-content">
     <div id="contact-info">
     <i class="fa-solid fa-envelope fa-xl"></i>
-    <h3>Kontakt</h3>
+    <h2>Kontakt</h2>
     <p>E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a></p>
     <p>Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a></p>
     <a href="#" class="last-a">Lämna synpunkter</a>
@@ -91,7 +120,7 @@
 <div class="footer-content">
     <div id="about-us">
     <i class="fa-solid fa-house fa-xl"></i>
-    <h3>Om oss</h3>
+    <h2>Om oss</h2>
     <a href="#">Tillgänglighetsredogörelse</a>
     <a href="#">Om webbplatsen</a>
     <a href="#" class="last-a">Behandling av personuppgifter</a>
@@ -101,7 +130,7 @@
 <div class="footer-content" id="last-footer-content">
     <div id="social-media">
     <i class="fa-solid fa-heart fa-xl"></i>
-    <h3>Sociala medier</h3>
+    <h2>Sociala medier</h2>
 <div class="media-container">
     <i class="fa-brands fa-square-facebook fa-xl"></i> 
     <a href="#">Facebook</a>
@@ -114,7 +143,7 @@
         <i class="fa-brands fa-youtube fa-xl"></i><a href="#">YouTube</a>
     </div>
 </div>
-
+</div>
 </div>
 </footer>
 </body>
