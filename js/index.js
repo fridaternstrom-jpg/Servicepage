@@ -5,9 +5,12 @@ const menuEl = document.querySelector(".menu");
 const closeMenu = document.querySelector(".close-menu");
 const startMenuArrow = document.querySelector("#start-menu-arrow");
 const startMenuArrowClose = document.querySelector("#start-menu-close-arrow");
-const subMenu = document.querySelector(".submenu");
+const startSubMenu = document.querySelector(".start-submenu");
+const infoSubMenu = document.querySelector(".info-submenu");
+const infoArrow = document.querySelector("#info-arrow");
+const infoCloseArrow = document.querySelector("#info-close-arrow");
 
-hamburgerMenu.addEventListener("click", function() {
+    hamburgerMenu.addEventListener("click", function() {
     menuEl.classList.toggle("open");
     hamburgerMenu.classList.toggle("hidden");
     closeMenu.classList.toggle("visible");
@@ -21,13 +24,26 @@ hamburgerMenu.addEventListener("click", function() {
 });
 
 startMenuArrow.addEventListener("click", function () {
-subMenu.classList.toggle("open");
+startSubMenu.classList.toggle("open");
 startMenuArrow.classList.toggle("hidden");
 startMenuArrowClose.classList.toggle("visible");
 });
 
 startMenuArrowClose.addEventListener("click", function () {
-    subMenu.classList.toggle("open");
+    startSubMenu.classList.toggle("open");
 startMenuArrow.classList.toggle("hidden");
 startMenuArrowClose.classList.toggle("visible");
 });
+
+infoArrow.addEventListener("click", function () {
+    infoSubMenu.classList.toggle("open");
+    infoArrow.classList.toggle("hidden");
+    infoCloseArrow.classList.toggle("visible");
+});
+
+infoCloseArrow.addEventListener("click", function () {
+    infoSubMenu.classList.toggle("open");
+    infoArrow.classList.toggle("hidden");
+    infoCloseArrow.classList.toggle("visible");
+});
+

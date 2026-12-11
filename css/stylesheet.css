@@ -160,7 +160,7 @@ fieldset {
     border-radius: 5px;
     font-size: 1rem;
     font-weight: 300;
-    border-color: var(--gray-accent);
+    border: 1px solid var(--gray-accent);
     margin: 60px auto;
     cursor: pointer;
     color: black;
@@ -393,6 +393,7 @@ fieldset {
     text-decoration: underline;
 }
 
+/* Generellt för menypilar */
 .menu-arrow {
      padding: 10px;
     border-radius: 5px;
@@ -403,26 +404,6 @@ fieldset {
 
 .menu-arrow:hover {
     background-color: var(--primary-color);
-}
-
-#start-menu-arrow.hidden {
-    display: none;
-}
-
-#start-menu-close-arrow:hover {
-    background-color: var(--primary-color);
-}
-
-#start-menu-close-arrow.visible {
-    display: block;
-}
-
-.submenu {
-    display: none;
-}
-
-.submenu.open {
-    display: block;
 }
 
 .sub-li {
@@ -448,6 +429,60 @@ fieldset {
     text-decoration: underline;
 }
 
+.last-li {
+    border-bottom: solid var(--gray-accent) 1px;
+}
+
+/* Specifikt för fliken startmeny */
+
+#start-menu-arrow.hidden {
+    display: none;
+}
+
+#start-menu-close-arrow:hover {
+    background-color: var(--primary-color);
+}
+
+#start-menu-close-arrow {
+    display: none;
+}
+
+#start-menu-close-arrow.visible {
+    display: block;
+}
+
+.start-submenu {
+    display: none;
+}
+
+.start-submenu.open {
+    display: block;
+}
+
+/* För menyfliken Information */
+
+#info-arrow.hidden {
+    display: none;
+}
+
+#info-close-arrow {
+    display: none;
+}
+
+#info-close-arrow.visible {
+    display: block;
+}
+
+.info-submenu {
+    display: none;
+}
+
+.info-submenu.open {
+    display: block;
+}
+
+
+
 
 
 
@@ -467,6 +502,10 @@ fieldset {
     width: calc(100% - 40px);
     max-width: 350px;
     height: 100px;
+}
+
+.big-button:hover {
+    background-color: var(--primary-color);
 }
 
 #profile-button-containment {
@@ -491,4 +530,8 @@ fieldset {
     width: calc(100% - 60px);
     max-width: 400px;
     height: 100px;
+}
+
+.purple-button:hover {
+    background-color: var(--accent-color);
 }
