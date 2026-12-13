@@ -73,3 +73,11 @@ arrivalChoice.addEventListener("click", function () {
    departureCheck.classList.add("check-off");
 arrivalCheck.classList.remove("check-off");
 });
+
+/* För valen av typ av resa */
+
+const typeOfTripArrow = document.querySelector("#check-single-trip");
+
+typeOfTripArrow.addEventListener("click", function () {
+    typeOfTripArrow.classList.toggle("off");
+})

@@ -80,20 +80,16 @@
     <main>
         <form class="booking-form">
             <fieldset>
-                <div id="booking-header">
+                <legend>
                     <i class="fa-solid fa-bus-simple fa-2xl" style="color: #000000;"></i>
-                    <legend>
-                        Boka resa
-                    </legend>
-                </div>
+                    Boka resa
+                </legend>
                 <div class="directions">
                     <label id="from-label" for="from-destination">Från:</label>
-                    <input type="text" id="from-destination" name="from-destination" class="booking-input"
-                        autocomplete="street-address" required>
+                    <input type="text" id="from-destination" name="from-destination" class="booking-input" required>
                     <label id="to-label" for="to-destination">Till:</label><i class="fa-solid fa-up-down fa-2xl switch"
                         style="color: rgb(0, 0, 0);"></i>
-                    <input type="text" id="to-destination" name="to-destination" class="booking-input"
-                        autocomplete="street-address" required>
+                    <input type="text" id="to-destination" name="to-destination" class="booking-input" required>
                 </div>
 
                 <div class="date-time">
@@ -120,12 +116,19 @@
                 <fieldset>
                     <legend>Typ av resa</legend>
                     <div class="type-of-trip-content">
-                    <div class="trip-choice">
-                        <i class="fa-solid fa-circle-check" id="check-single-trip" style="color: rgb(0, 0, 0);"></i>
-                        <p>Enkelresa</p>
-                    </div>
+                        <div class="trip-choice">
+                            <div class="icon-trip">
+                                <i class="fa-solid fa-circle-check" id="check-single-trip"
+                                    style="color: rgb(0, 0, 0);"></i>
+                                <p>Enkelresa</p>
+                            </div>
+                            <button id="type-trip-arrow" class="choice-arrow" type="button"><i
+                                    class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+                        </div>
+                        </div>
                 </fieldset></div>
-            </div>
+</form>
 
 
 
@@ -134,70 +137,60 @@
 
 
 
-
-            </div>
-
-
-
-
-
-
-
-
-            <div class="help-containment">
-                <a href="#" class="help-button">Hjälp</a>
-            </div>
+        <div class="help-containment">
+            <a href="#" class="help-button">Hjälp</a>
+        </div>
     </main>
-    <footer>
+   <footer>
 
-        <!-- lila sektion i footern -->
-        <div class="footer-top">
-            <p class="footer-p">Färdtjänst för Lunds kommun</p>
-            <img src="images/logo.svg" alt="Hem" id="footer-logo">
-        </div>
+<!-- lila sektion i footern -->
+    <div class="footer-top">
+    <p class="footer-p">Färdtjänst för Lunds kommun</p>
+    <img src="images/logo.svg" alt="Hem" id="footer-logo">
+</div>
 
-        <!-- blå sektion i footern -->
-        <div class="footer-bottom">
+<!-- blå sektion i footern -->
+<div class="footer-bottom">
 
-            <div class="footer-content">
-                <div id="contact-info">
-                    <i class="fa-solid fa-envelope fa-xl"></i>
-                    <h2>Kontakt</h2>
-                    <p>E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a></p>
-                    <p>Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a></p>
-                    <a href="#" class="last-a">Lämna synpunkter</a>
-                </div>
-            </div>
+    <div class="footer-content">
+    <div id="contact-info">
+    <i class="fa-solid fa-envelope fa-xl"></i>
+    <p class="footer-headers">Kontakt</p>
+    <p class="footer-text">E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a></p>
+    <p class="footer-text">Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a></p>
+    <a href="#" class="last-a">Lämna synpunkter</a>
+</div>
+</div>
 
-            <div class="footer-content">
-                <div id="about-us">
-                    <i class="fa-solid fa-house fa-xl"></i>
-                    <h2>Om oss</h2>
-                    <a href="#">Tillgänglighetsredogörelse</a>
-                    <a href="#">Om webbplatsen</a>
-                    <a href="#" class="last-a">Behandling av personuppgifter</a>
-                </div>
-            </div>
+<div class="footer-content">
+    <div id="about-us">
+    <i class="fa-solid fa-house fa-xl"></i>
+    <p class="footer-headers">Om oss</p>
+    <a href="#">Tillgänglighetsredogörelse</a>
+    <a href="#">Om webbplatsen</a>
+    <a href="#" class="last-a">Behandling av personuppgifter</a>
+</div>
+</div>
 
-            <div class="footer-content" id="last-footer-content">
-                <div id="social-media">
-                    <i class="fa-solid fa-heart fa-xl"></i>
-                    <h2>Sociala medier</h2>
-                    <div class="media-container">
-                        <i class="fa-brands fa-square-facebook fa-xl"></i>
-                        <a href="#">Facebook</a>
-                    </div>
-                    <div class="media-container">
-                        <i class="fa-brands fa-square-instagram fa-xl"></i>
-                        <a href="#">Instagram</a>
-                    </div>
-                    <div class="media-container">
-                        <i class="fa-brands fa-youtube fa-xl"></i><a href="#">YouTube</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
+<div class="footer-content" id="last-footer-content">
+    <div id="social-media">
+    <i class="fa-solid fa-heart fa-xl"></i>
+     <p class="footer-headers">Sociala medier</p>
+<div class="media-container">
+    <i class="fa-brands fa-square-facebook fa-xl"></i> 
+    <a href="#">Facebook</a>
+   </div>
+   <div class="media-container">
+    <i class="fa-brands fa-square-instagram fa-xl"></i>
+     <a href="#">Instagram</a>
+    </div>
+    <div class="media-container">
+        <i class="fa-brands fa-youtube fa-xl"></i><a href="#">YouTube</a>
+    </div>
+</div>
+</div>
+</div>
+</footer>
 </body>
 
 </html>
