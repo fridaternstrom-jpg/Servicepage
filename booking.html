@@ -105,7 +105,7 @@
                         <p id="departure-p">Avgång</p>
                     </div>
                     <div class="da-box" id="arrival-box">
-                        <i class="fa-solid fa-circle-check check-off" id="check-arrival"
+                        <i class="fa-solid fa-circle-check hidden" id="check-arrival"
                             style="color: rgb(0, 0, 0);"></i>
                         <p id="arrival-p">Ankomst</p>
                     </div>
@@ -116,18 +116,45 @@
                 <fieldset>
                     <legend>Typ av resa</legend>
                     <div class="type-of-trip-content">
-                        <div class="trip-choice">
+                        <div class="trip-choice" id="single-trip">
+
                             <div class="icon-trip">
                                 <i class="fa-solid fa-circle-check" id="check-single-trip"
                                     style="color: rgb(0, 0, 0);"></i>
                                 <p>Enkelresa</p>
                             </div>
-                            <button id="type-trip-arrow" class="choice-arrow" type="button"><i
+
+                            <button id="trip-arrow-down" class="choice-arrow" type="button"><i
                                     class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
                         </div>
+
+                        <div class="trip-choice hidden" id="round-trip">
+                            <div class="icon-trip">
+                                <i class="fa-solid fa-circle-check hidden" id="check-round-trip"
+                                    style="color: rgb(0, 0, 0);"></i>
+                                    <p>Tur och retur</p>
+                            </div>
                         </div>
-                </fieldset></div>
+
+                        <div class="trip-choice hidden" id="recurrent-trip">
+                            <div class="icon-trip">
+                                <i class="fa-solid fa-circle-check hidden" id="check-recurrent-trip"
+                                    style="color: rgb(0, 0, 0);"></i>
+                                    <p>Återkommande</p>
+                            </div>
+                        </div>
+
+                        <div class="icon-trip">
+                            <button id="trip-arrow-up" class="choice-arrow hidden" type="button"><i
+                                    class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+            
+                        </div>
+
+                    </div>
+                </fieldset>
+            </div>
 </form>
 
 

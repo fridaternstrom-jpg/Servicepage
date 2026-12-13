@@ -302,10 +302,6 @@ fieldset {
     border-radius: 5px;
 }
 
-.hidden {
-    display: none;
-}
-
 .close-menu {
     display: none;
     font-size: 1.5rem;
@@ -654,17 +650,20 @@ input[type="time"] {
     color: var(--gray-accent);
     font-size: 1.2rem;
     cursor: pointer;
+    margin: 0 auto;
 }
 
 .da-box p {
     margin: 10px 0;
 }
 
-
-
-.off {
-    display: none;
+.active {
+    border: solid black 1px;
+    background-color: var(--bright-accent);
+    color: black;
+    border-radius: 10px;
 }
+
 
 /* Typ av resa */
 
@@ -672,7 +671,6 @@ input[type="time"] {
     font-weight: 500;
     font-size: 1.3rem;
     margin-left: 20px;
-    margin-top: 30px;
 }
 
 .type-of-trip-content {
@@ -692,6 +690,7 @@ input[type="time"] {
     font-size: 1.2rem;
     margin-left: 10px;
     padding: 2px 10px 2px 0;
+    cursor: pointer;
 }
 
 .trip-choice p {
@@ -703,17 +702,31 @@ input[type="time"] {
 .icon-trip {
     display: flex;
     align-items: center;
+    justify-content: end;
 }
 
 .alternatives {
     border: solid 1px var(--gray-accent);
     border-radius: 10px;
+    margin: 20px 40px 0px 20px;
+    padding-left: 32px;
 }
 
-.active {
+.alternatives p {
+    font-weight: 300;
+}
+
+.activated {
+    margin: 20px 40px 0px 20px;
+    padding-left: 10px;
     border: solid black 1px;
     background-color: var(--bright-accent);
     color: black;
+    border-radius: 10px;
+}
+
+#trip-arrow-up {
+    margin-right: 10px;
 }
 
 /* Allmänt för pilar i bokningen */
@@ -723,4 +736,8 @@ input[type="time"] {
     border: none;
     padding: 12px;
     cursor: pointer;
+}
+
+.hidden {
+    display: none;
 }
