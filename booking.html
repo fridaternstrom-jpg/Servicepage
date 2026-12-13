@@ -83,30 +83,54 @@
                 <div id="booking-header">
                     <i class="fa-solid fa-bus-simple fa-2xl" style="color: #000000;"></i>
                     <legend>
-                        <h1>Boka resa</h1>
+                        Boka resa
                     </legend>
                 </div>
                 <div class="directions">
-                <label id="from-label" for="from">Från:</label>
-                <input type="text" id="from" name="from" class="booking-input" autocomplete="street-address" required>
-<label id="to-label" for="to">Till:</label><i class="fa-solid fa-up-down fa-2xl switch" style="color: rgb(0, 0, 0);"></i>
-<input type="text" id="to" name="to" class="booking-input" autocomplete="street-address" required>
-            </div>
+                    <label id="from-label" for="from-destination">Från:</label>
+                    <input type="text" id="from-destination" name="from-destination" class="booking-input"
+                        autocomplete="street-address" required>
+                    <label id="to-label" for="to-destination">Till:</label><i class="fa-solid fa-up-down fa-2xl switch"
+                        style="color: rgb(0, 0, 0);"></i>
+                    <input type="text" id="to-destination" name="to-destination" class="booking-input"
+                        autocomplete="street-address" required>
+                </div>
 
-            <div class="date-time">
-<label id="trip-date" for="date">Datum:</label>
-<input type="date" id="date" name="date" class="booking-input">
-<label id="trip-time" for="time">Klockan:</label>
-<input type="time" id="time" name="time" class="booking-input">
-            </div>
+                <div class="date-time">
+                    <label id="trip-date" for="date-input">Datum:</label>
+                    <input type="date" id="date-input" name="date-input" class="booking-input">
+                    <label id="trip-time" for="time-input">Klockan:</label>
+                    <input type="time" id="time-input" name="time-input" class="booking-input">
+                </div>
 
-            <div class=""
-
-
-
-
-
+                <div class="departure-arrival">
+                    <div class="da-box active" id="departure-box">
+                        <i class="fa-solid fa-circle-check" id="check-departure" style="color: rgb(0, 0, 0);"></i>
+                        <p id="departure-p">Avgång</p>
+                    </div>
+                    <div class="da-box" id="arrival-box">
+                        <i class="fa-solid fa-circle-check check-off" id="check-arrival"
+                            style="color: rgb(0, 0, 0);"></i>
+                        <p id="arrival-p">Ankomst</p>
+                    </div>
+                </div>
             </fieldset>
+
+            <div class="type-of-trip-box">
+                <fieldset>
+                    <legend>Typ av resa</legend>
+                    <div class="type-of-trip-content">
+                    <div class="trip-choice">
+                        <i class="fa-solid fa-circle-check" id="check-single-trip" style="color: rgb(0, 0, 0);"></i>
+                        <p>Enkelresa</p>
+                    </div>
+                </fieldset></div>
+            </div>
+
+
+
+
+
 
 
 

@@ -555,6 +555,7 @@ fieldset {
 
 /* För booking.html */
 
+/* Till, från, tid och datum */
 #booking-header {
     display: flex;
     align-items: center;
@@ -562,7 +563,7 @@ fieldset {
     margin-top: 20px;
 }
 
-#booking-header h1 {
+#booking-header legend {
     font-size: 1.5rem;
     font-weight: 400;
 }
@@ -594,7 +595,7 @@ grid-row: 1;
     padding: 12px 20px 12px 76px;
 }
 
-#from {
+#from-destination {
     grid-row: 2;
     background-image: url("../images/arrow-from.svg");
 }
@@ -604,7 +605,7 @@ grid-row: 1;
     margin-top: 10px;
 }
 
-#to {
+#to-destination {
     grid-row: 4;
     background-image: url("../images/arrow-to.svg");
 }
@@ -616,7 +617,7 @@ grid-row: 1;
 .date-time {
     display: flex;
     flex-direction: column;
-    margin: 50px 20px;
+    margin: 50px 20px 20px;
 }
 
 .date-time label {
@@ -633,4 +634,62 @@ input[type="date"],
 input[type="time"] {
     padding: 0.7rem;
     font-family: inherit;
+}
+
+.departure-arrival {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 0 30px;
+    padding: 0;
+}
+
+.da-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: solid var(--gray-accent) 1px;
+    border-radius: 10px;
+    padding: 0 10px;
+    color: var(--gray-accent);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.da-box p {
+    margin: 10px 0;
+}
+
+.da-box.active {
+    border: solid black 1px;
+    background-color: var(--bright-accent);
+    color: black;
+}
+
+.check-off {
+    display: none;
+}
+
+/* Typ av resa */
+
+.type-of-trip-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.type-of-trip-box legend {
+
+}
+
+.type-of-trip-content {
+    border: solid 2px var(--gray-accent);
+    border-radius: 10px;
+    margin: 5px;
+}
+
+.trip-choice {
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
