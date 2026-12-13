@@ -57,21 +57,21 @@ const dateInput = document.querySelector("#dateInput");
 const timeInput = document.querySelector("#time-input");
 const departureChoice = document.querySelector("#departure-box");
 const arrivalChoice = document.querySelector("#arrival-box");
-const departureCheck = document.querySelector("#check-departure");
-const arrivalCheck = document.querySelector("#check-arrival");
+const avgangCheck = document.querySelector("#check-avgang");
+const ankomstCheck = document.querySelector("#check-ankomst");
 
 departureChoice.addEventListener("click", function () {
     departureChoice.classList.add("active");
     arrivalChoice.classList.remove("active");
-    departureCheck.classList.remove("hidden");
-    arrivalCheck.classList.add("hidden");
+    avgangCheck.classList.remove("hidden");
+    ankomstCheck.classList.add("hidden");
 });
 
 arrivalChoice.addEventListener("click", function () {
     departureChoice.classList.remove("active");
     arrivalChoice.classList.add("active");
-    departureCheck.classList.add("hidden");
-    arrivalCheck.classList.remove("hidden");
+    avgangCheck.classList.add("hidden");
+    ankomstCheck.classList.remove("hidden");
 });
 
 /* För valen av typ av resa */
