@@ -671,21 +671,20 @@ input[type="time"] {
 
 /* Typ av resa */
 
-.type-of-trip-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-}
-
 .type-of-trip-box legend {
-
+font-weight: 500;
+font-size: 1.2rem;
+margin-left: 20px;
+margin-top: 30px;
 }
 
 .type-of-trip-content {
     border: solid 2px var(--gray-accent);
     border-radius: 10px;
     margin: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .trip-choice {
