@@ -154,6 +154,7 @@ singleTrip.addEventListener("click", function () {
         checkRecurrentTrip.classList.add("hidden");
         roundTrip.classList.remove("active");
         checkRoundTrip.classList.add("hidden");
+        returnTrip.classList.add("hidden");
     }
 
 });
@@ -185,6 +186,7 @@ recurrentTrip.addEventListener("click", function () {
     singleTrip.classList.remove("activated");
     singleTrip.classList.add("alternatives");
     checkSingleTrip.classList.add("hidden");
+    returnTrip.classList.add("hidden");
 }
 });
 

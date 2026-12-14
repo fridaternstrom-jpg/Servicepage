@@ -749,6 +749,47 @@ input[type="time"] {
     margin-bottom: 20px;
 }
 
+#from-label-return {
+    grid-row: 1;
+}
+
+#from-destination-return {
+    grid-row: 2;
+    background-image: url("../images/arrow-from.svg");
+}
+
+#to-label-return {
+    grid-row: 3;
+    margin-top: 10px;
+}
+
+#to-destination-return {
+     grid-row: 4;
+    background-image: url("../images/arrow-to.svg");
+}
+
+/* För återkommande resor */
+
+.recurrent-choices {
+    margin: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.recurrent-choices p {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+#recurrent-every-day {
+   padding-left: 30px;
+   padding-right: 100px;
+}
+
+.radiobuttons radio {
+    background-color: black;
+}
 
 
 
