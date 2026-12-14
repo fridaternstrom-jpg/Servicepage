@@ -57,21 +57,21 @@ const dateInput = document.querySelector("#dateInput");
 const timeInput = document.querySelector("#time-input");
 const departureChoice = document.querySelector("#departure-box");
 const arrivalChoice = document.querySelector("#arrival-box");
-const avgangCheck = document.querySelector("#check-avgang");
-const ankomstCheck = document.querySelector("#check-ankomst");
+const departureCheck = document.querySelector("#check-departure");
+const arrivalCheck = document.querySelector("#check-arrival");
 
 departureChoice.addEventListener("click", function () {
     departureChoice.classList.add("active");
     arrivalChoice.classList.remove("active");
-    avgangCheck.classList.remove("hidden");
-    ankomstCheck.classList.add("hidden");
+    departureCheck.classList.remove("hidden");
+    arrivalCheck.classList.add("hidden");
 });
 
 arrivalChoice.addEventListener("click", function () {
     departureChoice.classList.remove("active");
     arrivalChoice.classList.add("active");
-    avgangCheck.classList.add("hidden");
-    ankomstCheck.classList.remove("hidden");
+    departureCheck.classList.add("hidden");
+    arrivalCheck.classList.remove("hidden");
 });
 
 /* För valen av typ av resa */
@@ -81,23 +81,133 @@ const singleTrip = document.querySelector("#single-trip");
 const roundTrip = document.querySelector("#round-trip");
 const recurrentTrip = document.querySelector("#recurrent-trip");
 const typeOfTripArrowHide = document.querySelector("#trip-arrow-up");
+const checkRoundTrip = document.querySelector("#check-round-trip");
+const checkSingleTrip = document.querySelector("#check-single-trip");
+const checkRecurrentTrip = document.querySelector("#check-recurrent-trip");
 
+/* För att ändra textinnehållet i startläget */
+const tripText = document.querySelector(".trip-text");
 
 typeOfTripArrow.addEventListener("click", function () {
-typeOfTripArrowHide.classList.toggle("hidden");
-    typeOfTripArrow.classList.toggle("hidden");
-    singleTrip.classList.toggle("activated");
+    typeOfTripArrowHide.classList.remove("hidden");
+    typeOfTripArrow.classList.add("hidden");
+    singleTrip.classList.remove("activated");
     roundTrip.classList.remove("hidden");
     roundTrip.classList.add("alternatives");
     recurrentTrip.classList.remove("hidden");
     recurrentTrip.classList.add("alternatives");
+    tripText.textContent = "Enkelresa";
 });
+
 
 typeOfTripArrowHide.addEventListener("click", function () {
-    typeOfTripArrowHide.classList.toggle("hidden");
-    typeOfTripArrow.classList.toggle("hidden");
-    singleTrip.classList.toggle("activated");
-    roundTrip.classList.add("hidden");
-    recurrentTrip.classList.add("hidden");
+
+    if (
+        singleTrip.classList.contains("activated")) 
+        {
+        tripText.textContent = "Enkelresa";
+        singleTrip.classList.remove("activated");
+        checkSingleTrip.classList.remove("hidden");
+        roundTrip.classList.add("hidden");
+        recurrentTrip.classList.add("hidden");
+    }
+
+    else if (
+        roundTrip.classList.contains("active")) 
+        {
+        tripText.textContent = "Tur och retur";
+        roundTrip.classList.add("hidden");
+        recurrentTrip.classList.add("hidden");
+        singleTrip.classList.remove("activated");
+        checkSingleTrip.classList.remove("hidden");
+        singleTrip.classList.remove("alternatives");
+    }
+
+    else if (
+        recurrentTrip.classList.contains("active"))
+    {
+        tripText.textContent = "Återkommande";
+        roundTrip.classList.add("hidden");
+        recurrentTrip.classList.add("hidden");
+        singleTrip.classList.remove("activated");
+        checkSingleTrip.classList.remove("hidden");
+        singleTrip.classList.remove("alternatives");
+    }
+
+        typeOfTripArrowHide.classList.add("hidden");
+        typeOfTripArrow.classList.remove("hidden");
+
 });
 
+
+/* För klick i valen mellan olika sorters resor */
+
+singleTrip.addEventListener("click", function () {
+    /* Om pilen INTE är dold, händer detta. Annars händer inget när man trycker
+    på enkelresan */
+    if (typeOfTripArrow.classList.contains("hidden")) 
+        {
+        singleTrip.classList.remove("alternatives");
+        checkSingleTrip.classList.remove("hidden");
+        singleTrip.classList.add("activated");
+        recurrentTrip.classList.remove("active");
+        checkRecurrentTrip.classList.add("hidden");
+        roundTrip.classList.remove("active");
+        checkRoundTrip.classList.add("hidden");
+    }
+
+});
+
+
+roundTrip.addEventListener("click", function () {
+/* Om pilen för fler val ÄR dold, så går det att klicka på alternativen */
+    if (typeOfTripArrow.classList.contains("hidden")) 
+        {
+        roundTrip.classList.add("active");
+        checkRoundTrip.classList.remove("hidden");
+        singleTrip.classList.remove("activated");
+        singleTrip.classList.add("alternatives");
+        checkSingleTrip.classList.add("hidden");
+        recurrentTrip.classList.remove("active");
+        checkRecurrentTrip.classList.add("hidden");
+        returnTrip.classList.remove("hidden");
+    }
+});
+
+recurrentTrip.addEventListener("click", function () {
+   
+   if (typeOfTripArrow.classList.contains("hidden"))
+   {
+    recurrentTrip.classList.add("active");
+    checkRecurrentTrip.classList.remove("hidden");
+    roundTrip.classList.remove("active");
+    checkRoundTrip.classList.add("hidden");
+    singleTrip.classList.remove("activated");
+    singleTrip.classList.add("alternatives");
+    checkSingleTrip.classList.add("hidden");
+}
+});
+
+
+
+/* För returresan */
+const returnTrip = document.querySelector(".for-return-trip");
+const departureChoiceReturn = document.querySelector("#departure-box-return");
+const arrivalChoiceReturn = document.querySelector("#arrival-box-return");
+const checkReturnDeparture = document.querySelector("#check-return-departure");
+const checkReturnArrival = document.querySelector("#check-return-arrival");
+
+departureChoiceReturn.addEventListener("click", function () {
+
+    departureChoiceReturn.classList.add("active");
+    arrivalChoiceReturn.classList.remove("active");
+    checkReturnDeparture.classList.remove("hidden");
+    checkReturnArrival.classList.add("hidden");
+});
+
+arrivalChoiceReturn.addEventListener("click", function () {
+    departureChoiceReturn.classList.remove("active");
+    arrivalChoiceReturn.classList.add("active");
+    checkReturnDeparture.classList.add("hidden");
+    checkReturnArrival.classList.remove("hidden");
+});

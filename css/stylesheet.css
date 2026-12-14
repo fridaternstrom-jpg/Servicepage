@@ -554,6 +554,12 @@ fieldset {
 
 /* Till, från, tid och datum */
 
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .booking-form legend {
      font-size: 1.5rem;
     font-weight: 400;
@@ -657,26 +663,25 @@ input[type="time"] {
     margin: 10px 0;
 }
 
-.active {
-    border: solid black 1px;
-    background-color: var(--bright-accent);
-    color: black;
-    border-radius: 10px;
-}
-
 
 /* Typ av resa */
+
+.type-of-trip-box {
+    align-self: start;
+    width: 100%;
+}
 
 .type-of-trip-box legend {
     font-weight: 500;
     font-size: 1.3rem;
-    margin-left: 20px;
+    margin-left: 40px;
 }
 
 .type-of-trip-content {
     border: solid 2px var(--gray-accent);
     border-radius: 10px;
-    margin: 0 20px;
+    margin-left: 30px;
+    margin-right: 30px;
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -716,15 +721,6 @@ input[type="time"] {
     font-weight: 300;
 }
 
-.activated {
-    margin: 20px 40px 0px 20px;
-    padding-left: 10px;
-    border: solid black 1px;
-    background-color: var(--bright-accent);
-    color: black;
-    border-radius: 10px;
-}
-
 #trip-arrow-up {
     margin-right: 10px;
 }
@@ -738,6 +734,44 @@ input[type="time"] {
     cursor: pointer;
 }
 
+/* För returresan */
+
+.for-return-trip {
+    border-top: 1px solid var(--gray-accent);
+    margin-top: 40px;
+    width: calc(100% - 18px);
+}
+
+.for-return-trip legend {
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin-left: 30px;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+
+
+
+.activated {
+    margin: 20px 40px 0px 20px;
+    padding-left: 10px;
+    border: solid black 1px;
+    background-color: var(--bright-accent);
+    color: black;
+    border-radius: 10px;
+}
+.active {
+    border: solid black 1px;
+    background-color: var(--bright-accent);
+    color: black;
+    border-radius: 10px;
+}
+
 .hidden {
     display: none;
 }
+

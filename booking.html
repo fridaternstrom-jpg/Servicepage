@@ -101,13 +101,13 @@
 
                 <div class="departure-arrival">
                     <div class="da-box active" id="departure-box">
-                        <div id="check-avgang">
-                        <i class="fa-solid fa-circle-check" id="check-avgang" style="color: rgb(0, 0, 0);"></i>
+                        <div id="check-departure">
+                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                         </div>
                         <p id="departure-p">Avgång</p>
                     </div>
                     <div class="da-box" id="arrival-box">
-                        <div id="check-ankomst" class="hidden">
+                        <div id="check-arrival" class="hidden">
                         <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                         </div>
                         <p id="arrival-p">Ankomst</p>
@@ -122,9 +122,11 @@
                         <div class="trip-choice" id="single-trip">
 
                             <div class="icon-trip">
-                                <i class="fa-solid fa-circle-check" id="check-single-trip"
+                                <div id="check-single-trip">
+                                <i class="fa-solid fa-circle-check"
                                     style="color: rgb(0, 0, 0);"></i>
-                                <p>Enkelresa</p>
+                                </div>
+                                <p class="trip-text">Enkelresa</p>
                             </div>
 
                             <button id="trip-arrow-down" class="choice-arrow" type="button"><i
@@ -134,16 +136,20 @@
 
                         <div class="trip-choice hidden" id="round-trip">
                             <div class="icon-trip">
-                                <i class="fa-solid fa-circle-check hidden" id="check-round-trip"
+                                <div id="check-round-trip" class="hidden">
+                                <i class="fa-solid fa-circle-check"
                                     style="color: rgb(0, 0, 0);"></i>
+                                </div>
                                     <p>Tur och retur</p>
                             </div>
                         </div>
 
                         <div class="trip-choice hidden" id="recurrent-trip">
                             <div class="icon-trip">
-                                <i class="fa-solid fa-circle-check hidden" id="check-recurrent-trip"
+                                <div id="check-recurrent-trip" class="hidden">
+                                <i class="fa-solid fa-circle-check"
                                     style="color: rgb(0, 0, 0);"></i>
+                                </div>
                                     <p>Återkommande</p>
                             </div>
                         </div>
@@ -157,6 +163,41 @@
 
                     </div>
                 </fieldset>
+            </div>
+            <div class="for-return-trip hidden">
+            <fieldset>
+                <legend>Returresa:</legend>
+                <div class="directions">
+                    <label id="from-label-return" for="from-destination-return">Från:</label>
+                    <input type="text" id="from-destination-return" name="from-destination-return" class="booking-input" required>
+                    <label id="to-label-return" for="to-destination">Till:</label>
+                    <i class="fa-solid fa-up-down fa-2xl switch"
+                        style="color: rgb(0, 0, 0);"></i>
+                    <input type="text" id="to-destination-return" name="to-destination" class="booking-input" required>
+                </div>
+
+                <div class="date-time">
+                    <label id="trip-date-return" for="date-input-return">Datum:</label>
+                    <input type="date" id="date-input-return" name="date-input-return" class="booking-input">
+                    <label id="trip-time-return" for="time-input-return">Klockan:</label>
+                    <input type="time" id="time-input-return" name="time-input-return" class="booking-input">
+                </div>
+
+                <div class="departure-arrival">
+                    <div class="da-box active" id="departure-box-return">
+                        <div id="check-return-departure">
+                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                        <p id="departure-p-return">Avgång</p>
+                    </div>
+                    <div class="da-box" id="arrival-box-return">
+                        <div id="check-return-arrival" class="hidden">
+                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                        <p id="arrival-p-return">Ankomst</p>
+                    </div>
+                </div>
+            </fieldset>
             </div>
 </form>
 
