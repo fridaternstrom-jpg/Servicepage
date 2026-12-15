@@ -101,7 +101,7 @@ const toDestinationReturn = document.querySelector("#to-destination-return");
 
 
 /* För att ändra textinnehållet i startläget */
-const tripText = document.querySelector(".trip-text");
+const fieldsetText = document.querySelector(".fieldset-text");
 
 typeOfTripArrow.addEventListener("click", function () {
     typeOfTripArrowHide.classList.remove("hidden");
@@ -111,7 +111,7 @@ typeOfTripArrow.addEventListener("click", function () {
     roundTrip.classList.add("alternatives");
     recurrentTrip.classList.remove("hidden");
     recurrentTrip.classList.add("alternatives");
-    tripText.textContent = "Enkelresa";
+    fieldsetText.textContent = "Enkelresa";
 });
 
 
@@ -120,7 +120,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     if (
         singleTrip.classList.contains("activated")) 
         {
-        tripText.textContent = "Enkelresa";
+        fieldsetText.textContent = "Enkelresa";
         singleTrip.classList.remove("activated");
         checkSingleTrip.classList.remove("hidden");
         roundTrip.classList.add("hidden");
@@ -130,7 +130,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     else if (
         roundTrip.classList.contains("active")) 
         {
-        tripText.textContent = "Tur och retur";
+        fieldsetText.textContent = "Tur och retur";
         roundTrip.classList.add("hidden");
         recurrentTrip.classList.add("hidden");
         singleTrip.classList.remove("activated");
@@ -141,7 +141,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     else if (
         recurrentTrip.classList.contains("active"))
     {
-        tripText.textContent = "Återkommande";
+        fieldsetText.textContent = "Återkommande";
         roundTrip.classList.add("hidden");
         recurrentTrip.classList.add("hidden");
         singleTrip.classList.remove("activated");
@@ -367,3 +367,8 @@ switchReturnTrip.addEventListener("click", function () {
     fromDestinationReturn.value = toValue;
     toDestinationReturn.value = fromValue;
 });
+
+/* För särskilda behov */
+
+const OpenNeeds = document.querySelector("#needs-arrow-down");
+const noNeeds = document.querySelector("#no-needs");

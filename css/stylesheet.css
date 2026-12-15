@@ -667,20 +667,20 @@ input[type="time"] {
 
 /* Typ av resa */
 
-.type-of-trip-box {
+.fieldset-box {
     align-self: start;
     width: 100%;
-    margin-bottom: 30px;
-    border-bottom: 1px solid var(--gray-accent);
+    margin-bottom: 20px;
+    padding-bottom: 30px;
 }
 
-.type-of-trip-box legend {
+.fieldset-box legend {
     font-weight: 500;
     font-size: 1.3rem;
     margin-left: 40px;
 }
 
-.type-of-trip-content {
+.fieldset-content {
     border: solid 2px var(--gray-accent);
     border-radius: 10px;
     margin-left: 30px;
@@ -690,7 +690,7 @@ input[type="time"] {
     justify-content: start;
 }
 
-.trip-choice {
+.fieldset-choice {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -701,13 +701,13 @@ input[type="time"] {
     cursor: pointer;
 }
 
-.trip-choice p {
+.fieldset-choice p {
     margin: 10px;
     padding-right: 20px;
     font-weight: 500;
 }
 
-.icon-trip {
+.fieldset-icon {
     display: flex;
     align-items: center;
     justify-content: end;
@@ -834,7 +834,11 @@ gap: 10px;
 
 /* Avdelning för behov */
 
-
+#fieldset-gray-line {
+    width: calc(100% - 18px);
+    border-top: 1px solid var(--gray-accent);
+    margin: 0 auto;
+}
 
 
 

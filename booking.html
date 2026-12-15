@@ -116,26 +116,26 @@
                 </div>
             </fieldset>
 
-            <div class="type-of-trip-box">
+            <div class="fieldset-box">
                 <fieldset>
                     <legend>Typ av resa</legend>
-                    <div class="type-of-trip-content">
-                        <div class="trip-choice" id="single-trip">
+                    <div class="fieldset-content">
+                        <div class="fieldset-choice" id="single-trip">
 
-                            <div class="icon-trip">
+                            <div class="fieldset-icon">
                                 <div id="check-single-trip">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
-                                <p class="trip-text">Enkelresa</p>
+                                <p class="fieldset-text">Enkelresa</p>
                             </div>
 
                             <button id="trip-arrow-down" class="choice-arrow" type="button"><i
                                     class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
                         </div>
-
-                        <div class="trip-choice hidden" id="round-trip">
-                            <div class="icon-trip">
+                    
+                        <div class="fieldset-choice hidden" id="round-trip">
+                            <div class="fieldset-icon">
                                 <div id="check-round-trip" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
@@ -143,8 +143,8 @@
                             </div>
                         </div>
 
-                        <div class="trip-choice hidden" id="recurrent-trip">
-                            <div class="icon-trip">
+                        <div class="fieldset-choice hidden" id="recurrent-trip">
+                            <div class="fieldset-icon">
                                 <div id="check-recurrent-trip" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
@@ -167,39 +167,39 @@
                             </div>
                             <p id="recurrent-header">Återkommer:</p>
 
-                            <div class="trip-choice activated" id="recurring-day">
-                                <div class="icon-trip" id="recurrent-every-day">
+                            <div class="fieldset-choice activated" id="recurring-day">
+                                <div class="fieldset-icon" id="recurrent-every-day">
                                     <div id="every-day-check">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="trip-text">Varje vardag</p>
+                                <p class="fieldset-text">Varje vardag</p>
                                 </div>
                             </div>
 
-                            <div class="trip-choice alternatives" id="recurring-week">
-                                <div class="icon-trip" id="recurrent-every-week">
+                            <div class="fieldset-choice alternatives" id="recurring-week">
+                                <div class="fieldset-icon" id="recurrent-every-week">
                                     <div id="every-week-check" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="trip-text">Varje vecka</p>
+                                <p class="fieldset-text">Varje vecka</p>
                                 </div>
                             </div>
 
-                            <div class="trip-choice alternatives" id="recurring-month">
-                                <div class="icon-trip" id="recurrent-every-month">
+                            <div class="fieldset-choice alternatives" id="recurring-month">
+                                <div class="fieldset-icon" id="recurrent-every-month">
                                     <div id="every-month-check" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="trip-text">Varje månad</p>
+                                <p class="fieldset-text">Varje månad</p>
                                 </div>
                             </div>
 
-                            <div class="trip-choice alternatives" id="recurring-choose">
-                                <div class="icon-trip" id="recurrent-by-choice">
+                            <div class="fieldset-choice alternatives" id="recurring-choose">
+                                <div class="fieldset-icon" id="recurrent-by-choice">
                                     <div id="recurrent-by-choice-check" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="trip-text">Välj veckodagar</p>
+                                <p class="fieldset-text">Välj veckodagar</p>
                                 </div>
                             </div>
 
@@ -251,10 +251,12 @@
                     </div>
                     </div>
 
-                        <div class="icon-trip">
+                        <div class="fieldset-icon">
                             <button id="trip-arrow-up" class="choice-arrow hidden" type="button"><i
                                     class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
+                        
+                    </div>
                         </div>
                 </fieldset>
             </div>
@@ -298,25 +300,55 @@
                 </fieldset>
             </div>
 
-            <div class="type-of-trip-box">
+            <div class="fieldset-box">
+                <div id="fieldset-gray-line"></div>
                 <fieldset>
                     <legend>Behov</legend>
-                </fieldset>
-                <div class="type-of-trip-content">
-                    <div class="trip-choice" id="single-trip">
+                
+                <div class="fieldset-content">
 
-                            <div class="icon-trip">
-                                <div id="check-single-trip">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
-                                </div>
-                                <p class="trip-text">Enkelresa</p>
+                    <div class="fieldset-choice" id="no-needs">
+                        <div class="fieldset-icon">
+                            <div id="check-no-needs">
+                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
+                                <p class="fieldset-text">Inga särskilda behov</p>
+                        </div>
 
-                            <button id="trip-arrow-down" class="choice-arrow" type="button"><i
-                                    class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            <button id="needs-arrow-down" class="choice-arrow" type="button">
+                                <i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
                         </div>
+
+                    <div class="fieldset-choice hidden" id="wheel-chair">
+                        <div class="fieldset-icon alternatives hidden">
+                            <div id="check-wheel-chair">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                                <p class="fieldset-text">Plats för rullstol</p>
+                        </div>
+                    </div>
+
+                    <div class="fieldset-choice hidden" id="extra-help">
+                        <div class="fieldset-icon alternatives">
+                            <div id="check-extra-help">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                                <p class="fieldset-text">Hjälp vid på- och avstigning</p>
+                        </div>
+                    </div>
+
+                    <div class="fieldset-choice hidden" id="special-car">
+                        <div class="fieldset-icon alternatives ">
+                            <div id="check-special-car">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                                <p class="fieldset-text">Bil med specialutrustning</p>
+                        </div>
+                    </div>
                 </div>
+            
+                </fieldset>
             </div>
         </form>
 
