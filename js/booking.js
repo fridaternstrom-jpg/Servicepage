@@ -67,7 +67,7 @@ switchTrip.addEventListener("click", function () {
 
     fromDestination. value = toValue;
     toDestination.value = fromValue;
-})
+});
 
 departureChoice.addEventListener("click", function () {
     departureChoice.classList.add("active");
@@ -94,6 +94,9 @@ const checkRoundTrip = document.querySelector("#check-round-trip");
 const checkSingleTrip = document.querySelector("#check-single-trip");
 const checkRecurrentTrip = document.querySelector("#check-recurrent-trip");
 const ChoicesForRecurrentTrips=document.querySelector(".recurrent-choices");
+const switchReturnTrip = document.querySelector("#switch-return-trip");
+const fromDestinationReturn = document.querySelector("#from-destination-return");
+const toDestinationReturn = document.querySelector("#to-destination-return");
 
 
 
@@ -186,6 +189,14 @@ roundTrip.addEventListener("click", function () {
         recurrentTrip.classList.remove("active");
         checkRecurrentTrip.classList.add("hidden");
         returnTrip.classList.remove("hidden");
+
+        /* Skapar returresedestinationer av redan skrivna värden under första resan */
+        let fromValueReturn = fromDestination.value;
+        let toValueReturn = toDestination.value;
+
+        fromDestinationReturn.value = toValueReturn;
+        toDestinationReturn.value = fromValueReturn;
+
         ChoicesForRecurrentTrips.classList.add("hidden");
     }
 });
@@ -236,6 +247,13 @@ recurrentTrip.addEventListener("click", function () {
 recurringRoundTrip.addEventListener("change", function () {
     if (recurringRoundTrip.checked){
 returnTrip.classList.remove("hidden");
+
+/* Skapar returresedestinationer av redan skrivna värden under första resan */
+        let fromValueReturn = fromDestination.value;
+        let toValueReturn = toDestination.value;
+
+        fromDestinationReturn.value = toValueReturn;
+        toDestinationReturn.value = fromValueReturn;
     }
 });
 
@@ -340,4 +358,12 @@ arrivalChoiceReturn.addEventListener("click", function () {
     arrivalChoiceReturn.classList.add("active");
     checkReturnDeparture.classList.add("hidden");
     checkReturnArrival.classList.remove("hidden");
+});
+
+switchReturnTrip.addEventListener("click", function () {
+    let fromValue = fromDestinationReturn.value;
+    let toValue = toDestinationReturn.value;
+
+    fromDestinationReturn.value = toValue;
+    toDestinationReturn.value = fromValue;
 });

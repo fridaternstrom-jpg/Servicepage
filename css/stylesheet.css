@@ -615,6 +615,7 @@ fieldset {
 
 #switch-trip {
     grid-row: 3;
+    cursor: pointer;
 }
 
 .date-time {
@@ -669,6 +670,8 @@ input[type="time"] {
 .type-of-trip-box {
     align-self: start;
     width: 100%;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--gray-accent);
 }
 
 .type-of-trip-box legend {
@@ -735,6 +738,11 @@ input[type="time"] {
 }
 
 /* För returresan */
+
+#switch-return-trip {
+    grid-row: 3;
+    cursor: pointer;
+}
 
 .for-return-trip {
     border-top: 1px solid var(--gray-accent);
@@ -823,6 +831,11 @@ display: flex;
 flex-direction: column;
 gap: 10px;
 }
+
+/* Avdelning för behov */
+
+
+
 
 
 

@@ -266,8 +266,10 @@
                         <label id="from-label-return" for="from-destination-return">Från:</label>
                         <input type="text" id="from-destination-return" name="from-destination-return"
                             class="booking-input" required>
-                        <label id="to-label-return" for="to-destination">Till:</label>
-                        <i class="fa-solid fa-up-down fa-2xl switch" style="color: rgb(0, 0, 0);"></i>
+                        <label id="to-label-return" for="to-destination-return">Till:</label>
+                        <div id="switch-return-trip">
+                        <i class="fa-solid fa-up-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                        </div>
                         <input type="text" id="to-destination-return" name="to-destination" class="booking-input"
                             required>
                     </div>
@@ -294,6 +296,27 @@
                         </div>
                     </div>
                 </fieldset>
+            </div>
+
+            <div class="type-of-trip-box">
+                <fieldset>
+                    <legend>Behov</legend>
+                </fieldset>
+                <div class="type-of-trip-content">
+                    <div class="trip-choice" id="single-trip">
+
+                            <div class="icon-trip">
+                                <div id="check-single-trip">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="trip-text">Enkelresa</p>
+                            </div>
+
+                            <button id="trip-arrow-down" class="choice-arrow" type="button"><i
+                                    class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+                        </div>
+                </div>
             </div>
         </form>
 
