@@ -613,7 +613,7 @@ fieldset {
     background-image: url("../images/arrow-to.svg");
 }
 
-.switch {
+#switch-trip {
     grid-row: 3;
 }
 
@@ -811,6 +811,17 @@ input[type="time"] {
     flex-direction: column;
     gap: 5px;
     margin-left: 10px;
+}
+
+#recurring-date {
+    margin-top: 5px;
+    width: 90%;
+}
+
+.recurring-until {
+display: flex;
+flex-direction: column;
+gap: 10px;
 }
 
 

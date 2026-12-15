@@ -59,6 +59,15 @@ const departureChoice = document.querySelector("#departure-box");
 const arrivalChoice = document.querySelector("#arrival-box");
 const departureCheck = document.querySelector("#check-departure");
 const arrivalCheck = document.querySelector("#check-arrival");
+const switchTrip = document.querySelector("#switch-trip");
+
+switchTrip.addEventListener("click", function () {
+    let fromValue = fromDestination.value;
+    let toValue = toDestination.value;
+
+    fromDestination. value = toValue;
+    toDestination.value = fromValue;
+})
 
 departureChoice.addEventListener("click", function () {
     departureChoice.classList.add("active");
@@ -84,6 +93,9 @@ const typeOfTripArrowHide = document.querySelector("#trip-arrow-up");
 const checkRoundTrip = document.querySelector("#check-round-trip");
 const checkSingleTrip = document.querySelector("#check-single-trip");
 const checkRecurrentTrip = document.querySelector("#check-recurrent-trip");
+const ChoicesForRecurrentTrips=document.querySelector(".recurrent-choices");
+
+
 
 /* För att ändra textinnehållet i startläget */
 const tripText = document.querySelector(".trip-text");
@@ -136,6 +148,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
 
         typeOfTripArrowHide.classList.add("hidden");
         typeOfTripArrow.classList.remove("hidden");
+        ChoicesForRecurrentTrips.classList.add("hidden");
 
 });
 
@@ -155,6 +168,7 @@ singleTrip.addEventListener("click", function () {
         roundTrip.classList.remove("active");
         checkRoundTrip.classList.add("hidden");
         returnTrip.classList.add("hidden");
+        ChoicesForRecurrentTrips.classList.add("hidden");
     }
 
 });
@@ -172,9 +186,35 @@ roundTrip.addEventListener("click", function () {
         recurrentTrip.classList.remove("active");
         checkRecurrentTrip.classList.add("hidden");
         returnTrip.classList.remove("hidden");
+        ChoicesForRecurrentTrips.classList.add("hidden");
     }
 });
 
+
+/* För returresan */
+const returnTrip = document.querySelector(".for-return-trip");
+const departureChoiceReturn = document.querySelector("#departure-box-return");
+const arrivalChoiceReturn = document.querySelector("#arrival-box-return");
+const checkReturnDeparture = document.querySelector("#check-return-departure");
+const checkReturnArrival = document.querySelector("#check-return-arrival");
+
+/* För återkommande resor */
+const recurringRoundTrip = document.querySelector("#recurring-round-trip");
+const recurringSingleTrip = document.querySelector("#recurring-single-trip");
+const recurringDay = document.querySelector("#recurring-day");
+const recurringWeek = document.querySelector("#recurring-week");
+const recurringMonth = document.querySelector("#recurring-month");
+const recurringChoose = document.querySelector("#recurring-choose");
+const everyDayCheck = document.querySelector("#every-day-check");
+const everyWeekCheck = document.querySelector("#every-week-check");
+const everyMonthCheck = document.querySelector("#every-month-check");
+const chooseCheck = document.querySelector("#recurrent-by-choice-check");
+const choiceOfDays = document.querySelector(".checkbuttons-recurring-trip");
+const recurringUntil = document.querySelector(".recurring-until");
+const recurringCheck = document.querySelector("#recurring-check");
+const recurringDate = document.querySelector("#recurring-date");
+
+/* Val för återkommande resor */
 recurrentTrip.addEventListener("click", function () {
    
    if (typeOfTripArrow.classList.contains("hidden"))
@@ -187,17 +227,105 @@ recurrentTrip.addEventListener("click", function () {
     singleTrip.classList.add("alternatives");
     checkSingleTrip.classList.add("hidden");
     returnTrip.classList.add("hidden");
+    ChoicesForRecurrentTrips.classList.remove("hidden");
+    recurringUntil.classList.remove("hidden");
 }
+});
+
+/* Lyssnar på tur och retur eller enkelresa för de återkommande resorna */
+recurringRoundTrip.addEventListener("change", function () {
+    if (recurringRoundTrip.checked){
+returnTrip.classList.remove("hidden");
+    }
+});
+
+recurringSingleTrip.addEventListener("change", function () {
+    if (recurringSingleTrip.checked) {
+        returnTrip.classList.add("hidden");
+    }
+});
+
+recurringDay.addEventListener("click", function ()
+{
+    recurringDay.classList.add("activated");
+    recurringDay.classList.remove("alternatives");
+    everyDayCheck.classList.remove("hidden");
+    recurringWeek.classList.remove("activated");
+    recurringWeek.classList.add("alternatives");
+    everyWeekCheck.classList.add("hidden");
+    recurringMonth.classList.remove("activated");
+    recurringMonth.classList.add("alternatives");
+    everyMonthCheck.classList.add("hidden");
+    recurringChoose.classList.remove("activated");
+    recurringChoose.classList.add("alternatives");
+    chooseCheck.classList.add("hidden");
+    choiceOfDays.classList.add("hidden");
+});
+
+recurringWeek.addEventListener("click", function ()
+{
+    recurringDay.classList.remove("activated");
+    recurringDay.classList.add("alternatives");
+    everyDayCheck.classList.add("hidden");
+    recurringWeek.classList.add("activated");
+    recurringWeek.classList.remove("alternatives");
+    everyWeekCheck.classList.remove("hidden");
+    recurringMonth.classList.remove("activated");
+    recurringMonth.classList.add("alternatives");
+    everyMonthCheck.classList.add("hidden");
+    recurringChoose.classList.remove("activated");
+    recurringChoose.classList.add("alternatives");
+    chooseCheck.classList.add("hidden");
+    choiceOfDays.classList.add("hidden");
+});
+
+recurringMonth.addEventListener("click", function () {
+    recurringDay.classList.remove("activated");
+    recurringDay.classList.add("alternatives");
+    everyDayCheck.classList.add("hidden");
+    recurringWeek.classList.remove("activated");
+    recurringWeek.classList.add("alternatives");
+    everyWeekCheck.classList.add("hidden");
+    recurringMonth.classList.add("activated");
+    recurringMonth.classList.remove("alternatives");
+    everyMonthCheck.classList.remove("hidden");
+    recurringChoose.classList.remove("activated");
+    recurringChoose.classList.add("alternatives");
+    chooseCheck.classList.add("hidden");
+    choiceOfDays.classList.add("hidden");
+});
+
+recurringChoose.addEventListener("click", function () {
+    recurringDay.classList.remove("activated");
+    recurringDay.classList.add("alternatives");
+    everyDayCheck.classList.add("hidden");
+    recurringWeek.classList.remove("activated");
+    recurringWeek.classList.add("alternatives");
+    everyWeekCheck.classList.add("hidden");
+    recurringMonth.classList.remove("activated");
+    recurringMonth.classList.add("alternatives");
+    everyMonthCheck.classList.add("hidden");
+    recurringChoose.classList.add("activated");
+    recurringChoose.classList.remove("alternatives");
+    chooseCheck.classList.remove("hidden");
+    choiceOfDays.classList.remove("hidden");
+});
+
+
+/* Om checkbox för tills vidare är ikryssad, tas datumalternativet bort */
+recurringCheck.addEventListener("change", function () {
+
+    if (recurringCheck.checked){
+        recurringDate.classList.add("hidden");
+    } else {
+        recurringDate.classList.remove("hidden");
+    }
 });
 
 
 
-/* För returresan */
-const returnTrip = document.querySelector(".for-return-trip");
-const departureChoiceReturn = document.querySelector("#departure-box-return");
-const arrivalChoiceReturn = document.querySelector("#arrival-box-return");
-const checkReturnDeparture = document.querySelector("#check-return-departure");
-const checkReturnArrival = document.querySelector("#check-return-arrival");
+
+/* Returresa */
 
 departureChoiceReturn.addEventListener("click", function () {
 

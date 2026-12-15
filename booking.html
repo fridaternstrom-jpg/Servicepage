@@ -87,8 +87,9 @@
                 <div class="directions">
                     <label id="from-label" for="from-destination">Från:</label>
                     <input type="text" id="from-destination" name="from-destination" class="booking-input" required>
-                    <label id="to-label" for="to-destination">Till:</label><i class="fa-solid fa-up-down fa-2xl switch"
-                        style="color: rgb(0, 0, 0);"></i>
+                    <label id="to-label" for="to-destination">Till:</label>
+                    <div id="switch-trip"><i class="fa-solid fa-up-down fa-2xl"
+                        style="color: rgb(0, 0, 0);"></i></div>
                     <input type="text" id="to-destination" name="to-destination" class="booking-input" required>
                 </div>
 
@@ -151,11 +152,11 @@
                             </div>
                         </div>
 
-                        <div class="recurrent-choices">
+                        <div class="recurrent-choices hidden">
                             <div class="radiobuttons">
                                 <label>
                                 <input type="radio" id="recurring-single-trip" name="recurring-trip"
-                                value="single">
+                                value="single" checked>
                                 Återkommande enkelresa
                                 </label>
                             </div>
@@ -202,7 +203,7 @@
                                 </div>
                             </div>
 
-                            <div class="checkbuttons-recurring-trip">
+                            <div class="checkbuttons-recurring-trip hidden">
                                 <label>
                                 <input type="checkbox" id="recurring-monday" name="weekday-choice"
                                 value="monday">
@@ -239,17 +240,15 @@
                                Söndagar
                                 </label>
                             </div>
-                    <div class="recurring-until">
-                        <label>Denna resa är återkommande till och med: <br>
+                    <div class="recurring-until hidden">
+                        <label>Denna resa ska gälla till och med: <br>
                         <input type="date" id="recurring-date">
                         </label>
+                        <label>
+                        <input type="checkbox" id="recurring-check">
+                        Tills vidare
+                        </label>
                     </div>
-
-
-
-                            
-
-                        
                     </div>
 
                         <div class="icon-trip">
