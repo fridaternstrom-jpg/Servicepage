@@ -771,24 +771,46 @@ input[type="time"] {
 /* För återkommande resor */
 
 .recurrent-choices {
-    margin: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+    padding: 10px 20px;
+    margin-top: 0;
+}
+
+#recurrent-header {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-left: 10px;
+    margin-bottom: 0;
+}
+
+#recurring-day {
+    margin: 0;
+    width: 95%;
+}
+
+#recurring-week {
+    margin: 0;
+    width: 95%;
+}
+
+#recurring-month {
+    margin: 0;
+    width: 95%;
+}
+
+#recurring-choose {
+    margin: 0;
+    width: 95%;
+}
+
+.checkbuttons-recurring-trip {
     display: flex;
     flex-direction: column;
     gap: 5px;
-}
-
-.recurrent-choices p {
-    font-size: 1.2rem;
-    font-weight: 500;
-}
-
-#recurrent-every-day {
-   padding-left: 30px;
-   padding-right: 100px;
-}
-
-.radiobuttons radio {
-    background-color: black;
+    margin-left: 10px;
 }
 
 

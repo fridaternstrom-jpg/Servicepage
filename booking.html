@@ -102,13 +102,13 @@
                 <div class="departure-arrival">
                     <div class="da-box active" id="departure-box">
                         <div id="check-departure">
-                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                         </div>
                         <p id="departure-p">Avgång</p>
                     </div>
                     <div class="da-box" id="arrival-box">
                         <div id="check-arrival" class="hidden">
-                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                         </div>
                         <p id="arrival-p">Ankomst</p>
                     </div>
@@ -123,8 +123,7 @@
 
                             <div class="icon-trip">
                                 <div id="check-single-trip">
-                                <i class="fa-solid fa-circle-check"
-                                    style="color: rgb(0, 0, 0);"></i>
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
                                 <p class="trip-text">Enkelresa</p>
                             </div>
@@ -137,88 +136,167 @@
                         <div class="trip-choice hidden" id="round-trip">
                             <div class="icon-trip">
                                 <div id="check-round-trip" class="hidden">
-                                <i class="fa-solid fa-circle-check"
-                                    style="color: rgb(0, 0, 0);"></i>
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
-                                    <p>Tur och retur</p>
+                                <p>Tur och retur</p>
                             </div>
                         </div>
 
                         <div class="trip-choice hidden" id="recurrent-trip">
                             <div class="icon-trip">
                                 <div id="check-recurrent-trip" class="hidden">
-                                <i class="fa-solid fa-circle-check"
-                                    style="color: rgb(0, 0, 0);"></i>
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
-                                    <p>Återkommande</p>
+                                <p>Återkommande</p>
                             </div>
-                            
                         </div>
+
                         <div class="recurrent-choices">
                             <div class="radiobuttons">
-                                <label><input type="radio" id="recurring-single-trip" name="recurring-trip" value="single">
-                                Återkommande enkelresa</label>
+                                <label>
+                                <input type="radio" id="recurring-single-trip" name="recurring-trip"
+                                value="single">
+                                Återkommande enkelresa
+                                </label>
                             </div>
                             <div class="radiobuttons">
-                                <label><input type="radio" id="recurring-round-trip" name="recurring-trip" value="return">
-                                Återkommande tur&retur</label>
+                                <label><input type="radio" id="recurring-round-trip" name="recurring-trip"
+                                        value="return">
+                                    Återkommande tur&retur</label>
                             </div>
-                            <p>Återkommer:</p>
-                              <div class="da-box active" id="recurrent-every-day">
-                        <div id="check-every-day">
-                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
-                        </div>
-                        <p id="every-day-p">Varje dag</p>
+                            <p id="recurrent-header">Återkommer:</p>
+
+                            <div class="trip-choice activated" id="recurring-day">
+                                <div class="icon-trip" id="recurrent-every-day">
+                                    <div id="every-day-check">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    </div>
+                                <p class="trip-text">Varje vardag</p>
+                                </div>
+                            </div>
+
+                            <div class="trip-choice alternatives" id="recurring-week">
+                                <div class="icon-trip" id="recurrent-every-week">
+                                    <div id="every-week-check" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    </div>
+                                <p class="trip-text">Varje vecka</p>
+                                </div>
+                            </div>
+
+                            <div class="trip-choice alternatives" id="recurring-month">
+                                <div class="icon-trip" id="recurrent-every-month">
+                                    <div id="every-month-check" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    </div>
+                                <p class="trip-text">Varje månad</p>
+                                </div>
+                            </div>
+
+                            <div class="trip-choice alternatives" id="recurring-choose">
+                                <div class="icon-trip" id="recurrent-by-choice">
+                                    <div id="recurrent-by-choice-check" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    </div>
+                                <p class="trip-text">Välj veckodagar</p>
+                                </div>
+                            </div>
+
+                            <div class="checkbuttons-recurring-trip">
+                                <label>
+                                <input type="checkbox" id="recurring-monday" name="weekday-choice"
+                                value="monday">
+                                Måndagar
+                                </label>
+                                <label>
+                                <input type="checkbox" id="recurring-tuesday" name="weekday-choice"
+                                value="tuesday">
+                               Tisdagar
+                                </label>
+                                <label>
+                                <input type="checkbox" id="recurring-wednesday" name="weekday-choice"
+                                value="wednesday">
+                               Onsdagar
+                                </label>
+                                <label>
+                                <input type="checkbox" id="recurring-thursday" name="weekday-choice"
+                                value="thursday">
+                               Torsdagar
+                                </label>
+                                <label>
+                                <input type="checkbox" id="recurring-friday" name="weekday-choice"
+                                value="friday">
+                               Fredagar
+                                </label>
+                                <label>
+                                <input type="checkbox" id="recurring-saturday" name="weekday-choice"
+                                value="saturday">
+                               Lördagar
+                                </label>
+                                <label>
+                                <input type="checkbox" id="recurring-sunday" name="weekday-choice"
+                                value="sunday">
+                               Söndagar
+                                </label>
+                            </div>
+                    <div class="recurring-until">
+                        <label>Denna resa är återkommande till och med: <br>
+                        <input type="date" id="recurring-date">
+                        </label>
                     </div>
 
-                        </div>
+
+
+                            
+
+                        
+                    </div>
 
                         <div class="icon-trip">
                             <button id="trip-arrow-up" class="choice-arrow hidden" type="button"><i
                                     class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
-            
                         </div>
+                </fieldset>
+            </div>
 
+            <div class="for-return-trip hidden">
+                <fieldset>
+                    <legend>Returresa:</legend>
+                    <div class="directions">
+                        <label id="from-label-return" for="from-destination-return">Från:</label>
+                        <input type="text" id="from-destination-return" name="from-destination-return"
+                            class="booking-input" required>
+                        <label id="to-label-return" for="to-destination">Till:</label>
+                        <i class="fa-solid fa-up-down fa-2xl switch" style="color: rgb(0, 0, 0);"></i>
+                        <input type="text" id="to-destination-return" name="to-destination" class="booking-input"
+                            required>
+                    </div>
+
+                    <div class="date-time">
+                        <label id="trip-date-return" for="date-input-return">Datum:</label>
+                        <input type="date" id="date-input-return" name="date-input-return" class="booking-input">
+                        <label id="trip-time-return" for="time-input-return">Klockan:</label>
+                        <input type="time" id="time-input-return" name="time-input-return" class="booking-input">
+                    </div>
+
+                    <div class="departure-arrival">
+                        <div class="da-box active" id="departure-box-return">
+                            <div id="check-return-departure">
+                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                            <p id="departure-p-return">Avgång</p>
+                        </div>
+                        <div class="da-box" id="arrival-box-return">
+                            <div id="check-return-arrival" class="hidden">
+                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                            <p id="arrival-p-return">Ankomst</p>
+                        </div>
                     </div>
                 </fieldset>
             </div>
-            <div class="for-return-trip hidden">
-            <fieldset>
-                <legend>Returresa:</legend>
-                <div class="directions">
-                    <label id="from-label-return" for="from-destination-return">Från:</label>
-                    <input type="text" id="from-destination-return" name="from-destination-return" class="booking-input" required>
-                    <label id="to-label-return" for="to-destination">Till:</label>
-                    <i class="fa-solid fa-up-down fa-2xl switch"
-                        style="color: rgb(0, 0, 0);"></i>
-                    <input type="text" id="to-destination-return" name="to-destination" class="booking-input" required>
-                </div>
-
-                <div class="date-time">
-                    <label id="trip-date-return" for="date-input-return">Datum:</label>
-                    <input type="date" id="date-input-return" name="date-input-return" class="booking-input">
-                    <label id="trip-time-return" for="time-input-return">Klockan:</label>
-                    <input type="time" id="time-input-return" name="time-input-return" class="booking-input">
-                </div>
-
-                <div class="departure-arrival">
-                    <div class="da-box active" id="departure-box-return">
-                        <div id="check-return-departure">
-                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
-                        </div>
-                        <p id="departure-p-return">Avgång</p>
-                    </div>
-                    <div class="da-box" id="arrival-box-return">
-                        <div id="check-return-arrival" class="hidden">
-                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
-                        </div>
-                        <p id="arrival-p-return">Ankomst</p>
-                    </div>
-                </div>
-            </fieldset>
-            </div>
-</form>
+        </form>
 
 
 
@@ -231,56 +309,58 @@
             <a href="#" class="help-button">Hjälp</a>
         </div>
     </main>
-   <footer>
+    <footer>
 
-<!-- lila sektion i footern -->
-    <div class="footer-top">
-    <p class="footer-p">Färdtjänst för Lunds kommun</p>
-    <img src="images/logo.svg" alt="Hem" id="footer-logo">
-</div>
+        <!-- lila sektion i footern -->
+        <div class="footer-top">
+            <p class="footer-p">Färdtjänst för Lunds kommun</p>
+            <img src="images/logo.svg" alt="Hem" id="footer-logo">
+        </div>
 
-<!-- blå sektion i footern -->
-<div class="footer-bottom">
+        <!-- blå sektion i footern -->
+        <div class="footer-bottom">
 
-    <div class="footer-content">
-    <div id="contact-info">
-    <i class="fa-solid fa-envelope fa-xl"></i>
-    <p class="footer-headers">Kontakt</p>
-    <p class="footer-text">E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a></p>
-    <p class="footer-text">Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a></p>
-    <a href="#" class="last-a">Lämna synpunkter</a>
-</div>
-</div>
+            <div class="footer-content">
+                <div id="contact-info">
+                    <i class="fa-solid fa-envelope fa-xl"></i>
+                    <p class="footer-headers">Kontakt</p>
+                    <p class="footer-text">E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a>
+                    </p>
+                    <p class="footer-text">Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a>
+                    </p>
+                    <a href="#" class="last-a">Lämna synpunkter</a>
+                </div>
+            </div>
 
-<div class="footer-content">
-    <div id="about-us">
-    <i class="fa-solid fa-house fa-xl"></i>
-    <p class="footer-headers">Om oss</p>
-    <a href="#">Tillgänglighetsredogörelse</a>
-    <a href="#">Om webbplatsen</a>
-    <a href="#" class="last-a">Behandling av personuppgifter</a>
-</div>
-</div>
+            <div class="footer-content">
+                <div id="about-us">
+                    <i class="fa-solid fa-house fa-xl"></i>
+                    <p class="footer-headers">Om oss</p>
+                    <a href="#">Tillgänglighetsredogörelse</a>
+                    <a href="#">Om webbplatsen</a>
+                    <a href="#" class="last-a">Behandling av personuppgifter</a>
+                </div>
+            </div>
 
-<div class="footer-content" id="last-footer-content">
-    <div id="social-media">
-    <i class="fa-solid fa-heart fa-xl"></i>
-     <p class="footer-headers">Sociala medier</p>
-<div class="media-container">
-    <i class="fa-brands fa-square-facebook fa-xl"></i> 
-    <a href="#">Facebook</a>
-   </div>
-   <div class="media-container">
-    <i class="fa-brands fa-square-instagram fa-xl"></i>
-     <a href="#">Instagram</a>
-    </div>
-    <div class="media-container">
-        <i class="fa-brands fa-youtube fa-xl"></i><a href="#">YouTube</a>
-    </div>
-</div>
-</div>
-</div>
-</footer>
+            <div class="footer-content" id="last-footer-content">
+                <div id="social-media">
+                    <i class="fa-solid fa-heart fa-xl"></i>
+                    <p class="footer-headers">Sociala medier</p>
+                    <div class="media-container">
+                        <i class="fa-brands fa-square-facebook fa-xl"></i>
+                        <a href="#">Facebook</a>
+                    </div>
+                    <div class="media-container">
+                        <i class="fa-brands fa-square-instagram fa-xl"></i>
+                        <a href="#">Instagram</a>
+                    </div>
+                    <div class="media-container">
+                        <i class="fa-brands fa-youtube fa-xl"></i><a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
