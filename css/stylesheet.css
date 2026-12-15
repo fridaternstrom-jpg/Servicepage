@@ -703,7 +703,6 @@ input[type="time"] {
 
 .fieldset-choice p {
     margin: 10px;
-    padding-right: 20px;
     font-weight: 500;
 }
 
@@ -724,10 +723,6 @@ input[type="time"] {
     font-weight: 300;
 }
 
-#trip-arrow-up {
-    margin-right: 10px;
-}
-
 /* Allmänt för pilar i bokningen */
 
 .choice-arrow {
@@ -735,6 +730,7 @@ input[type="time"] {
     border: none;
     padding: 12px;
     cursor: pointer;
+    margin-right: 10px;
 }
 
 /* För returresan */

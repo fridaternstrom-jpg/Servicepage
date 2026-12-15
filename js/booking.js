@@ -101,7 +101,7 @@ const toDestinationReturn = document.querySelector("#to-destination-return");
 
 
 /* För att ändra textinnehållet i startläget */
-const fieldsetText = document.querySelector(".fieldset-text");
+const presetText = document.querySelector("#type-of-trip-text");
 
 typeOfTripArrow.addEventListener("click", function () {
     typeOfTripArrowHide.classList.remove("hidden");
@@ -111,7 +111,7 @@ typeOfTripArrow.addEventListener("click", function () {
     roundTrip.classList.add("alternatives");
     recurrentTrip.classList.remove("hidden");
     recurrentTrip.classList.add("alternatives");
-    fieldsetText.textContent = "Enkelresa";
+    presetText.textContent = "Enkelresa";
 });
 
 
@@ -120,7 +120,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     if (
         singleTrip.classList.contains("activated")) 
         {
-        fieldsetText.textContent = "Enkelresa";
+        presetText.textContent = "Enkelresa";
         singleTrip.classList.remove("activated");
         checkSingleTrip.classList.remove("hidden");
         roundTrip.classList.add("hidden");
@@ -130,7 +130,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     else if (
         roundTrip.classList.contains("active")) 
         {
-        fieldsetText.textContent = "Tur och retur";
+        presetText.textContent = "Tur och retur";
         roundTrip.classList.add("hidden");
         recurrentTrip.classList.add("hidden");
         singleTrip.classList.remove("activated");
@@ -141,7 +141,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     else if (
         recurrentTrip.classList.contains("active"))
     {
-        fieldsetText.textContent = "Återkommande";
+        presetText.textContent = "Återkommande";
         roundTrip.classList.add("hidden");
         recurrentTrip.classList.add("hidden");
         singleTrip.classList.remove("activated");
@@ -370,5 +370,64 @@ switchReturnTrip.addEventListener("click", function () {
 
 /* För särskilda behov */
 
-const OpenNeeds = document.querySelector("#needs-arrow-down");
+const openNeeds = document.querySelector("#needs-arrow-down");
+const closeNeeds = document.querySelector("#needs-arrow-up");
 const noNeeds = document.querySelector("#no-needs");
+const wheelChair = document.querySelector("#wheel-chair");
+const extraHelp = document.querySelector("#extra-help");
+const specialCar = document.querySelector("#special-car");
+const noNeedsCheck = document.querySelector("#check-no-needs");
+const wheelChairCheck = document.querySelector("#check-wheel-chair");
+const extraHelpCheck = document. querySelector("#check-extra-help");
+const specialCarCheck = document.querySelector("#check-special-car");
+
+const presetNeedsText = document.querySelector("#needs-text");
+
+openNeeds.addEventListener("click", function () {
+    noNeeds.classList.add("activated");
+    openNeeds.classList.add("hidden");
+    closeNeeds.classList.remove("hidden");
+    wheelChair.classList.remove("hidden");
+    extraHelp.classList.remove("hidden");
+    specialCar.classList.remove("hidden");
+    presetNeedsText.textContent = "Inga särskilda behov"
+});
+
+closeNeeds.addEventListener("click", function () {
+   if(
+    wheelChair.classList.contains("active") ||
+    extraHelp.classList.contains("active") ||
+    specialCar.classList.contains("active")
+   ) {
+    presetNeedsText.textContent = "Det finns angivna behov"
+   }
+    
+});
+
+noNeeds.addEventListener("click", function () {
+    if (openNeeds.classList.contains("hidden")){
+        noNeeds.classList.add("activated");
+        noNeedsCheck.classList.remove("hidden");
+        wheelChair.classList.remove("active");
+        wheelChairCheck.classList.add("hidden");
+        extraHelp.classList.remove("active");
+        extraHelpCheck.classList.add("hidden");
+        specialCar.classList.remove("active");
+        specialCarCheck.classList.add("hidden");
+    }
+});
+
+wheelChair.addEventListener("click", function () {
+    noNeeds.classList.add("alternatives");
+    noNeeds.classList.remove("activated");
+    noNeedsCheck.classList.add("hidden");
+    wheelChair.classList.add("active");
+    wheelChairCheck.classList.remove("hidden");
+});
+
+/*  Tänkte prova att göra functions, men väntar lite
+Kanske en för varje knapp - där en function aktiverar knappen och en gömmer den?
+Men bara om det blir mindre text...
+function (hideButtons){
+
+}*/

@@ -126,7 +126,7 @@
                                 <div id="check-single-trip">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
-                                <p class="fieldset-text">Enkelresa</p>
+                                <p class="fieldset-text" id="type-of-trip-text">Enkelresa</p>
                             </div>
 
                             <button id="trip-arrow-down" class="choice-arrow" type="button"><i
@@ -312,7 +312,7 @@
                             <div id="check-no-needs">
                                 <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
-                                <p class="fieldset-text">Inga särskilda behov</p>
+                                <p class="fieldset-text" id="needs-text">Inga särskilda behov</p>
                         </div>
 
                             <button id="needs-arrow-down" class="choice-arrow" type="button">
@@ -320,32 +320,39 @@
                             </button>
                         </div>
 
-                    <div class="fieldset-choice hidden" id="wheel-chair">
-                        <div class="fieldset-icon alternatives hidden">
-                            <div id="check-wheel-chair">
+                    <div class="fieldset-choice alternatives hidden" id="wheel-chair">
+                        <div class="fieldset-icon">
+                            <div id="check-wheel-chair" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
                                 <p class="fieldset-text">Plats för rullstol</p>
                         </div>
                     </div>
 
-                    <div class="fieldset-choice hidden" id="extra-help">
-                        <div class="fieldset-icon alternatives">
-                            <div id="check-extra-help">
+                    <div class="fieldset-choice alternatives hidden" id="extra-help">
+                        <div class="fieldset-icon">
+                            <div id="check-extra-help" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
                                 <p class="fieldset-text">Hjälp vid på- och avstigning</p>
                         </div>
                     </div>
 
-                    <div class="fieldset-choice hidden" id="special-car">
-                        <div class="fieldset-icon alternatives ">
-                            <div id="check-special-car">
+                    <div class="fieldset-choice alternatives hidden" id="special-car">
+                        <div class="fieldset-icon">
+                            <div id="check-special-car" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
                                 <p class="fieldset-text">Bil med specialutrustning</p>
                         </div>
                     </div>
+
+                    <div class="fieldset-icon">
+                            <button id="needs-arrow-up" class="choice-arrow hidden" type="button">
+                                <i class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+                    </div>
+
                 </div>
             
                 </fieldset>
