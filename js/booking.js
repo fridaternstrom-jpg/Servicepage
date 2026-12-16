@@ -366,12 +366,14 @@ const presetNeedsText = document.querySelector("#needs-text");
 
 openNeeds.addEventListener("click", function () {
 if(wheelChair.classList.contains("active")) {
-}
+    noNeeds.classList.remove("activated");
+    console.log("Rullstolsalternativet är aktivt");
+} else {
+    presetNeedsText.textContent = "Inga särskilda behov"}
 
     reverseChoice([specialCar, extraHelp, closeNeeds, wheelChair], 
         [openNeeds])
-    noNeeds.classList.add("activated");
-    presetNeedsText.textContent = "Inga särskilda behov"
+    
 });
 
 closeNeeds.addEventListener("click", function () {
@@ -458,8 +460,42 @@ const threeSeats = document.querySelector("#three-seats");
 const threeSeatsCheck = document.querySelector("#check-three-seats");
 const seatsArrowOpen = document.querySelector("#seats-arrow-down");
 const seatsArrowClose = document.querySelector("#seats-arrow-up");
+const seatsText = document.querySelector("#seats-text");
 
 seatsArrowOpen.addEventListener("click", function () {
     reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen])
+oneSeat.classList.add("activated");
+});
 
+seatsArrowClose.addEventListener("click", function () {
+    if(twoSeats.classList.contains("active")) {
+
+    }
 })
+
+oneSeat.addEventListener("click", function() {
+    if (seatsArrowOpen.classList.contains("hidden")){
+        oneSeat.classList.add("activated");
+        oneSeatCheck.classList.remove("hidden");
+    }
+    twoSeats.classList.remove("active");
+    threeSeats.classList.remove("active");
+    twoSeatsCheck.classList.add("hidden");
+    threeSeatsCheck.classList.add("hidden");
+});
+
+twoSeats.addEventListener("click", function (){
+    reverseChoice([twoSeatsCheck], [oneSeatCheck, threeSeatsCheck])
+    twoSeats.classList.add("active");
+    oneSeat.classList.remove("activated");
+    oneSeat.classList.add("alternatives");
+    threeSeats.classList.remove("active");
+});
+
+threeSeats.addEventListener("click", function (){
+    reverseChoice([threeSeatsCheck], [oneSeatCheck, twoSeatsCheck])
+    threeSeats.classList.add("active");
+    twoSeats.classList.remove("active");
+    oneSeat.classList.remove("activated");
+    oneSeat.classList.add("alternatives");
+});
