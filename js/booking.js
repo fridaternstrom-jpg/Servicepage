@@ -86,15 +86,6 @@ function activeInactive(activated, anAlternative) {
     });
 }
 
-function hideUnhide(active, hidden) {
-    active.forEach(function (toBeActive) {
-        toBeActive.classList.add("active");
-    });
-    hidden.forEach(function (toBeHidden) {
-        toBeHidden.classList.add("hidden");
-    });
-}
-
 switchTrip.addEventListener("click", function () {
     let fromValue = fromDestination.value;
     let toValue = toDestination.value;
@@ -408,33 +399,42 @@ noNeeds.addEventListener("click", function () {
 });
 
 wheelChair.addEventListener("click", function () {
-hideUnhide([wheelChair],
-    [noNeedsCheck, extraHelpCheck, specialCarCheck])
-    noNeeds.classList.add("alternatives");
-    noNeeds.classList.remove("activated");
-    wheelChairCheck.classList.remove("hidden");
-    extraHelp.classList.remove("active");
-    specialCar.classList.remove("active");
+    if(wheelChair.classList.contains("active")){
+        wheelChair.classList.remove("active");
+        wheelChairCheck.classList.add("hidden");
+    } else{
+        wheelChair.classList.add("active");
+        noNeeds.classList.add("alternatives");
+        noNeeds.classList.remove("activated");
+        noNeedsCheck.classList.add("hidden");
+        wheelChairCheck.classList.remove("hidden")}
 });
 
 extraHelp.addEventListener("click", function () {
-    hideUnhide([extraHelp],
-        [noNeedsCheck, wheelChairCheck,specialCarCheck])
+if(extraHelp.classList.contains("active")){
+    extraHelp.classList.remove("active");
+    extraHelpCheck.classList.add("hidden");
+} else{
+    extraHelp.classList.add("active");
     extraHelpCheck.classList.remove("hidden");
-    noNeeds.classList.add("alternatives");
-    noNeeds.classList.remove("activated");
-    wheelChair.classList.remove("active");
-    specialCar.classList.remove("active");
+        noNeeds.classList.add("alternatives");
+        noNeeds.classList.remove("activated");
+        noNeedsCheck.classList.add("hidden");
+        }
 });
 
 specialCar.addEventListener("click", function () {
-    hideUnhide([specialCar], [extraHelpCheck, noNeedsCheck, wheelChairCheck])
-    extraHelp.classList.remove("active");
-    noNeeds.classList.add("alternatives");
-    noNeeds.classList.remove("activated");
-    wheelChair.classList.remove("active");
+    if(specialCar.classList.contains("active")){
+        specialCar.classList.remove("active");
+        specialCarCheck.classList.add("hidden");
+    } else {
+        specialCar.classList.add("active");
     specialCarCheck.classList.remove("hidden");
-});
+        noNeeds.classList.add("alternatives");
+        noNeeds.classList.remove("activated");
+        noNeedsCheck.classList.add("hidden");}
+    }
+);
 
 /* function reverseChoice(activate, elementsToHide) {
     activate.forEach(function (hiddenElement) {
