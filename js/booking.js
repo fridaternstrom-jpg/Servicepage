@@ -362,10 +362,12 @@ const noNeedsCheck = document.querySelector("#check-no-needs");
 const wheelChairCheck = document.querySelector("#check-wheel-chair");
 const extraHelpCheck = document.querySelector("#check-extra-help");
 const specialCarCheck = document.querySelector("#check-special-car");
-
 const presetNeedsText = document.querySelector("#needs-text");
 
 openNeeds.addEventListener("click", function () {
+if(wheelChair.classList.contains("active")) {
+}
+
     reverseChoice([specialCar, extraHelp, closeNeeds, wheelChair], 
         [openNeeds])
     noNeeds.classList.add("activated");
