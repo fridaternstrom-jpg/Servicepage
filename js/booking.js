@@ -436,3 +436,28 @@ specialCar.addEventListener("click", function () {
     specialCarCheck.classList.remove("hidden");
 });
 
+/* function reverseChoice(activate, elementsToHide) {
+    activate.forEach(function (hiddenElement) {
+        hiddenElement.classList.remove("hidden");
+    });
+
+    elementsToHide.forEach(function (seenElement) {
+        seenElement.classList.add("hidden");
+    });
+} */
+
+
+/* För sittplatser */
+const oneSeat = document.querySelector("#one-seat");
+const oneSeatCheck = document.querySelector("#check-one-seat");
+const twoSeats = document.querySelector("#two-seats");
+const twoSeatsCheck = document.querySelector("#check-two-seats");
+const threeSeats = document.querySelector("#three-seats");
+const threeSeatsCheck = document.querySelector("#check-three-seats");
+const seatsArrowOpen = document.querySelector("#seats-arrow-down");
+const seatsArrowClose = document.querySelector("#seats-arrow-up");
+
+seatsArrowOpen.addEventListener("click", function () {
+    reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen])
+
+})
