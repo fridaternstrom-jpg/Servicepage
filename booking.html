@@ -116,7 +116,7 @@
                 </div>
             </fieldset>
 
-            <div class="fieldset-box">
+            <div class="fieldset-box" id="type-of-trip-box">
                 <fieldset>
                     <legend>Typ av resa</legend>
                     <div class="fieldset-content">
@@ -355,6 +355,43 @@
 
                 </div>
             
+                </fieldset>
+            </div>
+            <div class="fieldset-box">
+                <fieldset>
+                    <legend>Sittplatser</legend>
+                    <div class="fieldset-content">
+                        <div class="fieldset-choice" id="one-seat">
+                            <div class="fieldset-icon">
+                                <div id="check-one-seat">
+                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text" id="seats-text">1 sittplats</p>
+                            </div>
+
+                            <button id="seats-arrow-down" class="choice-arrow" type="button">
+                                <i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+                        </div>
+                    
+                        <div class="fieldset-choice alternatives hidden" id="two-seats">
+                            <div class="fieldset-icon">
+                                <div id="check-two-seats" class="hidden">
+                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text">2 sittplatser</p>
+                            </div>
+                        </div>
+
+                        <div class="fieldset-choice alternatives hidden" id="tree-seats">
+                            <div class="fieldset-icon">
+                                <div id="check-three-seats" class="hidden">
+                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text">3 sittplatser</p>
+                            </div>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </form>

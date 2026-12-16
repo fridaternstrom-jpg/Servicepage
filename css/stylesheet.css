@@ -665,13 +665,11 @@ input[type="time"] {
 }
 
 
-/* Typ av resa */
+/* Standard för fieldsetcontainers*/
 
 .fieldset-box {
     align-self: start;
     width: 100%;
-    margin-bottom: 20px;
-    padding-bottom: 30px;
 }
 
 .fieldset-box legend {
@@ -721,6 +719,12 @@ input[type="time"] {
 
 .alternatives p {
     font-weight: 300;
+}
+
+/* Särskilt för typ av resa */
+
+#type-of-trip-box {
+    padding-bottom: 30px;
 }
 
 /* Allmänt för pilar i bokningen */
@@ -836,6 +840,7 @@ gap: 10px;
     margin: 0 auto;
 }
 
+/* Avdelning för sittplatser */
 
 
 
