@@ -61,6 +61,7 @@ const departureCheck = document.querySelector("#check-departure");
 const arrivalCheck = document.querySelector("#check-arrival");
 const switchTrip = document.querySelector("#switch-trip");
 
+
 switchTrip.addEventListener("click", function () {
     let fromValue = fromDestination.value;
     let toValue = toDestination.value;
@@ -399,9 +400,16 @@ closeNeeds.addEventListener("click", function () {
     extraHelp.classList.contains("active") ||
     specialCar.classList.contains("active")
    ) {
-    presetNeedsText.textContent = "Det finns angivna behov"
+    presetNeedsText.textContent = "Behov är angivna"
    }
-    
+    noNeeds.classList.remove("activated");
+    noNeeds.classList.remove("alternatives");
+    noNeedsCheck.classList.remove("hidden");
+    wheelChair.classList.add("hidden");
+    extraHelp.classList.add("hidden");
+    specialCar.classList.add("hidden");
+    closeNeeds.classList.add("hidden");
+
 });
 
 noNeeds.addEventListener("click", function () {
@@ -423,11 +431,33 @@ wheelChair.addEventListener("click", function () {
     noNeedsCheck.classList.add("hidden");
     wheelChair.classList.add("active");
     wheelChairCheck.classList.remove("hidden");
+    extraHelp.classList.remove("active");
+    extraHelpCheck.classList.add("hidden");
+    specialCar.classList.remove("active");
+    specialCarCheck.classList.add("hidden");
 });
 
-/*  Tänkte prova att göra functions, men väntar lite
-Kanske en för varje knapp - där en function aktiverar knappen och en gömmer den?
-Men bara om det blir mindre text...
-function (hideButtons){
+extraHelp.addEventListener("click", function () {
+    extraHelp.classList.add("active");
+    extraHelpCheck.classList.remove("hidden");
+    noNeeds.classList.add("alternatives");
+    noNeeds.classList.remove("activated");
+    noNeedsCheck.classList.add("hidden");
+    wheelChair.classList.remove("active");
+    wheelChairCheck.classList.add("hidden");
+    specialCar.classList.remove("active");
+    specialCarCheck.classList.add("hidden");
+});
 
-}*/
+specialCar.addEventListener("click", function () {
+    extraHelp.classList.remove("active");
+    extraHelpCheck.classList.add("hidden");
+    noNeeds.classList.add("alternatives");
+    noNeeds.classList.remove("activated");
+    noNeedsCheck.classList.add("hidden");
+    wheelChair.classList.remove("active");
+    wheelChairCheck.classList.add("hidden");
+    specialCar.classList.add("active");
+    specialCarCheck.classList.remove("hidden");
+});
+
