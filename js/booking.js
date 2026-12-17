@@ -120,7 +120,8 @@ const ChoicesForRecurrentTrips = document.querySelector(".recurrent-choices");
 const switchReturnTrip = document.querySelector("#switch-return-trip");
 const fromDestinationReturn = document.querySelector("#from-destination-return");
 const toDestinationReturn = document.querySelector("#to-destination-return");
-
+const dateInputReturn = document.querySelector("#date-input-return");
+const timeInputReturn = document.querySelector("#time-input-return");
 
 
 /* För att ändra textinnehållet i startläget */
@@ -591,63 +592,141 @@ const timeInput = document.querySelector("#time-input");
 const dateInput = document.querySelector("#date-input");
 
 
-
+/* Validering för formulär */
 function validateForm() {
-const errorEl = document.querySelector("#errors");
-const errorBox = document.querySelector(".error-box");
+    const errorEl = document.querySelector("#errors");
+    const errorBox = document.querySelector(".error-box");
 
-errorEl.innerHTML = "";
-errorBox.classList.add("hidden");
-fromDestination.style.border = "1px solid black";
-dateInput.style.border = "1px solid black";
-timeInput.style.border = "1px solid black";
-toDestination.style.border = "1px solid black";
+    errorEl.innerHTML = "";
+    errorBox.classList.add("hidden");
+    fromDestination.style.border = "1px solid black";
+    dateInput.style.border = "1px solid black";
+    timeInput.style.border = "1px solid black";
+    toDestination.style.border = "1px solid black";
 
-let errorArr = []; //tom array för errors
+    let errorArr = []; //tom array för errors
 
-if (fromInput.trim() === "") {
-    errorArr.push(`Ange en plats att resa från`);
-    fromDestination.style.border = "2px solid red";
+    if (fromInput.trim() === "") {
+        errorArr.push(`Ange en plats att resa från`);
+        fromDestination.style.border = "2px solid red";
+    }
 
-}
+    if (toInput.trim() === "") {
+        errorArr.push(`Ange en plats att resa till`);
+        toDestination.style.border = "2px solid red";
+    }
 
-if (toInput.trim() === "") {
-    errorArr.push(`Ange en plats att resa till`);
-    toDestination.style.border = "2px solid red";
-}
+    if (timeInput.value === "") {
+        errorArr.push(`Ange en tid för resan`);
+        timeInput.style.border = "2px solid red";
+    }
 
-if (timeInput.value === "") {
-    errorArr.push(`Ange en tid för resan`);
-timeInput.style.border = "2px solid red";
-}
+    if (dateInput.value === "") {
+        errorArr.push(`Ange ett datum för resan`);
+        dateInput.style.border = "2px solid red";
+    }
 
-if (dateInput.value === ""){
-    errorArr.push(`Ange ett datum för resan`);
-    dateInput.style.border = "2px solid red";
-}
+    /* För returresan */
+    fromDestinationReturn.style.border = "1px solid black";
+    toDestinationReturn.style.border = "1px solid black";
+    dateInputReturn.style.border = "1px solid black";
+    timeInputReturn.style.border = "1px solid black";
 
-errorArr.forEach(error => {
+    if (!returnTrip.classList.contains("hidden")) {
+
+        if (fromDestinationReturn.value.trim() === "") {
+            errorArr.push(`Ange en plats i returresan att resa från`);
+            fromDestinationReturn.style.border = "2px solid red";
+        }
+        if (toDestinationReturn.value.trim() === "") {
+            errorArr.push(`Ange en plats i returresan att resa till`)
+            toDestinationReturn.style.border = "2px solid red";
+        }
+        if (dateInputReturn.value === "") {
+            errorArr.push(`Ange ett datum för returresan`);
+            dateInputReturn.style.border = "2px solid red";
+        }
+        if (timeInputReturn.value === "") {
+            errorArr.push(`Ange en tid för returrresan`);
+            timeInputReturn.style.border = "2px solid red";
+        }
+    }
+
+    errorArr.forEach(error => {
         const errorLi = document.createElement("li");
         const errorText = document.createTextNode(error);
 
         errorLi.appendChild(errorText);
         errorEl.appendChild(errorLi);
-});
-
-if (errorArr.length > 0 ) {
-    errorBox.classList.remove("hidden");
-    return false;
+    });
+    if (errorArr.length > 0) {
+        errorBox.classList.remove("hidden");
+        return false;
+    }
+    return true;
 }
 
-return true;
+/* Läser in om det gäller avgång - då ska den ha klassen active*/
+const departure = document.querySelector("#departure-box");
+/* Samma, fast för ankomst */ 
+const arrival = document.querySelector("#arrival-box");
 
-}
+const departureReturn = document.querySelector("#departure-box-return");
+const arrivalReturn = document.querySelector("#arrival-box-return");
 
 
-bookingForm.addEventListener("submit", function(event) {
+bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (validateForm() === true) {
-        
+
+let typeOfTrip = "";
+if(!singleTrip.classList.contains("alternatives")){
+    typeOfTrip = "Enkelresa";
+} else if(roundTrip.classList.contains("active")){
+    typeOfTrip = "Tur och retur";
+} else if(recurringSingleTrip.checked){
+    typeOfTrip = "Återkommande enkelresa"
+} else if(recurringRoundTrip.checked){
+    typeOfTrip = "Återkommande tur och retur"
+}
+
+let depOrArr = "";
+if(departure.classList.contains("active")){
+    depOrArr = "Avgång";
+}else if (arrival.classList.contains("active")){
+    depOrArr = "Ankomst";
+}
+
+let depOrArrReturn = "";
+if(departureReturn.classList.contains("active")){
+    depOrArrReturn = "Avgång";
+} else if(arrivalReturn.classList.contains("active")){
+    depOrArrReturn = "Ankomst";
+}
+
+const bookedTrip = {
+    from: fromInput,
+    to: toInput,
+    date: dateInput.value,
+    time: timeInput.value,
+    deparr : depOrArr,
+    returnFrom: fromDestinationReturn.value,
+    returnTo: toDestinationReturn.value,
+    returnDate: dateInputReturn.value,
+    returnTime: timeInputReturn.value,
+    returnDeparr: depOrArrReturn,
+    tripType: typeOfTrip,
+    needs: [],
+    extraInfo: ""
+}
+
+const bookedTripJson = JSON.stringify(bookedTrip);
+
+localStorage.setItem("bookedTrip", bookedTripJson);
+
+/* För att skicka vidare till bokade resor: 
+window.location.href = "booked.html";*/
+
     }
 
 });
