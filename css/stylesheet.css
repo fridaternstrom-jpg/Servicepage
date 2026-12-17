@@ -835,7 +835,7 @@ gap: 10px;
 
 /* Avdelning för behov */
 
-#fieldset-gray-line {
+.fieldset-gray-line {
     width: calc(100% - 18px);
     border-top: 1px solid var(--gray-accent);
     margin: 0 auto;
@@ -867,6 +867,61 @@ gap: 10px;
     font-size: 1.2rem;
 }
 
+.another-gray {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    border-top: 1px var(--gray-accent) solid;
+    width: calc(100% - 18px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.another-gray p {
+    margin: 20px 60px;
+    font-size: 1.1rem;
+}
+
+/* Bokningsknappen */
+
+#book-trip {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 15px 30px;
+    background-color: var(--ok-color);
+    border: solid 1px var(--gray-accent);
+    border-radius: 10px;
+    font-size: 1.7rem;
+    width: 70%;
+    align-self: center;
+    cursor: pointer;
+}
+
+.error-box {
+    border: red solid 2px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+#error-icon {
+   align-self: center;
+}
+
+#errors {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#errors li{
+    font-size: 1.2rem; 
+    padding: 5px;
+}
 
 
 

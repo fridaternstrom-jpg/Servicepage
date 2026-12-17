@@ -53,8 +53,6 @@ infoCloseArrow.addEventListener("click", function () {
 
 const toDestination = document.querySelector("#to-destination");
 const fromDestination = document.querySelector("#from-destination");
-const dateInput = document.querySelector("#dateInput");
-const timeInput = document.querySelector("#time-input");
 const departureChoice = document.querySelector("#departure-box");
 const arrivalChoice = document.querySelector("#arrival-box");
 const departureCheck = document.querySelector("#check-departure");
@@ -584,4 +582,72 @@ assistancePetsPresent.addEventListener("click", function () {
     noPets.classList.add("alternatives");
     petsPresent.classList.remove("active");
     assistancePetsPresent.classList.add("active");
+});
+
+const bookingForm = document.querySelector(".booking-form");
+const fromInput = document.querySelector("#from-destination").value;
+const toInput = document.querySelector("#to-destination").value;
+const timeInput = document.querySelector("#time-input");
+const dateInput = document.querySelector("#date-input");
+
+
+
+function validateForm() {
+const errorEl = document.querySelector("#errors");
+const errorBox = document.querySelector(".error-box");
+
+errorEl.innerHTML = "";
+errorBox.classList.add("hidden");
+fromDestination.style.border = "1px solid black";
+dateInput.style.border = "1px solid black";
+timeInput.style.border = "1px solid black";
+toDestination.style.border = "1px solid black";
+
+let errorArr = []; //tom array för errors
+
+if (fromInput.trim() === "") {
+    errorArr.push(`Ange en plats att resa från`);
+    fromDestination.style.border = "2px solid red";
+
+}
+
+if (toInput.trim() === "") {
+    errorArr.push(`Ange en plats att resa till`);
+    toDestination.style.border = "2px solid red";
+}
+
+if (timeInput.value === "") {
+    errorArr.push(`Ange en tid för resan`);
+timeInput.style.border = "2px solid red";
+}
+
+if (dateInput.value === ""){
+    errorArr.push(`Ange ett datum för resan`);
+    dateInput.style.border = "2px solid red";
+}
+
+errorArr.forEach(error => {
+        const errorLi = document.createElement("li");
+        const errorText = document.createTextNode(error);
+
+        errorLi.appendChild(errorText);
+        errorEl.appendChild(errorLi);
+});
+
+if (errorArr.length > 0 ) {
+    errorBox.classList.remove("hidden");
+    return false;
+}
+
+return true;
+
+}
+
+
+bookingForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (validateForm() === true) {
+        
+    }
+
 });

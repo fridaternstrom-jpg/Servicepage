@@ -86,10 +86,10 @@
                 </legend>
                 <div class="directions">
                     <label id="from-label" for="from-destination">Från:</label>
-                    <input type="text" id="from-destination" name="from-destination" class="booking-input" required>
+                    <input type="text" id="from-destination" name="from-destination" class="booking-input">
                     <label id="to-label" for="to-destination">Till:</label>
                     <div id="switch-trip"><i class="fa-solid fa-up-down fa-2xl" style="color: rgb(0, 0, 0);"></i></div>
-                    <input type="text" id="to-destination" name="to-destination" class="booking-input" required>
+                    <input type="text" id="to-destination" name="to-destination" class="booking-input">
                 </div>
 
                 <div class="date-time">
@@ -262,13 +262,12 @@
                     <div class="directions">
                         <label id="from-label-return" for="from-destination-return">Från:</label>
                         <input type="text" id="from-destination-return" name="from-destination-return"
-                            class="booking-input" required>
+                            class="booking-input">
                         <label id="to-label-return" for="to-destination-return">Till:</label>
                         <div id="switch-return-trip">
                             <i class="fa-solid fa-up-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                         </div>
-                        <input type="text" id="to-destination-return" name="to-destination" class="booking-input"
-                            required>
+                        <input type="text" id="to-destination-return" name="to-destination" class="booking-input">
                     </div>
 
                     <div class="date-time">
@@ -296,7 +295,7 @@
             </div>
 
             <div class="fieldset-box">
-                <div id="fieldset-gray-line"></div>
+                <div class="fieldset-gray-line"></div>
                 <fieldset>
                     <legend>Behov</legend>
 
@@ -444,13 +443,22 @@
                     <legend id="info-legend">Något mer vi behöver veta?</legend>
                     <div class="fieldset-content" id="box-for-info">
                         <div class="fieldset-choice" id="info-input">
-                            <textarea id="more-info" name="more-info" rows="4" cols="50" aria-labelledby="info-legend" maxlength="250"
+                            <textarea id="more-info" name="more-info" rows="6" cols="50" aria-labelledby="info-legend" maxlength="250"
                             placeholder="Max 250 tecken"></textarea>
                         </div>
                     </div>
-            
+               
                 </fieldset>
-           </div>
+            </div> 
+                <div class="another-gray"><p>Beräknat pris hade visats här, om jag visste hur.</p>
+                    <button type="submit" id="book-trip">
+                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                        <span>Boka resa</span>
+                    </button>
+                    <div class="error-box hidden"><i class="fa-solid fa-circle-exclamation fa-2xl" id="error-icon" style="color: rgb(255, 0, 0);"></i>
+                    <ul id="errors">
+                    </ul></div>
+                </div>
         </form>
 
 
