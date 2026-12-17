@@ -159,6 +159,11 @@ typeOfTripArrow.addEventListener("click", function (event) {
     typeOfTripArrowHide.classList.remove("hidden");
 });
 
+function validateRecurring() {
+
+}
+
+
 /* Gömmer typ av resa */
 typeOfTripArrowHide.addEventListener("click", function () {
 
@@ -181,12 +186,16 @@ typeOfTripArrowHide.addEventListener("click", function () {
         singleTrip.classList.remove("alternatives");
     }
 
-    else if (
-        recurrentTrip.classList.contains("active")) {
-        presetText.textContent = "Återkommande";
-        reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
-        singleTrip.classList.remove("activated");
-        singleTrip.classList.remove("alternatives");
+    else if (recurrentTrip.classList.contains("active")) {
+
+            if(validateRecurring() === true){
+                presetText.textContent = "Återkommande";
+                reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
+                singleTrip.classList.remove("activated");
+                singleTrip.classList.remove("alternatives");
+            }
+            
+        
     }
     reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
 });
@@ -471,6 +480,7 @@ seatsArrowOpen.addEventListener("click", function (event) {
         oneSeatCheck.classList.add("hidden");
     } else {
         oneSeat.classList.add("activated");
+        oneSeat.classList.remove("alternatives");
     }
     reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen])
 });
@@ -491,6 +501,7 @@ seatsArrowClose.addEventListener("click", function () {
 oneSeat.addEventListener("click", function () {
     if (seatsArrowOpen.classList.contains("hidden")) {
         oneSeat.classList.add("activated");
+        oneSeat.classList.remove("alternatives");
         oneSeatCheck.classList.remove("hidden");
     }
     twoSeats.classList.remove("active");
@@ -543,6 +554,7 @@ petsOpen.addEventListener("click", function (event) {
         petsText.textContent = "Inga djur"
     } else {
         noPets.classList.add("activated");
+        noPets.classList.remove("alternatives");
     }
     reverseChoice([petsPresent, assistancePetsPresent, petsClose], [petsOpen]);
 });
@@ -562,6 +574,7 @@ noPets.addEventListener("click", function () {
     if (petsOpen.classList.contains("hidden")) {
         noPets.classList.add("activated");
         noPetsCheck.classList.remove("hidden");
+        noPets.classList.remove("alternatives");
     }
     petsPresent.classList.remove("active");
     assistancePetsPresent.classList.remove("active");
@@ -673,7 +686,11 @@ const arrival = document.querySelector("#arrival-box");
 
 const departureReturn = document.querySelector("#departure-box-return");
 const arrivalReturn = document.querySelector("#arrival-box-return");
-
+const moreInfo = document.querySelector("#more-info");
+const frequencyDaily = document.querySelector("#recurring-day");
+const frequencyWeekly = document.querySelector("#recurring-week");
+const frequencyMonthly = document.querySelector("#recurring-month");
+const frequencyChoose = document.querySelector("#recurring-choose");
 
 bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -704,6 +721,49 @@ if(departureReturn.classList.contains("active")){
     depOrArrReturn = "Ankomst";
 }
 
+let numberOfSeats = "";
+if(!oneSeat.classList.contains("alternatives")){
+    numberOfSeats = "1 sittplats";
+} else if(twoSeats.classList.contains("active")) {
+    numberOfSeats = "2 sittplatser";
+} else if(threeSeats.classList.contains("active")) {
+    numberOfSeats = "3 sittplatser"
+}
+
+let ifPets = "";
+if(!noPets.classList.contains("alternatives")){
+    ifPets = "Inga djur";
+} else if(petsPresent.classList.contains("active")){
+    ifPets = "Djur medtages"
+} else if(assistancePetsPresent.classList.contains("active")){
+    ifPets = "Djur medtages"
+}
+
+if (wheelChair.classList.contains("active")) {
+    bookedTrip.needs.push("Rullstol medtages");
+}
+
+if (extraHelp.classList.contains("active")) {
+    bookedTrip.needs.push("Extra hjälp behövs");
+}
+
+if (specialCar.classList.contains("active")){
+    bookedTrip.needs.push("Specialutrustad bil behövs");
+}
+
+let frequency = "";
+if (frequencyDaily.classList.contains("activated")){
+    frequency = "Återkommer Måndag-Fredag";
+} else if(frequencyWeekly.classList.contains("active")) {
+    frequency = "Återkommer varje vecka";
+} else if(frequencyMonthly.classList.contains("active")) {
+    frequency = "Återkommer varje månad";
+} else if(frequencyChoose.classList.contains("active")){
+    
+}
+
+
+
 const bookedTrip = {
     from: fromInput,
     to: toInput,
@@ -716,8 +776,12 @@ const bookedTrip = {
     returnTime: timeInputReturn.value,
     returnDeparr: depOrArrReturn,
     tripType: typeOfTrip,
+    recurringFrequency: frequency,
+    recurringUntil: untilValue,
+    seats: numberOfSeats,
+    pets: ifPets,
     needs: [],
-    extraInfo: ""
+    extraInfo: moreInfo.value
 }
 
 const bookedTripJson = JSON.stringify(bookedTrip);
