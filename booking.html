@@ -88,8 +88,7 @@
                     <label id="from-label" for="from-destination">Från:</label>
                     <input type="text" id="from-destination" name="from-destination" class="booking-input" required>
                     <label id="to-label" for="to-destination">Till:</label>
-                    <div id="switch-trip"><i class="fa-solid fa-up-down fa-2xl"
-                        style="color: rgb(0, 0, 0);"></i></div>
+                    <div id="switch-trip"><i class="fa-solid fa-up-down fa-2xl" style="color: rgb(0, 0, 0);"></i></div>
                     <input type="text" id="to-destination" name="to-destination" class="booking-input" required>
                 </div>
 
@@ -133,7 +132,7 @@
                                     class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
                         </div>
-                    
+
                         <div class="fieldset-choice hidden" id="round-trip">
                             <div class="fieldset-icon">
                                 <div id="check-round-trip" class="hidden">
@@ -155,9 +154,9 @@
                         <div class="recurrent-choices hidden">
                             <div class="radiobuttons">
                                 <label>
-                                <input type="radio" id="recurring-single-trip" name="recurring-trip"
-                                value="single" checked>
-                                Återkommande enkelresa
+                                    <input type="radio" id="recurring-single-trip" name="recurring-trip" value="single"
+                                        checked>
+                                    Återkommande enkelresa
                                 </label>
                             </div>
                             <div class="radiobuttons">
@@ -170,94 +169,90 @@
                             <div class="fieldset-choice activated" id="recurring-day">
                                 <div class="fieldset-icon" id="recurrent-every-day">
                                     <div id="every-day-check">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="fieldset-text">Varje vardag</p>
+                                    <p class="fieldset-text">Varje vardag</p>
                                 </div>
                             </div>
 
                             <div class="fieldset-choice alternatives" id="recurring-week">
                                 <div class="fieldset-icon" id="recurrent-every-week">
                                     <div id="every-week-check" class="hidden">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="fieldset-text">Varje vecka</p>
+                                    <p class="fieldset-text">Varje vecka</p>
                                 </div>
                             </div>
 
                             <div class="fieldset-choice alternatives" id="recurring-month">
                                 <div class="fieldset-icon" id="recurrent-every-month">
                                     <div id="every-month-check" class="hidden">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="fieldset-text">Varje månad</p>
+                                    <p class="fieldset-text">Varje månad</p>
                                 </div>
                             </div>
 
                             <div class="fieldset-choice alternatives" id="recurring-choose">
                                 <div class="fieldset-icon" id="recurrent-by-choice">
                                     <div id="recurrent-by-choice-check" class="hidden">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                        <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                     </div>
-                                <p class="fieldset-text">Välj veckodagar</p>
+                                    <p class="fieldset-text">Välj veckodagar</p>
                                 </div>
                             </div>
 
                             <div class="checkbuttons-recurring-trip hidden">
                                 <label>
-                                <input type="checkbox" id="recurring-monday" name="weekday-choice"
-                                value="monday">
-                                Måndagar
+                                    <input type="checkbox" id="recurring-monday" name="weekday-choice" value="monday">
+                                    Måndagar
                                 </label>
                                 <label>
-                                <input type="checkbox" id="recurring-tuesday" name="weekday-choice"
-                                value="tuesday">
-                               Tisdagar
+                                    <input type="checkbox" id="recurring-tuesday" name="weekday-choice" value="tuesday">
+                                    Tisdagar
                                 </label>
                                 <label>
-                                <input type="checkbox" id="recurring-wednesday" name="weekday-choice"
-                                value="wednesday">
-                               Onsdagar
+                                    <input type="checkbox" id="recurring-wednesday" name="weekday-choice"
+                                        value="wednesday">
+                                    Onsdagar
                                 </label>
                                 <label>
-                                <input type="checkbox" id="recurring-thursday" name="weekday-choice"
-                                value="thursday">
-                               Torsdagar
+                                    <input type="checkbox" id="recurring-thursday" name="weekday-choice"
+                                        value="thursday">
+                                    Torsdagar
                                 </label>
                                 <label>
-                                <input type="checkbox" id="recurring-friday" name="weekday-choice"
-                                value="friday">
-                               Fredagar
+                                    <input type="checkbox" id="recurring-friday" name="weekday-choice" value="friday">
+                                    Fredagar
                                 </label>
                                 <label>
-                                <input type="checkbox" id="recurring-saturday" name="weekday-choice"
-                                value="saturday">
-                               Lördagar
+                                    <input type="checkbox" id="recurring-saturday" name="weekday-choice"
+                                        value="saturday">
+                                    Lördagar
                                 </label>
                                 <label>
-                                <input type="checkbox" id="recurring-sunday" name="weekday-choice"
-                                value="sunday">
-                               Söndagar
+                                    <input type="checkbox" id="recurring-sunday" name="weekday-choice" value="sunday">
+                                    Söndagar
                                 </label>
                             </div>
-                    <div class="recurring-until hidden">
-                        <label>Denna resa ska gälla till och med: <br>
-                        <input type="date" id="recurring-date">
-                        </label>
-                        <label>
-                        <input type="checkbox" id="recurring-check">
-                        Tills vidare
-                        </label>
-                    </div>
-                    </div>
+                            <div class="recurring-until hidden">
+                                <label>Denna resa ska gälla till och med: <br>
+                                    <input type="date" id="recurring-date">
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="recurring-check">
+                                    Tills vidare
+                                </label>
+                            </div>
+                        </div>
 
                         <div class="fieldset-icon">
                             <button id="trip-arrow-up" class="choice-arrow hidden" type="button"><i
                                     class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
-                        
-                    </div>
+
                         </div>
+                    </div>
                 </fieldset>
             </div>
 
@@ -270,7 +265,7 @@
                             class="booking-input" required>
                         <label id="to-label-return" for="to-destination-return">Till:</label>
                         <div id="switch-return-trip">
-                        <i class="fa-solid fa-up-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            <i class="fa-solid fa-up-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                         </div>
                         <input type="text" id="to-destination-return" name="to-destination" class="booking-input"
                             required>
@@ -304,57 +299,57 @@
                 <div id="fieldset-gray-line"></div>
                 <fieldset>
                     <legend>Behov</legend>
-                
-                <div class="fieldset-content">
 
-                    <div class="fieldset-choice" id="no-needs">
-                        <div class="fieldset-icon">
-                            <div id="check-no-needs">
-                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
-                            </div>
+                    <div class="fieldset-content">
+
+                        <div class="fieldset-choice" id="no-needs">
+                            <div class="fieldset-icon">
+                                <div id="check-no-needs">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
                                 <p class="fieldset-text" id="needs-text">Inga särskilda behov</p>
-                        </div>
+                            </div>
 
                             <button id="needs-arrow-down" class="choice-arrow" type="button">
                                 <i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
                         </div>
 
-                    <div class="fieldset-choice alternatives hidden" id="wheel-chair">
-                        <div class="fieldset-icon">
-                            <div id="check-wheel-chair" class="hidden">
+                        <div class="fieldset-choice alternatives hidden" id="wheel-chair">
+                            <div class="fieldset-icon">
+                                <div id="check-wheel-chair" class="hidden">
                                     <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
-                            </div>
+                                </div>
                                 <p class="fieldset-text">Plats för rullstol</p>
-                        </div>
-                    </div>
-
-                    <div class="fieldset-choice alternatives hidden" id="extra-help">
-                        <div class="fieldset-icon">
-                            <div id="check-extra-help" class="hidden">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
+                        </div>
+
+                        <div class="fieldset-choice alternatives hidden" id="extra-help">
+                            <div class="fieldset-icon">
+                                <div id="check-extra-help" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
                                 <p class="fieldset-text">Hjälp vid på- och avstigning</p>
-                        </div>
-                    </div>
-
-                    <div class="fieldset-choice alternatives hidden" id="special-car">
-                        <div class="fieldset-icon">
-                            <div id="check-special-car" class="hidden">
-                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                             </div>
-                                <p class="fieldset-text">Bil med specialutrustning</p>
                         </div>
-                    </div>
 
-                    <div class="fieldset-icon">
+                        <div class="fieldset-choice alternatives hidden" id="special-car">
+                            <div class="fieldset-icon">
+                                <div id="check-special-car" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text">Bil med specialutrustning</p>
+                            </div>
+                        </div>
+
+                        <div class="fieldset-icon">
                             <button id="needs-arrow-up" class="choice-arrow hidden" type="button">
                                 <i class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
+                        </div>
+
                     </div>
 
-                </div>
-            
                 </fieldset>
             </div>
             <div class="fieldset-box">
@@ -364,7 +359,7 @@
                         <div class="fieldset-choice" id="one-seat">
                             <div class="fieldset-icon">
                                 <div id="check-one-seat">
-                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
                                 <p class="fieldset-text" id="seats-text">1 sittplats</p>
                             </div>
@@ -373,11 +368,11 @@
                                 <i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
                         </div>
-                    
+
                         <div class="fieldset-choice alternatives hidden" id="two-seats">
                             <div class="fieldset-icon">
                                 <div id="check-two-seats" class="hidden">
-                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
                                 <p class="fieldset-text">2 sittplatser</p>
                             </div>
@@ -386,7 +381,7 @@
                         <div class="fieldset-choice alternatives hidden" id="three-seats">
                             <div class="fieldset-icon">
                                 <div id="check-three-seats" class="hidden">
-                                <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
                                 </div>
                                 <p class="fieldset-text">3 sittplatser</p>
                             </div>
@@ -396,10 +391,66 @@
                             <button id="seats-arrow-up" class="choice-arrow hidden" type="button">
                                 <i class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
                             </button>
-                    </div>
+                        </div>
                     </div>
                 </fieldset>
             </div>
+
+            <div class="fieldset-box">
+                <fieldset>
+                    <legend>Sällskapsdjur/assistansdjur</legend>
+                    <div class="fieldset-content">
+                        <div class="fieldset-choice" id="no-pets">
+                            <div class="fieldset-icon">
+                                <div id="check-no-pets">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text" id="pets-text">Inga djur</p>
+                            </div>
+
+                            <button id="pets-arrow-down" class="choice-arrow" type="button">
+                                <i class="fa-solid fa-angle-down fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+                        </div>
+
+                        <div class="fieldset-choice alternatives hidden" id="pets-present">
+                            <div class="fieldset-icon">
+                                <div id="check-pets-present" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text">Sällskapsdjur medtages</p>
+                            </div>
+                        </div>
+
+                        <div class="fieldset-choice alternatives hidden" id="assistance-pets-present">
+                            <div class="fieldset-icon">
+                                <div id="check-assistance-present" class="hidden">
+                                    <i class="fa-solid fa-circle-check" style="color: rgb(0, 0, 0);"></i>
+                                </div>
+                                <p class="fieldset-text">Assistanshund medtages</p>
+                            </div>
+                        </div>
+
+                        <div class="fieldset-icon">
+                            <button id="pets-arrow-up" class="choice-arrow hidden" type="button">
+                                <i class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
+                            </button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="fieldset-box">
+                <fieldset>
+                    <legend id="info-legend">Något mer vi behöver veta?</legend>
+                    <div class="fieldset-content" id="box-for-info">
+                        <div class="fieldset-choice" id="info-input">
+                            <textarea id="more-info" name="more-info" rows="4" cols="50" aria-labelledby="info-legend" maxlength="250"
+                            placeholder="Max 250 tecken"></textarea>
+                        </div>
+                    </div>
+            
+                </fieldset>
+           </div>
         </form>
 
 

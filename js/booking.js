@@ -82,7 +82,7 @@ function activeInactive(activated, anAlternative) {
     anAlternative.forEach(function (toBeAlternative) {
         toBeAlternative.classList.add("alternatives");
         toBeAlternative.classList.remove("activated");
-        
+
     });
 }
 
@@ -129,8 +129,8 @@ const toDestinationReturn = document.querySelector("#to-destination-return");
 const presetText = document.querySelector("#type-of-trip-text");
 
 /* Öppnar typ av resa */
-typeOfTripArrow.addEventListener("click", function () {
-
+typeOfTripArrow.addEventListener("click", function (event) {
+    event.stopPropagation();
     if (recurrentTrip.classList.contains("active")) {
         presetText.textContent = "Enkelresa";
         reverseChoice(
@@ -140,8 +140,8 @@ typeOfTripArrow.addEventListener("click", function () {
         singleTrip.classList.remove("activated");
         singleTrip.classList.add("alternatives");
         recurrentTrip.classList.add("active");
-    
-    } else if(roundTrip.classList.contains("active")) {
+
+    } else if (roundTrip.classList.contains("active")) {
         presetText.textContent = "Enkelresa";
         reverseChoice(
             [roundTrip, checkRoundTrip, recurrentTrip],
@@ -156,8 +156,8 @@ typeOfTripArrow.addEventListener("click", function () {
         roundTrip.classList.remove("hidden");
         recurrentTrip.classList.remove("hidden");
     }
-        typeOfTripArrow.classList.add("hidden");
-        typeOfTripArrowHide.classList.remove("hidden");
+    typeOfTripArrow.classList.add("hidden");
+    typeOfTripArrowHide.classList.remove("hidden");
 });
 
 /* Gömmer typ av resa */
@@ -177,7 +177,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
     else if (
         roundTrip.classList.contains("active")) {
         presetText.textContent = "Tur och retur";
-        reverseChoice([checkSingleTrip],[roundTrip, recurrentTrip])
+        reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
         singleTrip.classList.remove("activated");
         singleTrip.classList.remove("alternatives");
     }
@@ -189,7 +189,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
         singleTrip.classList.remove("activated");
         singleTrip.classList.remove("alternatives");
     }
-reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
+    reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
 });
 
 
@@ -256,7 +256,7 @@ const recurringDate = document.querySelector("#recurring-date");
 recurrentTrip.addEventListener("click", function () {
 
     if (typeOfTripArrow.classList.contains("hidden")) {
-        reverseChoice([ChoicesForRecurrentTrips,recurringUntil, checkRecurrentTrip],
+        reverseChoice([ChoicesForRecurrentTrips, recurringUntil, checkRecurrentTrip],
             [checkRoundTrip, checkSingleTrip, returnTrip])
         recurrentTrip.classList.add("active");
         roundTrip.classList.remove("active");
@@ -288,28 +288,28 @@ recurringSingleTrip.addEventListener("change", function () {
 /* Knapparna för i vilken frekvens de återkommande resorna är */
 
 recurringDay.addEventListener("click", function () {
-    reverseChoice([everyDayCheck], [everyWeekCheck,everyMonthCheck,chooseCheck,choiceOfDays])
+    reverseChoice([everyDayCheck], [everyWeekCheck, everyMonthCheck, chooseCheck, choiceOfDays])
     activeInactive([recurringDay], [recurringWeek, recurringMonth, recurringChoose])
 });
 
 recurringWeek.addEventListener("click", function () {
-    reverseChoice([everyWeekCheck], 
+    reverseChoice([everyWeekCheck],
         [everyDayCheck, everyMonthCheck, chooseCheck, choiceOfDays])
     activeInactive([recurringWeek],
-         [recurringDay, recurringMonth, recurringChoose])
+        [recurringDay, recurringMonth, recurringChoose])
 });
 
 recurringMonth.addEventListener("click", function () {
     reverseChoice([everyMonthCheck],
-         [everyDayCheck, everyWeekCheck, chooseCheck, choiceOfDays])
+        [everyDayCheck, everyWeekCheck, chooseCheck, choiceOfDays])
     activeInactive([recurringMonth],
-         [recurringDay, recurringWeek, recurringChoose])
+        [recurringDay, recurringWeek, recurringChoose])
 });
 
 recurringChoose.addEventListener("click", function () {
-    reverseChoice([chooseCheck, choiceOfDays], 
+    reverseChoice([chooseCheck, choiceOfDays],
         [everyDayCheck, everyWeekCheck, everyMonthCheck])
-    activeInactive([recurringChoose], 
+    activeInactive([recurringChoose],
         [recurringDay, recurringWeek, recurringMonth])
 });
 
@@ -364,16 +364,26 @@ const extraHelpCheck = document.querySelector("#check-extra-help");
 const specialCarCheck = document.querySelector("#check-special-car");
 const presetNeedsText = document.querySelector("#needs-text");
 
-openNeeds.addEventListener("click", function () {
-if(wheelChair.classList.contains("active")) {
-    noNeeds.classList.remove("activated");
-    console.log("Rullstolsalternativet är aktivt");
-} else {
-    presetNeedsText.textContent = "Inga särskilda behov"}
+openNeeds.addEventListener("click", function (event) {
+    event.stopPropagation();
+    if (
+        wheelChair.classList.contains("active") ||
+        extraHelp.classList.contains("active") ||
+        specialCar.classList.contains("active")
+    ) {
+        presetNeedsText.textContent = "Inga särskilda behov"
+        noNeeds.classList.remove("activated");
+        noNeedsCheck.classList.add("hidden");
+        noNeeds.classList.add("alternatives");
+    }
+    else {
+        noNeeds.classList.add("activated");
+        presetNeedsText.textContent = "Inga särskilda behov"
+        noNeeds.classList.add("activated");
+    }
 
-    reverseChoice([specialCar, extraHelp, closeNeeds, wheelChair], 
-        [openNeeds])
-    
+    reverseChoice([specialCar, extraHelp, closeNeeds, wheelChair],
+        [openNeeds]);
 });
 
 closeNeeds.addEventListener("click", function () {
@@ -384,7 +394,7 @@ closeNeeds.addEventListener("click", function () {
     ) {
         presetNeedsText.textContent = "Behov är angivna"
     }
-    reverseChoice([noNeedsCheck], 
+    reverseChoice([noNeedsCheck],
         [wheelChair, extraHelp, specialCar, closeNeeds])
     noNeeds.classList.remove("activated");
     noNeeds.classList.remove("alternatives");
@@ -393,7 +403,7 @@ closeNeeds.addEventListener("click", function () {
 
 noNeeds.addEventListener("click", function () {
     if (openNeeds.classList.contains("hidden")) {
-        reverseChoice([noNeedsCheck], 
+        reverseChoice([noNeedsCheck],
             [wheelChairCheck, extraHelpCheck, specialCarCheck])
         noNeeds.classList.add("activated");
         wheelChair.classList.remove("active");
@@ -403,53 +413,44 @@ noNeeds.addEventListener("click", function () {
 });
 
 wheelChair.addEventListener("click", function () {
-    if(wheelChair.classList.contains("active")){
+    if (wheelChair.classList.contains("active")) {
         wheelChair.classList.remove("active");
         wheelChairCheck.classList.add("hidden");
-    } else{
+    } else {
         wheelChair.classList.add("active");
         noNeeds.classList.add("alternatives");
         noNeeds.classList.remove("activated");
         noNeedsCheck.classList.add("hidden");
-        wheelChairCheck.classList.remove("hidden")}
+        wheelChairCheck.classList.remove("hidden")
+    }
 });
 
 extraHelp.addEventListener("click", function () {
-if(extraHelp.classList.contains("active")){
-    extraHelp.classList.remove("active");
-    extraHelpCheck.classList.add("hidden");
-} else{
-    extraHelp.classList.add("active");
-    extraHelpCheck.classList.remove("hidden");
+    if (extraHelp.classList.contains("active")) {
+        extraHelp.classList.remove("active");
+        extraHelpCheck.classList.add("hidden");
+    } else {
+        extraHelp.classList.add("active");
+        extraHelpCheck.classList.remove("hidden");
         noNeeds.classList.add("alternatives");
         noNeeds.classList.remove("activated");
         noNeedsCheck.classList.add("hidden");
-        }
+    }
 });
 
 specialCar.addEventListener("click", function () {
-    if(specialCar.classList.contains("active")){
+    if (specialCar.classList.contains("active")) {
         specialCar.classList.remove("active");
         specialCarCheck.classList.add("hidden");
     } else {
         specialCar.classList.add("active");
-    specialCarCheck.classList.remove("hidden");
+        specialCarCheck.classList.remove("hidden");
         noNeeds.classList.add("alternatives");
         noNeeds.classList.remove("activated");
-        noNeedsCheck.classList.add("hidden");}
+        noNeedsCheck.classList.add("hidden");
     }
+}
 );
-
-/* function reverseChoice(activate, elementsToHide) {
-    activate.forEach(function (hiddenElement) {
-        hiddenElement.classList.remove("hidden");
-    });
-
-    elementsToHide.forEach(function (seenElement) {
-        seenElement.classList.add("hidden");
-    });
-} */
-
 
 /* För sittplatser */
 const oneSeat = document.querySelector("#one-seat");
@@ -462,19 +463,34 @@ const seatsArrowOpen = document.querySelector("#seats-arrow-down");
 const seatsArrowClose = document.querySelector("#seats-arrow-up");
 const seatsText = document.querySelector("#seats-text");
 
-seatsArrowOpen.addEventListener("click", function () {
+seatsArrowOpen.addEventListener("click", function (event) {
+    event.stopPropagation();
+    if (twoSeats.classList.contains("active") ||
+        threeSeats.classList.contains("active")) {
+        oneSeat.classList.add("alternatives");
+        seatsText.textContent = "1 sittplats"
+        oneSeatCheck.classList.add("hidden");
+    } else {
+        oneSeat.classList.add("activated");
+    }
     reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen])
-oneSeat.classList.add("activated");
 });
 
 seatsArrowClose.addEventListener("click", function () {
-    if(twoSeats.classList.contains("active")) {
-
+    if (twoSeats.classList.contains("active")) {
+        seatsText.textContent = "2 sittplatser"
+        oneSeat.classList.remove("alternatives");
+    } else if (threeSeats.classList.contains("active")) {
+        seatsText.textContent = "3 sittplatser"
+        oneSeat.classList.remove("alternatives");
     }
-})
+    oneSeat.classList.remove("activated");
+    oneSeat.classList.remove("alternatives");
+    reverseChoice([oneSeatCheck, seatsArrowOpen], [twoSeats, threeSeats, seatsArrowClose]);
+});
 
-oneSeat.addEventListener("click", function() {
-    if (seatsArrowOpen.classList.contains("hidden")){
+oneSeat.addEventListener("click", function () {
+    if (seatsArrowOpen.classList.contains("hidden")) {
         oneSeat.classList.add("activated");
         oneSeatCheck.classList.remove("hidden");
     }
@@ -484,7 +500,7 @@ oneSeat.addEventListener("click", function() {
     threeSeatsCheck.classList.add("hidden");
 });
 
-twoSeats.addEventListener("click", function (){
+twoSeats.addEventListener("click", function () {
     reverseChoice([twoSeatsCheck], [oneSeatCheck, threeSeatsCheck])
     twoSeats.classList.add("active");
     oneSeat.classList.remove("activated");
@@ -492,10 +508,80 @@ twoSeats.addEventListener("click", function (){
     threeSeats.classList.remove("active");
 });
 
-threeSeats.addEventListener("click", function (){
+threeSeats.addEventListener("click", function () {
     reverseChoice([threeSeatsCheck], [oneSeatCheck, twoSeatsCheck])
     threeSeats.classList.add("active");
     twoSeats.classList.remove("active");
     oneSeat.classList.remove("activated");
     oneSeat.classList.add("alternatives");
+});
+
+const noPets = document.querySelector("#no-pets");
+const petsPresent = document.querySelector("#pets-present");
+const assistancePetsPresent = document.querySelector("#assistance-pets-present");
+const noPetsCheck = document.querySelector("#check-no-pets");
+const petsPresentCheck = document.querySelector("#check-pets-present");
+const assistancePetsCheck = document.querySelector("#check-assistance-present");
+const petsOpen = document.querySelector("#pets-arrow-down");
+const petsClose = document.querySelector("#pets-arrow-up");
+const petsText = document.querySelector("#pets-text");
+/* function reverseChoice(activate, elementsToHide) {
+    activate.forEach(function (hiddenElement) {
+        hiddenElement.classList.remove("hidden");
+    });
+
+    elementsToHide.forEach(function (seenElement) {
+        seenElement.classList.add("hidden");
+    });
+} */
+petsOpen.addEventListener("click", function (event) {
+    event.stopPropagation();
+    if (petsPresent.classList.contains("active") ||
+        assistancePetsPresent.classList.contains("active")) {
+        noPets.classList.remove("activated");
+        noPetsCheck.classList.add("hidden");
+        noPets.classList.add("alternatives");
+        petsText.textContent = "Inga djur"
+    } else {
+        noPets.classList.add("activated");
+    }
+    reverseChoice([petsPresent, assistancePetsPresent, petsClose], [petsOpen]);
+});
+
+petsClose.addEventListener("click", function () {
+    if (petsPresent.classList.contains("active") ||
+        assistancePetsPresent.classList.contains("active")) {
+        petsText.textContent = "Djur medtages"
+        noPetsCheck.classList.remove("hidden");
+    }
+    noPets.classList.remove("activated");
+    noPets.classList.remove("alternatives");
+    reverseChoice([petsOpen], [petsClose, petsPresent, assistancePetsPresent]);
+});
+
+noPets.addEventListener("click", function () {
+    if (petsOpen.classList.contains("hidden")) {
+        noPets.classList.add("activated");
+        noPetsCheck.classList.remove("hidden");
+    }
+    petsPresent.classList.remove("active");
+    assistancePetsPresent.classList.remove("active");
+    petsPresentCheck.classList.add("hidden");
+    assistancePetsCheck.classList.add("hidden");
+});
+
+petsPresent.addEventListener("click", function () {
+    reverseChoice([petsPresentCheck], [assistancePetsCheck, noPetsCheck]);
+    noPets.classList.remove("activated");
+    noPets.classList.add("alternatives");
+    petsPresent.classList.add("active");
+    assistancePetsPresent.classList.remove("active");
+});
+
+assistancePetsPresent.addEventListener("click", function () {
+    reverseChoice([assistancePetsCheck], [petsPresentCheck, noPetsCheck]);
+    noPets.classList.remove("activated");
+    noPets.classList.add("alternatives");
+    petsPresent.classList.remove("active");
+    assistancePetsPresent.classList.add("active");
 });
