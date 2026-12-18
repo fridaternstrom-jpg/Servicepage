@@ -50,14 +50,51 @@ infoCloseArrow.addEventListener("click", function () {
 
 /* Skapar resor som finns i localStorage när sidan laddas */
 
-document.addEventListener("DOMContentLoaded", function () {
-const bookedTripJson = localStorage.getItem("bookedTrip");
+/*  document.addEventListener("DOMContentLoaded", function () {
+const bookedTripsJson = localStorage.getItem("bookedTrips");
 
-if (bookedTripJson === null) {
+if (bookedTripsJson === null) {
     return;
 }
+const hidePreset = document.querySelector(".preset-booking");
+hidePreset.classList.add("hidden");
+const bookedTrips = JSON.parse(bookedTripsJson);
 
-const bookedTrip = JSON.parse(bookedTripJson);
-const bookedTripInfo = document.querySelector(".booking");
+bookedTrips.forEach(trip => {
+    const allTrips = document.querySelector(".booked-trips");
+    const thisTrip = document.createElement("div");
+    thisTrip.classList.add("booking");
+    allTrips.appendChild(thisTrip);
+    const dateForTrip = document.querySelector(".booking-date");
+    thisTrip.appendChild(dateForTrip);
+
+    const date = new Date(trip.date + "T12:00:00");
+    dateForTrip.textContent = date.toLocaleDateString("sv-SE", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    });
 
 });
+
+});*/
+
+/* const bookedTrip = {
+            from: fromDestination.value,
+            to: toDestination.value,
+            date: dateInput.value,
+            time: timeInput.value,
+            deparr: depOrArr,
+            returnFrom: fromDestinationReturn.value,
+            returnTo: toDestinationReturn.value,
+            returnDate: dateInputReturn.value,
+            returnTime: timeInputReturn.value,
+            returnDeparr: depOrArrReturn,
+            tripType: typeOfTrip,
+            recurringFrequency: frequency,
+            recurringUntil: untilValue,
+            seats: numberOfSeats,
+            pets: ifPets,
+            needs: [],
+            extraInfo: moreInfo.value
+        } */

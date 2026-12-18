@@ -841,17 +841,21 @@ let typeOfTrip = "";
 
         
 
-
+        /* Hämtar eventuella redan bokade resor från storage */
         let bookedTripsJson = localStorage.getItem("bookedTrips");
 
+        /* Skapar ny array att lägga resorna i */
         let bookedTrips = [];
 
+        /* Om det finns resor, fyll arrayen med dem */
         if(bookedTripsJson !== null) {
             bookedTrips = JSON.parse(bookedTripsJson);
         }
 
+        /* Pushar den nya resan in i arrayen */
         bookedTrips.push(bookedTrip);
 
+        /* Lägger in arrayen i storage, och omvandlar den till JSON */
         localStorage.setItem("bookedTrips", JSON.stringify(bookedTrips));
 
         window.location.href = "booked.html";
