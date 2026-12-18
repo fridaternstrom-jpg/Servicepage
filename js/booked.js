@@ -50,23 +50,36 @@ infoCloseArrow.addEventListener("click", function () {
 
 /* Skapar resor som finns i localStorage när sidan laddas */
 
-/*  document.addEventListener("DOMContentLoaded", function () {
+ document.addEventListener("DOMContentLoaded", function () {
+
+/* Tittar vilka resor som finns sparade */
 const bookedTripsJson = localStorage.getItem("bookedTrips");
 
+/* Om det inte finns några, gör inget */
 if (bookedTripsJson === null) {
     return;
 }
+/* Om det finns, göm "du har inga bokade resor" */
 const hidePreset = document.querySelector(".preset-booking");
 hidePreset.classList.add("hidden");
+
+/* Gör om resorna från storage till sin originalform */
 const bookedTrips = JSON.parse(bookedTripsJson);
 
+/* Loopar resorna var för sig */
 bookedTrips.forEach(trip => {
-    const allTrips = document.querySelector(".booked-trips");
-    const thisTrip = document.createElement("div");
-    thisTrip.classList.add("booking");
-    allTrips.appendChild(thisTrip);
-    const dateForTrip = document.querySelector(".booking-date");
-    thisTrip.appendChild(dateForTrip);
+
+    /* Hämtar mall för nya bokningar genom kloning*/
+    const template = document.querySelector(".for-bookings");
+    const thisTrip = template.cloneNode(true);
+    thisTrip.classList.remove("hidden");
+    thisTrip.classList.remove("for-bookings");
+    document.querySelector(".booked-trips").appendChild(thisTrip);
+
+    /* Lägger in datan från själva resan */
+
+    /* Datum */
+    const dateForTrip = thisTrip.querySelector(".booking-date");
 
     const date = new Date(trip.date + "T12:00:00");
     dateForTrip.textContent = date.toLocaleDateString("sv-SE", {
@@ -75,9 +88,57 @@ bookedTrips.forEach(trip => {
         month: "long"
     });
 
+    /* Om det är avgång eller ankomst */
+    const depArr = thisTrip.querySelector(".deparr");
+    depArr.textContent = trip.deparr;
+
+    /* Tid */
+    const timeForTrip = thisTrip.querySelector(".booking-time");
+    timeForTrip.textContent = trip.time;
+
+    /* Resan går från */
+    const fromTrip = thisTrip.querySelector(".from");
+    fromTrip.textContent = trip.from;
+
+    /* Resan går till */
+    const toTrip = thisTrip.querySelector(".to");
+    toTrip.textContent = trip.to;
+
+    /* Särskilda behov, och alla som är i små blå rutor*/
+    const blueBox = thisTrip.querySelector(".blue-infoboxes");
+
+    trip.needs.forEach(need => {
+        const newNeed = document.createElement("div");
+        newNeed.classList.add("blue-p");
+
+        const newIcon = document.createElement("i");
+        newIcon.classList.add("fa-solid", "fa-circle-check");
+
+        const newText = document.createElement("p");
+        newText.textContent = need;
+
+        newNeed.appendChild(newIcon);
+        newNeed.appendChild(newText);
+        blueBox.appendChild(newNeed);
+    });
+
+    /* Sittplatser */
+
+    const newSeating = document.createElement("div");
+    newSeating.classList.add("blue-p");
+    const numberOfSeats = document.createElement("p");
+    const seatingIcon = document.createElement("i");
+    seatingIcon.classList.add("fa-solid", "fa-circle-check");
+    numberOfSeats.textContent = trip.seats;
+    newSeating.appendChild(seatingIcon);
+    newSeating.appendChild(numberOfSeats);
+    blueBox.appendChild(newSeating);
+
+
+
 });
 
-});*/
+});
 
 /* const bookedTrip = {
             from: fromDestination.value,
