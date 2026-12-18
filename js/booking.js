@@ -160,16 +160,49 @@ typeOfTripArrow.addEventListener("click", function (event) {
 });
 
 function validateRecurring() {
-const recurringErrors = document.querySelector("#recurring-errors");
-            recurringErrors.innerHTML = "";
-            let errorArr = [];
+    const recurringErrors = document.querySelector("#recurring-errors");
+    const checkButtonsRecurring = document.querySelector(".checkbuttons-recurring-trip");
+    recurringDate.style.border = "none";
+    checkButtonsRecurring.style.border = "none";
+    recurringErrors.innerHTML = "";
+    recurringErrors.classList.add("hidden");
+    let errorArr = [];
+    console.log("vi är här");
 
 
-if(!recurringDate.value === "" ||
-    recurringCheck.checked
-) { return true;
+    if (recurringDate.value === "" && !recurringCheck.checked) {
+        errorArr.push(`Ange sluttid för den återkommande resan`);
+        recurringDate.style.border = "2px solid red";
+    }
 
-}else return false;
+    if (recurringChoose.classList.contains("activated")) {
+
+        let atLeastOneChecked = false;
+
+        weekdayChoice.forEach(day => {
+            if (day.checked) {
+                atLeastOneChecked = true;
+            }
+        });
+
+        if (!atLeastOneChecked) {
+            errorArr.push(`Ange vilka dagar som resan ska gälla för`);
+            checkButtonsRecurring.style.border = "2px solid red";
+        }
+    }
+
+    errorArr.forEach(error => {
+        const errorLi = document.createElement("li");
+        const errorText = document.createTextNode(error);
+
+        errorLi.appendChild(errorText);
+        recurringErrors.appendChild(errorLi);
+    });
+    if (errorArr.length > 0) {
+        recurringErrors.classList.remove("hidden");
+        return false;
+    }
+    return true;
 
 }
 
@@ -186,6 +219,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
         presetText.textContent = "Enkelresa";
         singleTrip.classList.remove("activated");
         singleTrip.classList.remove("alternatives");
+        reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
     }
 
     else if (
@@ -194,22 +228,19 @@ typeOfTripArrowHide.addEventListener("click", function () {
         reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
         singleTrip.classList.remove("activated");
         singleTrip.classList.remove("alternatives");
+        reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
     }
 
     else if (recurrentTrip.classList.contains("active")) {
 
-            if(validateRecurring() === true){
-                presetText.textContent = "Återkommande";
-                reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
-                singleTrip.classList.remove("activated");
-                singleTrip.classList.remove("alternatives");
-            } else if(validateRecurring() === false){
-
-            }
-            
-        
+        if (validateRecurring() === true) {
+            presetText.textContent = "Återkommande";
+            reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
+            singleTrip.classList.remove("activated");
+            singleTrip.classList.remove("alternatives");
+            reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
+        }
     }
-    reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
 });
 
 
@@ -271,6 +302,7 @@ const choiceOfDays = document.querySelector(".checkbuttons-recurring-trip");
 const recurringUntil = document.querySelector(".recurring-until");
 const recurringCheck = document.querySelector("#recurring-check");
 const recurringDate = document.querySelector("#recurring-date");
+const weekdayChoice = document.querySelectorAll(`input[name="weekday-choice"]`);
 
 /* Val för återkommande resor */
 recurrentTrip.addEventListener("click", function () {
@@ -691,7 +723,7 @@ function validateForm() {
 
 /* Läser in om det gäller avgång - då ska den ha klassen active*/
 const departure = document.querySelector("#departure-box");
-/* Samma, fast för ankomst */ 
+/* Samma, fast för ankomst */
 const arrival = document.querySelector("#arrival-box");
 
 const departureReturn = document.querySelector("#departure-box-return");
@@ -706,100 +738,108 @@ bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (validateForm() === true) {
 
-let typeOfTrip = "";
-if(!singleTrip.classList.contains("alternatives")){
-    typeOfTrip = "Enkelresa";
-} else if(roundTrip.classList.contains("active")){
-    typeOfTrip = "Tur och retur";
-} else if(recurringSingleTrip.checked){
-    typeOfTrip = "Återkommande enkelresa"
-} else if(recurringRoundTrip.checked){
-    typeOfTrip = "Återkommande tur och retur"
-}
+        let typeOfTrip = "";
+        if (!singleTrip.classList.contains("alternatives")) {
+            typeOfTrip = "Enkelresa";
+        } else if (roundTrip.classList.contains("active")) {
+            typeOfTrip = "Tur och retur";
+        } else if (recurringSingleTrip.checked) {
+            typeOfTrip = "Återkommande enkelresa"
+        } else if (recurringRoundTrip.checked) {
+            typeOfTrip = "Återkommande tur och retur"
+        }
 
-let depOrArr = "";
-if(departure.classList.contains("active")){
-    depOrArr = "Avgång";
-}else if (arrival.classList.contains("active")){
-    depOrArr = "Ankomst";
-}
+        let depOrArr = "";
+        if (departure.classList.contains("active")) {
+            depOrArr = "Avgång";
+        } else if (arrival.classList.contains("active")) {
+            depOrArr = "Ankomst";
+        }
 
-let depOrArrReturn = "";
-if(departureReturn.classList.contains("active")){
-    depOrArrReturn = "Avgång";
-} else if(arrivalReturn.classList.contains("active")){
-    depOrArrReturn = "Ankomst";
-}
+        let depOrArrReturn = "";
+        if (departureReturn.classList.contains("active")) {
+            depOrArrReturn = "Avgång";
+        } else if (arrivalReturn.classList.contains("active")) {
+            depOrArrReturn = "Ankomst";
+        }
 
-let numberOfSeats = "";
-if(!oneSeat.classList.contains("alternatives")){
-    numberOfSeats = "1 sittplats";
-} else if(twoSeats.classList.contains("active")) {
-    numberOfSeats = "2 sittplatser";
-} else if(threeSeats.classList.contains("active")) {
-    numberOfSeats = "3 sittplatser"
-}
+        let numberOfSeats = "";
+        if (!oneSeat.classList.contains("alternatives")) {
+            numberOfSeats = "1 sittplats";
+        } else if (twoSeats.classList.contains("active")) {
+            numberOfSeats = "2 sittplatser";
+        } else if (threeSeats.classList.contains("active")) {
+            numberOfSeats = "3 sittplatser"
+        }
 
-let ifPets = "";
-if(!noPets.classList.contains("alternatives")){
-    ifPets = "Inga djur";
-} else if(petsPresent.classList.contains("active")){
-    ifPets = "Djur medtages"
-} else if(assistancePetsPresent.classList.contains("active")){
-    ifPets = "Djur medtages"
-}
+        let ifPets = "";
+        if (!noPets.classList.contains("alternatives")) {
+            ifPets = "Inga djur";
+        } else if (petsPresent.classList.contains("active")) {
+            ifPets = "Djur medtages"
+        } else if (assistancePetsPresent.classList.contains("active")) {
+            ifPets = "Djur medtages"
+        }
 
-if (wheelChair.classList.contains("active")) {
-    bookedTrip.needs.push("Rullstol medtages");
-}
+        if (wheelChair.classList.contains("active")) {
+            bookedTrip.needs.push("Rullstol medtages");
+        }
 
-if (extraHelp.classList.contains("active")) {
-    bookedTrip.needs.push("Extra hjälp behövs");
-}
+        if (extraHelp.classList.contains("active")) {
+            bookedTrip.needs.push("Extra hjälp behövs");
+        }
 
-if (specialCar.classList.contains("active")){
-    bookedTrip.needs.push("Specialutrustad bil behövs");
-}
+        if (specialCar.classList.contains("active")) {
+            bookedTrip.needs.push("Specialutrustad bil behövs");
+        }
 
-let frequency = "";
-if (frequencyDaily.classList.contains("activated")){
-    frequency = "Återkommer Måndag-Fredag";
-} else if(frequencyWeekly.classList.contains("active")) {
-    frequency = "Återkommer varje vecka";
-} else if(frequencyMonthly.classList.contains("active")) {
-    frequency = "Återkommer varje månad";
-} else if(frequencyChoose.classList.contains("active")){
-    
-}
+        let frequency = "";
+        if (frequencyDaily.classList.contains("activated")) {
+            frequency = "Återkommer Måndag-Fredag";
+        } else if (frequencyWeekly.classList.contains("activated")) {
+            frequency = "Återkommer varje vecka";
+        } else if (frequencyMonthly.classList.contains("activated")) {
+            frequency = "Återkommer varje månad";
+        } else if (frequencyChoose.classList.contains("activated")) {
+            let selectedDays = [];
+
+            weekdayChoice.forEach(day => {
+                if(day.checked) {
+                    selectedDays.push(day.value);
+                }
+            });
+            frequency = selectedDays;
+
+        }
 
 
 
-const bookedTrip = {
-    from: fromInput,
-    to: toInput,
-    date: dateInput.value,
-    time: timeInput.value,
-    deparr : depOrArr,
-    returnFrom: fromDestinationReturn.value,
-    returnTo: toDestinationReturn.value,
-    returnDate: dateInputReturn.value,
-    returnTime: timeInputReturn.value,
-    returnDeparr: depOrArrReturn,
-    tripType: typeOfTrip,
-    recurringFrequency: frequency,
-    recurringUntil: untilValue,
-    seats: numberOfSeats,
-    pets: ifPets,
-    needs: [],
-    extraInfo: moreInfo.value
-}
+        const bookedTrip = {
+            from: fromDestination.value,
+            to: toDestination.value,
+            date: dateInput.value,
+            time: timeInput.value,
+            deparr: depOrArr,
+            returnFrom: fromDestinationReturn.value,
+            returnTo: toDestinationReturn.value,
+            returnDate: dateInputReturn.value,
+            returnTime: timeInputReturn.value,
+            returnDeparr: depOrArrReturn,
+            tripType: typeOfTrip,
+            recurringFrequency: frequency,
+            recurringUntil: untilValue,
+            seats: numberOfSeats,
+            pets: ifPets,
+            needs: [],
+            extraInfo: moreInfo.value
+        }
 
-const bookedTripJson = JSON.stringify(bookedTrip);
+        const bookedTripJson = JSON.stringify(bookedTrip);
 
-localStorage.setItem("bookedTrip", bookedTripJson);
+        localStorage.setItem("bookedTrip", bookedTripJson);
 
-/* För att skicka vidare till bokade resor: 
-window.location.href = "booked.html";*/
+        /* För att skicka vidare till bokade resor: 
+        window.location.href = "booked.html";*/
 
     }
 

@@ -833,6 +833,16 @@ flex-direction: column;
 gap: 10px;
 }
 
+#recurring-errors {
+    border: 2px solid red;
+    margin: 20px;
+    
+}
+
+#recurring-errors li {
+    padding: 10px;
+}
+
 /* Avdelning för behov */
 
 .fieldset-gray-line {
