@@ -994,8 +994,8 @@ gap: 10px;
     border-radius: 10px;
     padding: 10px;
     display: grid;
-    grid-template-columns: 1fr 1fr 0.5fr;
-    grid-template-rows: repeat(7, 1fr);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(7, auto);
     width: 80%;
 }
 
@@ -1005,17 +1005,114 @@ gap: 10px;
 }
 
 .booking-date {
-    grid-column: 2/4;
+    grid-column: 1/3;
     grid-row: 1;
+    justify-self: end;
+    margin: 20px 20px 5px 0;
+    font-size: 1.1rem;
 }
 
 .depparr {
     grid-column: 2;
     grid-row: 2;
+    font-size: 1.1rem;
+    margin: 0;
 }
 
 .booking-time {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 2;
+    justify-self: end;
+    margin: 0 20px;
+    font-size: 1.1rem;
 }
+
+.from-icon {
+    grid-row: 3;
+    grid-column: 1;
+    align-self: center;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.to-icon {
+    grid-row: 4;
+    grid-column: 1;
+    align-self: center;
+    margin-left: 20px;
+}
+
+.from {
+    border: solid 1px var(--gray-accent);
+    border-radius: 5px;
+    padding: 5px 10px;
+    grid-row: 3;
+    grid-column: 1/3;
+    margin: 20px 20px 0 60px;
+    font-size: 1.2rem;
+}
+
+.to {
+    border: solid 1px var(--gray-accent);
+    border-radius: 5px;
+    padding: 5px 10px;
+    grid-row: 4;
+    grid-column: 1/3;
+    margin-left: 60px;
+    margin-right: 20px;
+    font-size: 1.2rem;
+}
+
+.blue-infoboxes {
+    grid-column: 1/3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: solid 1px var(--gray-accent);
+}
+
+.blue-p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background-color: var(--bright-accent);
+    font-size: 1.2rem;
+    margin: 10px 10px 0;                                                                                                                                                                                                                                                                                                                        
+}
+
+.blue-p p {
+    margin: 10px;
+}
+
+.cancel-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--no-color);
+    text-decoration: none;
+    color: black;
+    font-size: 1.3rem;
+    border: 1px solid var(--gray-accent);
+    border-radius: 5px;
+    margin: 10px;
+    padding: 10px 5px;
+}
+
+.change-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ok-color);
+    text-decoration: none;
+    color: black;
+    font-size: 1.3rem;
+    border: 1px solid var(--gray-accent);
+    border-radius: 5px;
+    margin: 10px;
+    padding: 10px 5px;
+}
+
+
 
