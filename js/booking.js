@@ -738,7 +738,8 @@ bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (validateForm() === true) {
 
-        let typeOfTrip = "";
+
+let typeOfTrip = "";
         if (!singleTrip.classList.contains("alternatives")) {
             typeOfTrip = "Enkelresa";
         } else if (roundTrip.classList.contains("active")) {
@@ -781,18 +782,6 @@ bookingForm.addEventListener("submit", function (event) {
             ifPets = "Djur medtages"
         }
 
-        if (wheelChair.classList.contains("active")) {
-            bookedTrip.needs.push("Rullstol medtages");
-        }
-
-        if (extraHelp.classList.contains("active")) {
-            bookedTrip.needs.push("Extra hjälp behövs");
-        }
-
-        if (specialCar.classList.contains("active")) {
-            bookedTrip.needs.push("Specialutrustad bil behövs");
-        }
-
         let frequency = "";
         if (frequencyDaily.classList.contains("activated")) {
             frequency = "Återkommer Måndag-Fredag";
@@ -809,10 +798,14 @@ bookingForm.addEventListener("submit", function (event) {
                 }
             });
             frequency = selectedDays;
-
         }
 
-
+        let  untilValue = "";
+        if (recurringDate.value !== ""){
+            untilValue = recurringDate.value;
+        } else if (recurringCheck.checked) {
+            untilValue = "Tills vidare";
+        }
 
         const bookedTrip = {
             from: fromDestination.value,
@@ -834,12 +827,34 @@ bookingForm.addEventListener("submit", function (event) {
             extraInfo: moreInfo.value
         }
 
-        const bookedTripJson = JSON.stringify(bookedTrip);
+        if (wheelChair.classList.contains("active")) {
+            bookedTrip.needs.push("Rullstol medtages");
+        }
 
-        localStorage.setItem("bookedTrip", bookedTripJson);
+        if (extraHelp.classList.contains("active")) {
+            bookedTrip.needs.push("Extra hjälp behövs");
+        }
 
-        /* För att skicka vidare till bokade resor: 
-        window.location.href = "booked.html";*/
+        if (specialCar.classList.contains("active")) {
+            bookedTrip.needs.push("Specialutrustad bil behövs");
+        }
+
+        
+
+
+        let bookedTripsJson = localStorage.getItem("bookedTrips");
+
+        let bookedTrips = [];
+
+        if(bookedTripsJson !== null) {
+            bookedTrips = JSON.parse(bookedTripsJson);
+        }
+
+        bookedTrips.push(bookedTrip);
+
+        localStorage.setItem("bookedTrips", JSON.stringify(bookedTrips));
+
+        window.location.href = "booked.html";
 
     }
 
