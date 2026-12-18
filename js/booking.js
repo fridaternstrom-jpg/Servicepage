@@ -160,6 +160,16 @@ typeOfTripArrow.addEventListener("click", function (event) {
 });
 
 function validateRecurring() {
+const recurringErrors = document.querySelector("#recurring-errors");
+            recurringErrors.innerHTML = "";
+            let errorArr = [];
+
+
+if(!recurringDate.value === "" ||
+    recurringCheck.checked
+) { return true;
+
+}else return false;
 
 }
 
@@ -193,6 +203,8 @@ typeOfTripArrowHide.addEventListener("click", function () {
                 reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
                 singleTrip.classList.remove("activated");
                 singleTrip.classList.remove("alternatives");
+            } else if(validateRecurring() === false){
+
             }
             
         
@@ -599,8 +611,6 @@ assistancePetsPresent.addEventListener("click", function () {
 });
 
 const bookingForm = document.querySelector(".booking-form");
-const fromInput = document.querySelector("#from-destination").value;
-const toInput = document.querySelector("#to-destination").value;
 const timeInput = document.querySelector("#time-input");
 const dateInput = document.querySelector("#date-input");
 
@@ -619,12 +629,12 @@ function validateForm() {
 
     let errorArr = []; //tom array för errors
 
-    if (fromInput.trim() === "") {
+    if (fromDestination.value.trim() === "") {
         errorArr.push(`Ange en plats att resa från`);
         fromDestination.style.border = "2px solid red";
     }
 
-    if (toInput.trim() === "") {
+    if (toDestination.value.trim() === "") {
         errorArr.push(`Ange en plats att resa till`);
         toDestination.style.border = "2px solid red";
     }
