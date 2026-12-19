@@ -769,7 +769,7 @@ let typeOfTrip = "";
         }
 
         let numberOfSeats = "";
-        if (!oneSeat.classList.contains("alternatives")) {
+        if (!oneSeat.classList.contains("alternatives") && seatsText.textContent === "1 sittplats") {
             numberOfSeats = "1 sittplats";
         } else if (twoSeats.classList.contains("active")) {
             numberOfSeats = "2 sittplatser";
@@ -778,7 +778,7 @@ let typeOfTrip = "";
         }
 
         let ifPets = "";
-        if (!noPets.classList.contains("alternatives")) {
+        if (!noPets.classList.contains("alternatives") && petsText.textContent === "Inga djur") {
             ifPets = "Inga djur";
         } else if (petsPresent.classList.contains("active")) {
             ifPets = "Djur medtages"
