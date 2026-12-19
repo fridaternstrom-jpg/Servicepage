@@ -123,7 +123,6 @@ bookedTrips.forEach(trip => {
     });
 
     /* Sittplatser */
-
     const newSeating = document.createElement("div");
     newSeating.classList.add("blue-p");
     const numberOfSeats = document.createElement("p");
@@ -133,10 +132,34 @@ bookedTrips.forEach(trip => {
     newSeating.appendChild(seatingIcon);
     newSeating.appendChild(numberOfSeats);
     blueBox.appendChild(newSeating);
+    
+    const newPets = document.createElement("div");
+    newPets.classList.add("blue-p");
+    const ifPets = document.createElement("p");
+    const petsIcon = document.createElement("i");
+    petsIcon.classList.add("fa-solid", "fa-circle-check");
+    ifPets.textContent = trip.pets;
+    newPets.appendChild(petsIcon);
+    newPets.appendChild(ifPets);
+    blueBox.appendChild(newPets);
 
-
-
+    /* Om det är en återkommande resa */
+    if(trip.tripType === "Återkommande enkelresa" || trip.tripType === "Återkommande tur och retur"){
+        const recurringInfo = thisTrip.querySelector(".recurring-info");
+        recurringInfo.classList.remove("hidden");
+        const recurringAlternatives = document.createElement("p");
+        recurringAlternatives.classList.add("recurring-alternatives");
+        
+        /* Om det finns en array med (för val av egna dagar) */
+        if (Array.isArray(trip.recurringFrequency)) {
+            recurringAlternatives.textContent = trip.recurringFrequency.join(", ");
+        } else {recurringAlternatives.textContent = trip.recurringFrequency;
+        }
+        recurringInfo.appendChild(recurringAlternatives);
+    }
 });
+
+    
 
 });
 

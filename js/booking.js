@@ -740,15 +740,19 @@ bookingForm.addEventListener("submit", function (event) {
 
 
 let typeOfTrip = "";
-        if (!singleTrip.classList.contains("alternatives")) {
+        if (!singleTrip.classList.contains("alternatives") && singleTrip.textContent === "Enkelresa"){
             typeOfTrip = "Enkelresa";
         } else if (roundTrip.classList.contains("active")) {
             typeOfTrip = "Tur och retur";
-        } else if (recurringSingleTrip.checked) {
-            typeOfTrip = "Återkommande enkelresa"
-        } else if (recurringRoundTrip.checked) {
+        } else if (recurrentTrip.classList.contains("active")){
+            if(recurringSingleTrip.checked){
+                typeOfTrip = "Återkommande enkelresa"
+            } else if (recurringRoundTrip.checked) {
             typeOfTrip = "Återkommande tur och retur"
+            }
         }
+
+        console.log(typeOfTrip);
 
         let depOrArr = "";
         if (departure.classList.contains("active")) {
