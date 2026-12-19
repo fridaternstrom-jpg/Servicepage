@@ -831,6 +831,10 @@ let typeOfTrip = "";
             extraInfo: moreInfo.value
         }
 
+        const returnTrip = {
+            
+        }
+
         if (wheelChair.classList.contains("active")) {
             bookedTrip.needs.push("Rullstol medtages");
         }
@@ -844,6 +848,8 @@ let typeOfTrip = "";
         }
 
         
+        /* Lägger unikt ID på just denna resa */
+        bookedTrip.id = crypto.randomUUID();
 
         /* Hämtar eventuella redan bokade resor från storage */
         let bookedTripsJson = localStorage.getItem("bookedTrips");
