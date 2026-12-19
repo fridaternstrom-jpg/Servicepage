@@ -761,12 +761,6 @@ let typeOfTrip = "";
             depOrArr = "Ankomst";
         }
 
-        let depOrArrReturn = "";
-        if (departureReturn.classList.contains("active")) {
-            depOrArrReturn = "Avgång";
-        } else if (arrivalReturn.classList.contains("active")) {
-            depOrArrReturn = "Ankomst";
-        }
 
         let numberOfSeats = "";
         if (!oneSeat.classList.contains("alternatives") && seatsText.textContent === "1 sittplats") {
@@ -812,16 +806,13 @@ let typeOfTrip = "";
         }
 
         const bookedTrip = {
+            /* Lägger unikt ID på just denna resa */
+            id: crypto.randomUUID(),
             from: fromDestination.value,
             to: toDestination.value,
             date: dateInput.value,
             time: timeInput.value,
             deparr: depOrArr,
-            returnFrom: fromDestinationReturn.value,
-            returnTo: toDestinationReturn.value,
-            returnDate: dateInputReturn.value,
-            returnTime: timeInputReturn.value,
-            returnDeparr: depOrArrReturn,
             tripType: typeOfTrip,
             recurringFrequency: frequency,
             recurringUntil: untilValue,
@@ -831,9 +822,47 @@ let typeOfTrip = "";
             extraInfo: moreInfo.value
         }
 
-        const returnTrip = {
-            
+        if (fromDestinationReturn.value.trim() !== ""){
+
+       let depOrArrReturn = "";
+        if (departureReturn.classList.contains("active")) {
+            depOrArrReturn = "Avgång";
+        } else if (arrivalReturn.classList.contains("active")) {
+            depOrArrReturn = "Ankomst";
         }
+        const returnTrip = {
+            id: crypto.randomUUID(),
+            from: fromDestinationReturn.value,
+            to: toDestinationReturn.value,
+            date: dateInputReturn.value,
+            time: timeInputReturn.value,
+            deparr: depOrArrReturn,
+            tripType: typeOfTrip,
+            recurringFrequency: frequency,
+            recurringUntil: untilValue,
+            seats: numberOfSeats,
+            pets: ifPets,
+            needs: [],
+            extraInfo: moreInfo.value
+        }
+        
+        if (wheelChair.classList.contains("active")) {
+                returnTrip.needs.push("Rullstol medtages");
+            }
+
+        if (extraHelp.classList.contains("active")) {
+                returnTrip.needs.push("Extra hjälp behövs");
+        }
+        if (specialCar.classList.contains("active")) {
+            
+                returnTrip.needs.push("Specialutrustad bil behövs");
+        }
+
+            bookedTrips.push(returnTrip);
+        
+        }
+
+
 
         if (wheelChair.classList.contains("active")) {
             bookedTrip.needs.push("Rullstol medtages");
@@ -847,9 +876,7 @@ let typeOfTrip = "";
             bookedTrip.needs.push("Specialutrustad bil behövs");
         }
 
-        
-        /* Lägger unikt ID på just denna resa */
-        bookedTrip.id = crypto.randomUUID();
+    
 
         /* Hämtar eventuella redan bokade resor från storage */
         let bookedTripsJson = localStorage.getItem("bookedTrips");
@@ -864,6 +891,7 @@ let typeOfTrip = "";
 
         /* Pushar den nya resan in i arrayen */
         bookedTrips.push(bookedTrip);
+
 
         /* Lägger in arrayen i storage, och omvandlar den till JSON */
         localStorage.setItem("bookedTrips", JSON.stringify(bookedTrips));

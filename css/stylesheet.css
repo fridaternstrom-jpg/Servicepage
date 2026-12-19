@@ -962,6 +962,7 @@ gap: 10px;
     align-items: center;
     justify-content: center;
     margin-top: 20px;
+    margin-bottom: 30px;
 }
 
 .booked-trips-header h1 {
@@ -969,12 +970,45 @@ gap: 10px;
   font-weight: 400;
 }
 
+.new-booking-notice {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.new-booking {
+    border: 1px var(--gray-accent) solid;
+    border-radius: 5px;
+    background-color: var(--done-color);
+    width: 80%;
+    padding: 20px 30px;
+    font-size: 1.2rem;
+}
+
+
 .booked-trips {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     margin-bottom: 40px;
+}
+
+.new-trip {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.new-notice {
+    background-color: var(--done-color);
+    border: 1px var(--gray-accent) solid;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 10px 20px 10px;
+    margin-bottom: 0;
+    width: 80%;
+    font-size: 1.2rem;
 }
 
 .preset-booking {
@@ -989,7 +1023,6 @@ gap: 10px;
 }
 
 .booking {
-    margin-top: 20px;
     border: solid var(--gray-accent) 2px;
     border-radius: 10px;
     padding: 10px;
