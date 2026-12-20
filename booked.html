@@ -16,60 +16,55 @@
 
 <body>
     <header>
-        <div id="logo-box">
-            <img id="top-logo" alt="Hem" src="images/logo.svg">
-            <p>Färdtjänst för Lunds kommun</p>
-        </div>
-        <div id="nav-container">
-            <div id="nav-box">
-                <button id="hamburger-menu" aria-label="Öppna menyn">
-                    <span>Meny</span>
-                    <i class="fa-solid fa-bars fa-xl" id="burger"></i>
+    <div id="logo-box">
+        <img id="top-logo" alt="Hem" src="images/logo.svg">
+    <p>Färdtjänst för Lunds kommun</p>
+</div>
+<div id="nav-container">
+    <div id="nav-box">
+        <button id="hamburger-menu" aria-label="Öppna menyn">
+                <span>Meny</span>
+                <img src="images/burgerbars.svg">
+        </button>
+    <button class="close-menu" aria-label="Stäng menyn">
+        <span>Stäng</span>
+        <img src="images/xmark.svg">
+    </button>
+    </div>
+    
+        <nav class="menu">
+        <ul>
+            <li class="nav-li">
+                <div class="li-header">
+                    <a href="index.html" class="li-with-arrow"> <span>Startmeny</span> </a>
+                    <button id="start-menu-arrow" class="menu-arrow"><img src="images/chevron-down.svg">
                 </button>
-                <button class="close-menu" aria-label="Stäng menyn">
-                    <span>Stäng</span>
-                    <i class="fa-solid fa-circle-xmark" style="color: #000000;"></i>
-                </button>
+            <button id="start-menu-close-arrow" class="menu-arrow"><img src="images/chevron-up.svg">
+            </button>
             </div>
-
-            <nav class="menu">
-                <ul>
-                    <li class="nav-li">
-                        <div class="li-header">
-                            <a href="index.html" class="li-with-arrow"> <span>Startmeny</span> </a>
-                            <button id="start-menu-arrow" class="menu-arrow"><i class="fa-solid fa-angle-down fa-2xl"
-                                    style="color: rgb(0, 0, 0);"></i>
-                            </button>
-                            <button id="start-menu-close-arrow" class="menu-arrow"><i
-                                    class="fa-solid fa-angle-up fa-2xl" style="color: rgb(0, 0, 0);"></i>
-                            </button>
-                        </div>
-                        <ul class="start-submenu">
-                            <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
-                            <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
-                            <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-li li-wo-arrow"><a href="myprofile.html" class="li-header">Min profil</a></li>
-                    <li class="nav-li last-li">
-                        <div class="li-header">
-                            <a href="info.html" class="li-with-arrow"> <span>Information om färdtjänst</span></a>
-                            <button id="info-arrow" class="menu-arrow"><i class="fa-solid fa-angle-down fa-2xl"
-                                    style="color: rgb(0, 0, 0);"></i>
-                            </button>
-                            <button id="info-close-arrow" class="menu-arrow"><i class="fa-solid fa-angle-up fa-2xl"
-                                    style="color: rgb(0, 0, 0);"></i>
-                            </button>
-                        </div>
-                        <ul class="info-submenu">
-                            <li class="sub-li"><a href="#" class="li-sub"><span>Vanliga frågor</span></a></li>
-                            <li class="sub-li last-li"><a href="#" class="li-sub"><span>Boka via telefon</span></a></li>
-                        </ul>
-                    </li>
+                <ul class="start-submenu">
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
                 </ul>
-            </nav>
-        </div>
-    </header>
+            </li>
+            <li class="nav-li li-wo-arrow"><a href="myprofile.html" class="li-header">Min profil</a></li>
+            <li class="nav-li last-li">
+                <div class="li-header">
+                <a href="info.html" class="li-with-arrow"> <span>Information om färdtjänst</span></a>
+                <button id="info-arrow" class="menu-arrow"><img src="images/chevron-down.svg">
+                </button>
+                <button id="info-close-arrow" class="menu-arrow"><img src="images/chevron-up.svg">
+            </button>
+            </div>
+        <ul class="info-submenu">
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Vanliga frågor</span></a></li>
+                    <li class="sub-li last-li"><a href="#" class="li-sub"><span>Boka via telefon</span></a></li>
+                </ul>
+        </li>
+        </ul>
+    </nav></div>
+</header>
     <!-- Brödsmulor -->
     <ol class="breadcrumbs">
         <li class="link-to"><a href="index.html">Start ></a></li>

@@ -435,6 +435,10 @@ fieldset {
     background-color: var(--accent-color);
 }
 
+.menu-arrow img {
+    width: 1.8rem;
+}
+
 .menu-arrow:hover {
     background-color: var(--primary-color);
 }
