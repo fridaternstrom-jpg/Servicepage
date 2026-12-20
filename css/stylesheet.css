@@ -174,6 +174,10 @@ fieldset {
 
 /* Footern */
 
+.footer-bottom img{
+    width: 12%;
+}
+
 .footer-top {
     background-color: var(--primary-color);
     display: flex;
@@ -260,6 +264,10 @@ fieldset {
     border-bottom: none;
 }
 
+#heart-icon {
+    width: 22%;
+}
+
 #social-media {
     margin-top: 20px;
     display: flex;
@@ -271,6 +279,17 @@ fieldset {
 .media-container {
     margin-top: 10px;
     margin-bottom: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+.media-container a {
+   text-align: left;
+}
+
+.media-container img {
+    width: 24px;
+    align-self: start;
 }
 
 /* Styling specifik för index.html */
@@ -349,6 +368,10 @@ fieldset {
     margin-left: 20%;
     align-self: start;
     margin-bottom: 0;
+}
+
+#menu-containment img {
+    width: 3.2rem;
 }
 
 /* Fortsättning navigering, för varje li-element */
@@ -510,6 +533,10 @@ fieldset {
     flex-direction: column;
     align-items: center;
     padding-bottom: 60px;
+}
+
+#profile-button-containment img {
+    width: 3.2rem;
 }
 
 .purple-button {
