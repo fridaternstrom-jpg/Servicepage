@@ -81,12 +81,17 @@ document.addEventListener("DOMContentLoaded", function () {
         /* Datum */
         const dateForTrip = thisTrip.querySelector(".booking-date");
 
-        const date = new Date(trip.date + "T12:00:00");
-        dateForTrip.textContent = date.toLocaleDateString("sv-SE", {
+        const thisDate = new Date(trip.date + "T12:00:00");
+
+        let formattedDate = thisDate.toLocaleDateString("sv-SE", { 
             weekday: "long",
             day: "numeric",
             month: "long"
         });
+        /* Gör veckodagens första bokstav stor */
+        dateForTrip.textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+
+        
 
         /* Om det är avgång eller ankomst */
         const depArr = thisTrip.querySelector(".deparr");

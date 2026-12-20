@@ -1092,7 +1092,7 @@ input[type="time"] {
 .new-trip {
     display: flex;
     justify-content: center;
-    width: 100%;
+    width: 80%;
 }
 
 .new-notice {
@@ -1100,7 +1100,7 @@ input[type="time"] {
     border: 1px var(--gray-accent) solid;
     border-radius: 10px;
     padding: 10px 20px 10px;
-    margin-bottom: 0;
+    margin-bottom: 5px;
     width: 80%;
     font-size: 1.2rem;
     text-align: center;
@@ -1134,27 +1134,34 @@ input[type="time"] {
     width: 3.7rem;
 }
 
-.booking-date {
+.date-time-box {
     grid-column: 1/3;
     grid-row: 1;
-    justify-self: end;
-    margin: 20px 20px 5px 0;
+    display: grid;
+    grid-template-columns: 1fr 0.2fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0;
     font-size: 1.1rem;
 }
 
+.booking-date {
+justify-self: end;
+grid-column: 1/3;
+grid-row: 1;
+margin: 10px 0 0;
+}
+
 .deparr {
-    grid-column: 2;
+    justify-self: end;
+    grid-column: 1;
     grid-row: 2;
-    font-size: 1.1rem;
     margin: 0;
 }
 
 .booking-time {
-    grid-column: 2;
-    grid-row: 2;
     justify-self: end;
-    margin: 0 20px;
-    font-size: 1.1rem;
+    grid-row: 2;
+    margin: 0;
 }
 
 .from-icon {
