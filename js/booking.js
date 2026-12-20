@@ -137,6 +137,7 @@ typeOfTripArrow.addEventListener("click", function (event) {
             [checkSingleTrip]
         )
         singleTrip.classList.remove("activated");
+        singleTrip.classList.remove("pre-choice");
         singleTrip.classList.add("alternatives");
         recurrentTrip.classList.add("active");
 
@@ -147,9 +148,11 @@ typeOfTripArrow.addEventListener("click", function (event) {
             [checkSingleTrip]
         )
         singleTrip.classList.remove("activated");
+        singleTrip.classList.remove("pre-choice");
         singleTrip.classList.add("alternatives");
     } else {
         singleTrip.classList.add("activated");
+        singleTrip.classList.remove("pre-choice");
         roundTrip.classList.add("alternatives");
         recurrentTrip.classList.add("alternatives");
         roundTrip.classList.remove("hidden");

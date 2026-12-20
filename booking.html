@@ -95,18 +95,18 @@
                 </div>
 
                 <div class="departure-arrival">
-                    <div class="da-box active" id="departure-box">
+                    <button type="button" class="da-box active" id="departure-box">
                         <div id="check-departure">
-                            <img src="images/check.svg">
+                            <img src="images/check.svg" alt="">
                         </div>
                         <p id="departure-p">Avgång</p>
-                    </div>
-                    <div class="da-box" id="arrival-box">
+                    </button>
+                    <button type="button" class="da-box" id="arrival-box">
                         <div id="check-arrival" class="hidden">
-                            <img src="images/check.svg">
+                            <img src="images/check.svg" alt="">
                         </div>
                         <p id="arrival-p">Ankomst</p>
-                    </div>
+                    </button>
                 </div>
             </fieldset>
 
@@ -114,37 +114,35 @@
                 <fieldset>
                     <legend>Typ av resa</legend>
                     <div class="fieldset-content">
-                        <div class="fieldset-choice" id="single-trip">
-
-                            <div class="fieldset-icon">
-                                <div id="check-single-trip" class="checks">
-                                    <img src="images/check.svg">
-                                </div>
+                        
+                        <div class="fieldset-choice">
+                            <button type="button" id="single-trip" class="fieldset-icon pre-choice">
+                                    <img src="images/check.svg" id="check-single-trip" alt="">
                                 <p class="fieldset-text" id="type-of-trip-text">Enkelresa</p>
-                            </div>
+                            </button>
 
-                            <button id="trip-arrow-down" class="choice-arrow" type="button">
-                                <img src="images/chevron-down.svg">
+                            <button id="trip-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                                <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
 
-                        <div class="fieldset-choice hidden" id="round-trip">
+                        <button type="button" class="fieldset-choice hidden" id="round-trip">
                             <div class="fieldset-icon">
                                 <div id="check-round-trip" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p>Tur och retur</p>
                             </div>
-                        </div>
+                        </button>
 
-                        <div class="fieldset-choice hidden" id="recurrent-trip">
+                        <button type="button" class="fieldset-choice hidden" id="recurrent-trip">
                             <div class="fieldset-icon">
                                 <div id="check-recurrent-trip" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p>Återkommande</p>
                             </div>
-                        </div>
+                        </button>
 
                         <div class="recurrent-choices hidden">
                             <div class="radiobuttons">
@@ -164,7 +162,7 @@
                             <div class="fieldset-choice activated" id="recurring-day">
                                 <div class="fieldset-icon" id="recurrent-every-day">
                                     <div id="every-day-check" class="checks">
-                                        <img src="images/check.svg">
+                                        <img src="images/check.svg" alt="">
                                     </div>
                                     <p class="fieldset-text">Varje vardag</p>
                                 </div>
@@ -173,7 +171,7 @@
                             <div class="fieldset-choice alternatives" id="recurring-week">
                                 <div class="fieldset-icon" id="recurrent-every-week">
                                     <div id="every-week-check" class="hidden checks">
-                                        <img src="images/check.svg">
+                                        <img src="images/check.svg" alt="">
                                     </div>
                                     <p class="fieldset-text">Varje vecka</p>
                                 </div>
@@ -182,7 +180,7 @@
                             <div class="fieldset-choice alternatives" id="recurring-month">
                                 <div class="fieldset-icon" id="recurrent-every-month">
                                     <div id="every-month-check" class="hidden checks">
-                                        <img src="images/check.svg">
+                                        <img src="images/check.svg" alt="">
                                     </div>
                                     <p class="fieldset-text">Varje månad</p>
                                 </div>
@@ -191,7 +189,7 @@
                             <div class="fieldset-choice alternatives" id="recurring-choose">
                                 <div class="fieldset-icon" id="recurrent-by-choice">
                                     <div id="recurrent-by-choice-check" class="hidden checks">
-                                        <img src="images/check.svg">
+                                        <img src="images/check.svg" alt="">
                                     </div>
                                     <p class="fieldset-text">Välj veckodagar</p>
                                 </div>

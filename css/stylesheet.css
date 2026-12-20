@@ -750,6 +750,9 @@ input[type="time"] {
     margin-left: 40px;
 }
 
+.fieldset-menu {
+    width: 100%;}
+
 .fieldset-content {
     border: solid 2px var(--gray-accent);
     border-radius: 10px;
@@ -802,6 +805,19 @@ input[type="time"] {
 .alternatives p {
     font-weight: 300;
 }
+
+/* Särskilt för förvalda knappar */
+.pre-choice {
+    font-size: 1.2rem;
+    background-color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#type-of-trip-text {
+    font-weight: 500;
+}
+
 
 /* Särskilt för typ av resa */
 
