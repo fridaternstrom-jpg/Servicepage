@@ -137,7 +137,7 @@ typeOfTripArrow.addEventListener("click", function (event) {
             [checkSingleTrip]
         )
         singleTrip.classList.remove("activated");
-        singleTrip.classList.remove("pre-choice");
+        singleTrip.classList.remove("before");
         singleTrip.classList.add("alternatives");
         recurrentTrip.classList.add("active");
 
@@ -148,11 +148,11 @@ typeOfTripArrow.addEventListener("click", function (event) {
             [checkSingleTrip]
         )
         singleTrip.classList.remove("activated");
-        singleTrip.classList.remove("pre-choice");
+        singleTrip.classList.remove("before");
         singleTrip.classList.add("alternatives");
     } else {
         singleTrip.classList.add("activated");
-        singleTrip.classList.remove("pre-choice");
+        singleTrip.classList.remove("before");
         roundTrip.classList.add("alternatives");
         recurrentTrip.classList.add("alternatives");
         roundTrip.classList.remove("hidden");
@@ -222,6 +222,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
         presetText.textContent = "Enkelresa";
         singleTrip.classList.remove("activated");
         singleTrip.classList.remove("alternatives");
+        singleTrip.classList.add("before");
         reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
     }
 
@@ -231,6 +232,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
         reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
         singleTrip.classList.remove("activated");
         singleTrip.classList.remove("alternatives");
+        singleTrip.classList.add("before");
         reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
     }
 
@@ -241,6 +243,7 @@ typeOfTripArrowHide.addEventListener("click", function () {
             reverseChoice([checkSingleTrip], [roundTrip, recurrentTrip])
             singleTrip.classList.remove("activated");
             singleTrip.classList.remove("alternatives");
+            singleTrip.classList.add("before");
             reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
         }
     }

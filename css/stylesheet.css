@@ -668,6 +668,8 @@ fieldset {
 #switch-trip {
     grid-row: 3;
     cursor: pointer;
+    background-color: white;
+    border: none;
 }
 
 #switch-trip img {
@@ -763,6 +765,20 @@ input[type="time"] {
     justify-content: start;
 }
 
+.fieldset-preset {
+    display: flex;
+    justify-content: space-between;
+}
+
+.before {
+    background-color: white;
+    border:none;
+}
+
+#single-trip {
+    width: 100%;
+}
+
 .fieldset-choice {
     display: flex;
     align-items: center;
@@ -789,12 +805,6 @@ input[type="time"] {
     width: 1.6rem;
 }
 
-.checks {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .alternatives {
     border: solid 1px var(--gray-accent);
     border-radius: 10px;
@@ -807,15 +817,13 @@ input[type="time"] {
 }
 
 /* Särskilt för förvalda knappar */
-.pre-choice {
-    font-size: 1.2rem;
-    background-color: white;
-    border: none;
-    cursor: pointer;
-}
+
+
+
 
 #type-of-trip-text {
     font-weight: 500;
+    margin-left: 10px;
 }
 
 
@@ -844,6 +852,8 @@ input[type="time"] {
 #switch-return-trip {
     grid-row: 3;
     cursor: pointer;
+    background-color: white;
+    border: none;
 }
 #switch-return-trip img {
     width: 3rem;
@@ -930,6 +940,7 @@ input[type="time"] {
 #recurring-date {
     margin-top: 5px;
     width: 90%;
+    border: 1px solid var(--gray-accent);
 }
 
 .recurring-until {

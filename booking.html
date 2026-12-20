@@ -24,11 +24,11 @@
     <div id="nav-box">
         <button id="hamburger-menu" aria-label="Öppna menyn">
                 <span>Meny</span>
-                <img src="images/burgerbars.svg">
+                <img src="images/burgerbars.svg" alt="">
         </button>
     <button class="close-menu" aria-label="Stäng menyn">
         <span>Stäng</span>
-        <img src="images/xmark.svg">
+        <img src="images/xmark.svg" alt="">
     </button>
     </div>
     
@@ -37,9 +37,9 @@
             <li class="nav-li">
                 <div class="li-header">
                     <a href="index.html" class="li-with-arrow"> <span>Startmeny</span> </a>
-                    <button id="start-menu-arrow" class="menu-arrow"><img src="images/chevron-down.svg">
+                    <button id="start-menu-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
                 </button>
-            <button id="start-menu-close-arrow" class="menu-arrow"><img src="images/chevron-up.svg">
+            <button id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
             </button>
             </div>
                 <ul class="start-submenu">
@@ -52,9 +52,9 @@
             <li class="nav-li last-li">
                 <div class="li-header">
                 <a href="info.html" class="li-with-arrow"> <span>Information om färdtjänst</span></a>
-                <button id="info-arrow" class="menu-arrow"><img src="images/chevron-down.svg">
+                <button id="info-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
                 </button>
-                <button id="info-close-arrow" class="menu-arrow"><img src="images/chevron-up.svg">
+                <button id="info-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
             </button>
             </div>
         <ul class="info-submenu">
@@ -76,14 +76,14 @@
         <form class="booking-form">
             <fieldset>
                 <legend>
-                    <img src="images/bus.svg" id="legend-bus">
+                    <img src="images/bus.svg" id="legend-bus" alt="">
                     Boka resa
                 </legend>
                 <div class="directions">
                     <label id="from-label" for="from-destination">Från:</label>
                     <input type="text" id="from-destination" name="from-destination" class="booking-input">
                     <label id="to-label" for="to-destination">Till:</label>
-                    <div id="switch-trip"><img src="images/switch.svg"></div>
+                    <button id="switch-trip" aria-label="Byt plats på värdena från och till"><img src="images/switch.svg" alt=""></button>
                     <input type="text" id="to-destination" name="to-destination" class="booking-input">
                 </div>
 
@@ -114,32 +114,29 @@
                 <fieldset>
                     <legend>Typ av resa</legend>
                     <div class="fieldset-content">
-                        
-                        <div class="fieldset-choice">
-                            <button type="button" id="single-trip" class="fieldset-icon pre-choice">
-                                    <img src="images/check.svg" id="check-single-trip" alt="">
+                        <div class="fieldset-preset ">
+                        <button type="button" class="fieldset-choice before" id="single-trip">
+                             <div class="fieldset-icon">
+                                <img src="images/check.svg" id="check-single-trip" alt="">
                                 <p class="fieldset-text" id="type-of-trip-text">Enkelresa</p>
-                            </button>
+                        </button>
 
                             <button id="trip-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
                                 <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
+                    
 
                         <button type="button" class="fieldset-choice hidden" id="round-trip">
                             <div class="fieldset-icon">
-                                <div id="check-round-trip" class="hidden checks">
-                                    <img src="images/check.svg" alt="">
-                                </div>
+                                    <img src="images/check.svg" id="check-round-trip" class="hidden" alt="">
                                 <p>Tur och retur</p>
                             </div>
                         </button>
 
                         <button type="button" class="fieldset-choice hidden" id="recurrent-trip">
                             <div class="fieldset-icon">
-                                <div id="check-recurrent-trip" class="hidden checks">
-                                    <img src="images/check.svg" alt="">
-                                </div>
+                                    <img src="images/check.svg" id="check-recurrent-trip" class="hidden" alt="">
                                 <p>Återkommande</p>
                             </div>
                         </button>
@@ -159,41 +156,33 @@
                             </div>
                             <p id="recurrent-header">Återkommer:</p>
 
-                            <div class="fieldset-choice activated" id="recurring-day">
+                            <button type="button" class="fieldset-choice activated" id="recurring-day">
                                 <div class="fieldset-icon" id="recurrent-every-day">
-                                    <div id="every-day-check" class="checks">
-                                        <img src="images/check.svg" alt="">
-                                    </div>
+                                        <img src="images/check.svg" id="every-day-check" alt="">
                                     <p class="fieldset-text">Varje vardag</p>
                                 </div>
-                            </div>
+                            </button>
 
-                            <div class="fieldset-choice alternatives" id="recurring-week">
+                            <button type="button" class="fieldset-choice alternatives" id="recurring-week">
                                 <div class="fieldset-icon" id="recurrent-every-week">
-                                    <div id="every-week-check" class="hidden checks">
-                                        <img src="images/check.svg" alt="">
-                                    </div>
+                                        <img src="images/check.svg" alt="" id="every-week-check" class="hidden">
                                     <p class="fieldset-text">Varje vecka</p>
                                 </div>
-                            </div>
+                            </button>
 
-                            <div class="fieldset-choice alternatives" id="recurring-month">
+                            <button type="button" class="fieldset-choice alternatives" id="recurring-month">
                                 <div class="fieldset-icon" id="recurrent-every-month">
-                                    <div id="every-month-check" class="hidden checks">
-                                        <img src="images/check.svg" alt="">
-                                    </div>
+                                        <img src="images/check.svg" alt="" id="every-month-check" class="hidden">
                                     <p class="fieldset-text">Varje månad</p>
                                 </div>
-                            </div>
+                            </button>
 
-                            <div class="fieldset-choice alternatives" id="recurring-choose">
+                            <button type="button" class="fieldset-choice alternatives" id="recurring-choose">
                                 <div class="fieldset-icon" id="recurrent-by-choice">
-                                    <div id="recurrent-by-choice-check" class="hidden checks">
-                                        <img src="images/check.svg" alt="">
-                                    </div>
+                                        <img src="images/check.svg" alt="" id="recurrent-by-choice-check" class="hidden">
                                     <p class="fieldset-text">Välj veckodagar</p>
                                 </div>
-                            </div>
+                            </button>
 
                             <div class="checkbuttons-recurring-trip hidden">
                                 <label>
@@ -239,7 +228,7 @@
 
                         <div class="fieldset-icon">
                             <button id="trip-arrow-up" class="choice-arrow hidden" type="button">
-                                <img src="images/chevron-up.svg">
+                                <img src="images/chevron-up.svg" alt="Stäng val">
                             </button>
 
                         </div>
@@ -255,9 +244,9 @@
                         <input type="text" id="from-destination-return" name="from-destination-return"
                             class="booking-input">
                         <label id="to-label-return" for="to-destination-return">Till:</label>
-                        <div id="switch-return-trip">
-                            <img src="images/switch.svg">
-                        </div>
+                        <button id="switch-return-trip" aria-label="Byt plats på värdena från och till">
+                            <img src="images/switch.svg" alt="">
+                        </button>
                         <input type="text" id="to-destination-return" name="to-destination" class="booking-input">
                     </div>
 
@@ -271,13 +260,13 @@
                     <div class="departure-arrival">
                         <div class="da-box active" id="departure-box-return">
                             <div id="check-return-departure" class="checks">
-                                <img src="images/check.svg">
+                                <img src="images/check.svg" alt="">
                             </div>
                             <p id="departure-p-return">Avgång</p>
                         </div>
                         <div class="da-box" id="arrival-box-return">
                             <div id="check-return-arrival" class="hidden checks">
-                                <img src="images/check.svg">
+                                <img src="images/check.svg" alt="">
                             </div>
                             <p id="arrival-p-return">Ankomst</p>
                         </div>
@@ -295,20 +284,20 @@
                         <div class="fieldset-choice" id="no-needs">
                             <div class="fieldset-icon">
                                 <div id="check-no-needs" class="checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text" id="needs-text">Inga särskilda behov</p>
                             </div>
 
-                            <button id="needs-arrow-down" class="choice-arrow" type="button">
-                                <img src="images/chevron-down.svg">
+                            <button id="needs-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                                <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
 
                         <div class="fieldset-choice alternatives hidden" id="wheel-chair">
                             <div class="fieldset-icon">
                                 <div id="check-wheel-chair" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">Plats för rullstol</p>
                             </div>
@@ -317,7 +306,7 @@
                         <div class="fieldset-choice alternatives hidden" id="extra-help">
                             <div class="fieldset-icon">
                                 <div id="check-extra-help" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">Hjälp vid på- och avstigning</p>
                             </div>
@@ -326,15 +315,15 @@
                         <div class="fieldset-choice alternatives hidden" id="special-car">
                             <div class="fieldset-icon">
                                 <div id="check-special-car" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">Bil med specialutrustning</p>
                             </div>
                         </div>
 
                         <div class="fieldset-icon">
-                            <button id="needs-arrow-up" class="choice-arrow hidden" type="button">
-                                <img src="images/chevron-up.svg">
+                            <button id="needs-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val">
+                                <img src="images/chevron-up.svg" alt="">
                             </button>
                         </div>
 
@@ -349,20 +338,20 @@
                         <div class="fieldset-choice" id="one-seat">
                             <div class="fieldset-icon">
                                 <div id="check-one-seat" class="checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text" id="seats-text">1 sittplats</p>
                             </div>
 
-                            <button id="seats-arrow-down" class="choice-arrow" type="button">
-                                <img src="images/chevron-down.svg">
+                            <button id="seats-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                                <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
 
                         <div class="fieldset-choice alternatives hidden" id="two-seats">
                             <div class="fieldset-icon">
                                 <div id="check-two-seats" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">2 sittplatser</p>
                             </div>
@@ -371,15 +360,15 @@
                         <div class="fieldset-choice alternatives hidden" id="three-seats">
                             <div class="fieldset-icon">
                                 <div id="check-three-seats" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">3 sittplatser</p>
                             </div>
                         </div>
 
                         <div class="fieldset-icon">
-                            <button id="seats-arrow-up" class="choice-arrow hidden" type="button">
-                                <img src="images/chevron-up.svg">
+                            <button id="seats-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val">
+                                <img src="images/chevron-up.svg" alt="">
                             </button>
                         </div>
                     </div>
@@ -393,20 +382,20 @@
                         <div class="fieldset-choice" id="no-pets">
                             <div class="fieldset-icon">
                                 <div id="check-no-pets" class="checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text" id="pets-text">Inga djur</p>
                             </div>
 
-                            <button id="pets-arrow-down" class="choice-arrow" type="button">
-                                <img src="images/chevron-down.svg">
+                            <button id="pets-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                                <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
 
                         <div class="fieldset-choice alternatives hidden" id="pets-present">
                             <div class="fieldset-icon">
                                 <div id="check-pets-present" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">Sällskapsdjur medtages</p>
                             </div>
@@ -415,15 +404,15 @@
                         <div class="fieldset-choice alternatives hidden" id="assistance-pets-present">
                             <div class="fieldset-icon">
                                 <div id="check-assistance-present" class="hidden checks">
-                                    <img src="images/check.svg">
+                                    <img src="images/check.svg" alt="">
                                 </div>
                                 <p class="fieldset-text">Assistanshund medtages</p>
                             </div>
                         </div>
 
                         <div class="fieldset-icon">
-                            <button id="pets-arrow-up" class="choice-arrow hidden" type="button">
-                                <img src="images/chevron-up.svg">
+                            <button id="pets-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val">
+                                <img src="images/chevron-up.svg" alt="">
                             </button>
                         </div>
                     </div>
@@ -444,11 +433,11 @@
             <div class="another-gray">
                 <p>Beräknat pris hade visats här, om jag visste hur.</p>
                 <button type="submit" id="book-trip" class="checks">
-                    <img src="images/check.svg">
+                    <img src="images/check.svg" alt="">
                     <span>Boka resa</span>
                 </button>
                 <div class="error-box hidden">
-                    <img src="images/error-red.svg">
+                    <img src="images/error-red.svg" alt="">
                     <ul id="errors">
                     </ul>
                 </div>
@@ -479,7 +468,7 @@
 
             <div class="footer-content">
                 <div id="contact-info">
-                    <img src="images/envelope.svg">
+                    <img src="images/envelope.svg" alt="">
                     <p class="footer-headers">Kontakt</p>
                     <p class="footer-text">E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a>
                     </p>
@@ -491,7 +480,7 @@
 
             <div class="footer-content">
                 <div id="about-us">
-                    <img src="images/house.svg">
+                    <img src="images/house.svg" alt="">
                     <p class="footer-headers">Om oss</p>
                     <a href="#">Tillgänglighetsredogörelse</a>
                     <a href="#">Om webbplatsen</a>
@@ -501,18 +490,18 @@
 
             <div class="footer-content" id="last-footer-content">
                 <div id="social-media">
-                    <img src="images/heart.svg" id="heart-icon">
+                    <img src="images/heart.svg" alt="" id="heart-icon">
                     <p class="footer-headers">Sociala medier</p>
                     <div class="media-container">
-                        <img src="images/facebook.svg" id="facebook-icon">
+                        <img src="images/facebook.svg" alt="" id="facebook-icon">
                         <a href="#">Facebook</a>
                     </div>
                     <div class="media-container">
-                        <img src="images/instagram.svg">
+                        <img src="images/instagram.svg" alt="">
                         <a href="#">Instagram</a>
                     </div>
                     <div class="media-container">
-                        <img src="images/youtube.svg"><a href="#">YouTube</a>
+                        <img src="images/youtube.svg" alt=""><a href="#">YouTube</a>
                     </div>
                 </div>
             </div>
