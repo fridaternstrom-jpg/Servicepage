@@ -314,6 +314,12 @@ fieldset {
     cursor: pointer;
     border: none;
     background-color: var(--bright-accent);
+    display: flex;
+    align-items: center;
+}
+
+#hamburger-menu img {
+    width: 2.6rem;
 }
 
 #hamburger-menu:hover {
@@ -332,13 +338,20 @@ fieldset {
     background-color: var(--bright-accent);
 }
 
+.close-menu img {
+    width: 2rem;
+}
+
 .close-menu:hover {
     background-color: var(--accent-color);
     border-radius: 5px;
 }
 
 .close-menu.visible {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
 
 .menu {
@@ -1045,6 +1058,10 @@ input[type="time"] {
     font-weight: 400;
 }
 
+.booked-trips-header img {
+    width: 2.6rem;
+}
+
 .new-booking-notice {
     display: flex;
     justify-content: center;
@@ -1110,6 +1127,7 @@ input[type="time"] {
 .booking-icon {
     grid-column: 1;
     grid-row: 1/3;
+    width: 3.7rem;
 }
 
 .booking-date {
@@ -1141,6 +1159,7 @@ input[type="time"] {
     align-self: center;
     margin-left: 20px;
     margin-top: 20px;
+    width: 2rem;
 }
 
 .to-icon {
@@ -1148,6 +1167,7 @@ input[type="time"] {
     grid-column: 1;
     align-self: center;
     margin-left: 20px;
+    width: 2rem;
 }
 
 .from {
@@ -1177,6 +1197,10 @@ input[type="time"] {
     grid-template-columns: 1fr 1fr;
     padding-bottom: 15px;
     border-bottom: solid 1px var(--gray-accent);
+}
+
+.blue-infoboxes img {
+    width: 2rem;
 }
 
 .blue-p {
@@ -1260,6 +1284,10 @@ input[type="time"] {
     grid-row: 9;
 }
 
+.cancel-button img {
+    width: 2.1rem;
+}
+
 .change-button {
     display: flex;
     align-items: center;
@@ -1273,4 +1301,8 @@ input[type="time"] {
     margin: 30px 10px 15px;
     padding: 10px 5px;
     grid-row: 9;
+}
+
+.change-button img {
+    width: 2.1rem;
 }
