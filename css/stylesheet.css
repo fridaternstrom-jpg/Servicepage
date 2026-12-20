@@ -602,6 +602,10 @@ fieldset {
     text-align: center;
 }
 
+#legend-bus {
+    width: 3rem;
+}
+
 .directions {
     display: grid;
     grid-template-columns: 9fr 1fr;
@@ -649,6 +653,10 @@ fieldset {
     cursor: pointer;
 }
 
+#switch-trip img {
+    width: 3rem;
+}
+
 .date-time {
     display: flex;
     flex-direction: column;
@@ -691,8 +699,24 @@ input[type="time"] {
     margin: 0 auto;
 }
 
+#check-departure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#check-arrival {
+     display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .da-box p {
     margin: 10px 0;
+}
+
+.da-box img {
+    width: 1.3rem;
 }
 
 
@@ -741,6 +765,16 @@ input[type="time"] {
     justify-content: end;
 }
 
+.fieldset-icon img {
+    width: 1.6rem;
+}
+
+.checks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .alternatives {
     border: solid 1px var(--gray-accent);
     border-radius: 10px;
@@ -763,9 +797,13 @@ input[type="time"] {
 .choice-arrow {
     background-color: white;
     border: none;
-    padding: 12px;
+    padding: 12px 12px 12px 0;
     cursor: pointer;
-    margin-right: 10px;
+    margin-right: 5px;
+}
+
+.choice-arrow img {
+    width: 2rem;
 }
 
 /* För returresan */
@@ -773,6 +811,9 @@ input[type="time"] {
 #switch-return-trip {
     grid-row: 3;
     cursor: pointer;
+}
+#switch-return-trip img {
+    width: 3rem;
 }
 
 .for-return-trip {
@@ -939,6 +980,10 @@ input[type="time"] {
     cursor: pointer;
 }
 
+#book-trip img {
+    width: 2.6rem;
+}
+
 .error-box {
     border: red solid 2px;
     border-radius: 10px;
@@ -949,7 +994,8 @@ input[type="time"] {
     padding-bottom: 10px;
 }
 
-#error-icon {
+.error-box img {
+    width: 2.7rem;
     align-self: center;
 }
 
