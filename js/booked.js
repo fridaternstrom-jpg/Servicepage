@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* Tittar vilka resor som finns sparade */
     const bookedTripsJson = localStorage.getItem("bookedTrips");
 
-    /* Om det inte finns några, gör inget */
+    /* Om det inte finns några, gör inget (då kommer "du har inga bokade resor" visas)*/
     if (bookedTripsJson === null) {
         return;
     }
@@ -65,6 +65,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* Gör om resorna från storage till sin originalform */
     const bookedTrips = JSON.parse(bookedTripsJson);
+
+    /* Lägger dem i ordning efter datum */
+    bookedTrips.sort((a, b) => {
+        return new Date(a.date) - new Date(b.date);
+    });
+
+    /* Hämtar info om nya resor, om inga finns - tom array */
+    let newBookingIDs = JSON.parse(sessionStorage.getItem("newBookingIDs")) || [];
 
     /* Loopar resorna var för sig */
     bookedTrips.forEach(trip => {
@@ -76,6 +84,16 @@ document.addEventListener("DOMContentLoaded", function () {
         thisTrip.classList.remove("for-bookings");
         document.querySelector(".booked-trips").appendChild(thisTrip);
 
+        /* Skapar en "Den här resan är ny! från sessionstorage" */
+        if (newBookingIDs.includes(trip.id)) {
+            const newTrip = thisTrip.querySelector(".new-trip");
+            newTrip.classList.remove("hidden");
+            const newInfo = document.createElement("p");
+            newInfo.classList.add("new-notice");
+            newInfo.textContent = "Resan är bokad!";
+            newTrip.appendChild(newInfo);
+        }
+
         /* Lägger in datan från själva resan */
 
         /* Datum */
@@ -83,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const thisDate = new Date(trip.date + "T12:00:00");
 
-        let formattedDate = thisDate.toLocaleDateString("sv-SE", { 
+        let formattedDate = thisDate.toLocaleDateString("sv-SE", {
             weekday: "long",
             day: "numeric",
             month: "long"
@@ -91,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
         /* Gör veckodagens första bokstav stor */
         dateForTrip.textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
 
-        
+
 
         /* Om det är avgång eller ankomst */
         const depArr = thisTrip.querySelector(".deparr");
@@ -116,8 +134,9 @@ document.addEventListener("DOMContentLoaded", function () {
             const newNeed = document.createElement("div");
             newNeed.classList.add("blue-p");
 
-            const newIcon = document.createElement("i");
-            newIcon.classList.add("fa-solid", "fa-circle-check");
+            const newIcon = document.createElement("img");
+            newIcon.src = "images/check.svg";
+            newIcon.alt = "ikryssad";
 
             const newText = document.createElement("p");
             newText.textContent = need;
@@ -131,8 +150,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const newSeating = document.createElement("div");
         newSeating.classList.add("blue-p");
         const numberOfSeats = document.createElement("p");
-        const seatingIcon = document.createElement("i");
-        seatingIcon.classList.add("fa-solid", "fa-circle-check");
+        const seatingIcon = document.createElement("img");
+        seatingIcon.src = "images/check.svg";
+        seatingIcon.alt = "ikryssad";
         numberOfSeats.textContent = trip.seats;
         newSeating.appendChild(seatingIcon);
         newSeating.appendChild(numberOfSeats);
@@ -141,8 +161,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const newPets = document.createElement("div");
         newPets.classList.add("blue-p");
         const ifPets = document.createElement("p");
-        const petsIcon = document.createElement("i");
-        petsIcon.classList.add("fa-solid", "fa-circle-check");
+        const petsIcon = document.createElement("img");
+        petsIcon.src = "images/check.svg";
+        petsIcon.alt = "ikryssad";
         ifPets.textContent = trip.pets;
         newPets.appendChild(petsIcon);
         newPets.appendChild(ifPets);
@@ -163,9 +184,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             recurringInfo.appendChild(recurringAlternatives);
         }
-    
 
-        if (trip.extraInfo.trim() !== ""){
+
+        if (trip.extraInfo.trim() !== "") {
             const infoField = thisTrip.querySelector(".info-field");
             infoField.classList.remove("hidden");
             const userInfo = document.createElement("p");
@@ -173,26 +194,43 @@ document.addEventListener("DOMContentLoaded", function () {
             userInfo.textContent = trip.extraInfo;
             infoField.appendChild(userInfo);
         }
-});
-        
-});
+    });
 
-/* const bookedTrip = {
-            from: fromDestination.value,
-            to: toDestination.value,
-            date: dateInput.value,
-            time: timeInput.value,
-            deparr: depOrArr,
-            returnFrom: fromDestinationReturn.value,
-            returnTo: toDestinationReturn.value,
-            returnDate: dateInputReturn.value,
-            returnTime: timeInputReturn.value,
-            returnDeparr: depOrArrReturn,
-            tripType: typeOfTrip,
-            recurringFrequency: frequency,
-            recurringUntil: untilValue,
-            seats: numberOfSeats,
-            pets: ifPets,
-            needs: [],
-            extraInfo: moreInfo.value
-        } */
+    if (newBookingIDs.length > 0) {
+        const bookingNotice = document.querySelector(".new-booking-notice");
+        bookingNotice.classList.remove("hidden");
+        const confirmation = document.createElement("p");
+        confirmation.classList.add("new-booking");
+
+        const newTrips = bookedTrips.filter(trip =>
+            newBookingIDs.includes(trip.id)
+        );
+
+        const newDates = [];
+
+        newTrips.forEach(trip => {
+            const tripDate = new Date(trip.date + "T12:00:00");
+
+            let rightDate = tripDate.toLocaleDateString("sv-SE", {
+                weekday: "long",
+                day: "numeric",
+                month: "long"
+            });
+
+            /* Skapar rätt format på utskriften */
+            let dateParts = rightDate.split(" ");
+            rightDate = dateParts[0].charAt(0) + dateParts[0].slice(1) + "en den " + dateParts.slice(1).join(" ");
+            
+            newDates.push(rightDate);
+        });
+
+        if (newDates.length > 1) {
+            confirmation.textContent = `Resorna ${newDates[0]} och ${newDates[1]} har bokats!`;
+        } else { confirmation.textContent = `Resan ${newDates[0]} har bokats!`; }
+        
+        bookingNotice.appendChild(confirmation);
+    }
+
+        /* Tar bort "nya" resor från storage */
+        sessionStorage.removeItem("newBookingIDs");   
+});

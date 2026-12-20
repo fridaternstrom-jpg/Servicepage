@@ -1092,7 +1092,9 @@ input[type="time"] {
 .new-trip {
     display: flex;
     justify-content: center;
-    width: 80%;
+    width: 100%;
+    grid-row: 1;
+    grid-column: 1/3;
 }
 
 .new-notice {
@@ -1130,13 +1132,14 @@ input[type="time"] {
 
 .booking-icon {
     grid-column: 1;
-    grid-row: 1/3;
+    grid-row: 2/3;
     width: 3.7rem;
+    align-self: center;
 }
 
 .date-time-box {
     grid-column: 1/3;
-    grid-row: 1;
+    grid-row: 2;
     display: grid;
     grid-template-columns: 1fr 0.2fr;
     grid-template-rows: 1fr 1fr;
@@ -1147,20 +1150,20 @@ input[type="time"] {
 .booking-date {
 justify-self: end;
 grid-column: 1/3;
-grid-row: 1;
+grid-row: 2;
 margin: 10px 0 0;
 }
 
 .deparr {
     justify-self: end;
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 3;
     margin: 0;
 }
 
 .booking-time {
     justify-self: end;
-    grid-row: 2;
+    grid-row: 3;
     margin: 0;
 }
 
@@ -1204,25 +1207,28 @@ margin: 10px 0 0;
 
 .blue-infoboxes {
     grid-column: 1/3;
+    grid-row: 5;
     display: grid;
+    justify-content: center;
     grid-template-columns: 1fr 1fr;
     padding-bottom: 15px;
     border-bottom: solid 1px var(--gray-accent);
 }
 
 .blue-infoboxes img {
-    width: 2rem;
+    width: 1.4rem;
+    padding: 0;
+    margin-left: 2px;
 }
 
 .blue-p {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: start;
     border-radius: 5px;
     background-color: var(--bright-accent);
     font-size: 0.9rem;
-    margin: 10px 10px 0;
-    padding-left: 2px;
+    margin: 0 5px 5px;
 }
 
 .blue-p p {
@@ -1261,6 +1267,7 @@ margin: 10px 0 0;
 
 .info-field {
     grid-column: 1/3;
+    grid-row: 8;
     display: flex;
     flex-direction: column;
     justify-content: center;

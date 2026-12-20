@@ -740,7 +740,7 @@ bookingForm.addEventListener("submit", function (event) {
 
 
 let typeOfTrip = "";
-        if (!singleTrip.classList.contains("alternatives") && singleTrip.textContent === "Enkelresa"){
+        if (!singleTrip.classList.contains("alternatives") && presetText.textContent === "Enkelresa"){
             typeOfTrip = "Enkelresa";
         } else if (roundTrip.classList.contains("active")) {
             typeOfTrip = "Tur och retur";
@@ -751,8 +751,6 @@ let typeOfTrip = "";
             typeOfTrip = "Återkommande tur och retur"
             }
         }
-
-        console.log(typeOfTrip);
 
         let depOrArr = "";
         if (departure.classList.contains("active")) {
@@ -804,6 +802,9 @@ let typeOfTrip = "";
         } else if (recurringCheck.checked) {
             untilValue = "Tills vidare";
         }
+
+        /* Skapar ny array att lägga resorna i */
+        let bookedTrips = [];
 
         const bookedTrip = {
             /* Lägger unikt ID på just denna resa */
@@ -881,21 +882,30 @@ let typeOfTrip = "";
         /* Hämtar eventuella redan bokade resor från storage */
         let bookedTripsJson = localStorage.getItem("bookedTrips");
 
-        /* Skapar ny array att lägga resorna i */
-        let bookedTrips = [];
+        
 
         /* Om det finns resor, fyll arrayen med dem */
         if(bookedTripsJson !== null) {
             bookedTrips = JSON.parse(bookedTripsJson);
         }
 
-        /* Pushar den nya resan in i arrayen */
+        /* Pushar den nya resan/resorna in i arrayen */
         bookedTrips.push(bookedTrip);
+
+        /* Lägger till de nya resorna i sessionstorage - för att kunna visa att de just bokats */
+        let newBookingIDs = [bookedTrip.id];
+        if (returnTrip) {
+            newBookingIDs.push(returnTrip.id);
+        }
+        sessionStorage.setItem("newBookingIDs", JSON.stringify(newBookingIDs));
 
 
         /* Lägger in arrayen i storage, och omvandlar den till JSON */
         localStorage.setItem("bookedTrips", JSON.stringify(bookedTrips));
 
+
+
+        /* ladda in till nytt fönster */
         window.location.href = "booked.html";
 
     }
