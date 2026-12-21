@@ -1472,9 +1472,38 @@ header p {
 }
 
 .menu {
-    display: flex;
+    display: block;
+    background-color: var(--bright-accent);
+    width: 100%;
 }
 
+.nav-container{
+    background-color: var(--bright-accent);
+    width: 100%;
+}
+
+.nav-choices {
+    display: flex;
+    width: 100%;
+    background-color: white;
+}
+
+.nav-li {
+    background-color: var(--bright-accent);
+}
+
+.last-li{
+    border: none;
+}
+
+.menu-arrow{
+    background-color: var(--bright-accent);
+}
+
+.li-header{
+    border: 1px var(--gray-accent) solid;
+    width: 100%;
+}
 
 
 }
