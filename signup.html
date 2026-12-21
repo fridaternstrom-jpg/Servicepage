@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <script src="https://kit.fontawesome.com/526849ee76.js" crossorigin="anonymous" defer></script>
+    <script src="js/index.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <title>We-go Startmeny</title>
+</head>
+
+<body>
+<header>
+    <div id="logo-box">
+        <img id="top-logo" alt="Hem" src="images/logo.svg">
+    <p>Färdtjänst för Lunds kommun</p>
+</div>
+<div id="nav-container">
+    <div id="nav-box">
+        <button type="button" id="hamburger-menu" aria-label="Öppna menyn">
+                <span>Meny</span>
+                <img src="images/burgerbars.svg" alt="">
+        </button>
+    <button type="button" class="close-menu" aria-label="Stäng menyn">
+        <span>Stäng</span>
+        <img src="images/xmark.svg" alt="">
+    </button>
+    </div>
+    
+    <nav class="menu">
+        <ul class="nav-choices">
+            <li class="nav-li">
+                <div class="li-header">
+                    <a href="index.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
+                    <button type="button" id="start-menu-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
+                    </button>
+                    <button type="button" id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
+                    </button>
+                </div>
+                <ul class="start-submenu">
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
+                </ul>
+            </li>
+            <li class="nav-li li-wo-arrow">
+                <a href="myprofile.html" class="li-header"><img class="menu-icons" alt="" src="images/user-black.svg"><span>Min profil</span></a>
+            </li>
+            <li class="nav-li last-li">
+                <div class="li-header">
+                    <a href="info.html" class="li-with-arrow" id="moreinfo"> <img class="menu-icons" alt="" src="images/book.svg"><span>Information om färdtjänst</span></a>
+                    <button type="button" id="info-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
+                    </button>
+                    <button type="button" id="info-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
+                    </button>
+                </div>
+                <ul class="info-submenu">
+                    <li class="sub-li"><a href="#" class="li-sub"><span>Vanliga frågor</span></a></li>
+                    <li class="sub-li last-li"><a href="#" class="li-sub"><span>Boka via telefon</span></a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</div>
+</header>
+ <!-- Brödsmulor -->
+    <ol class="breadcrumbs">
+        <li class="link-to"><a href="login.html">Logga in ></a></li>
+        <li class="you-are-here">Ansök om färdtjänst</li>
+    </ol>
+
+<main>
+<div class="info-page">
+<section class="info-texts">
+    <div class="margin-container">
+    <h1>Ansök om färdtjänst</h1>
+    <p>Om du har en varaktig funktionsnedsättning som påverkar din förmåga
+         att förflytta dig på egen hand, eller med kollektivtrafik, kan du
+          har rätt till färdtjänst.</p>
+    <h2>Krav för tillstånd</h2>
+    <p>För att ha rätt till färdtjänst måste du uppfylla nedanstående krav:</p>
+    <ul>
+        <li>Du är folkbokförd i Lunds kommun</li>
+        <li>Du har en funktionsnedsättning som kommer att bestå i minst 3 månader</li>
+        <li>Din funktionsnedsättning har stor påverkan på din rörelseförmåga och 
+            din förmåga att resa på egen hand</li>
+    </ul>
+    <button type="button" class="info-buttons"><a href="#"><img src="images/write.svg" alt=""><span>Ansök om färdtjänst</span></a></button>
+    </div>
+</section>
+<div class="gray-line-here"></div>
+<section class="info-texts" id="howto-text">
+    <div class="margin-container">
+<h2>Så fungerar färdtjänst</h2>
+<p>Du bokar din resa i god tid, antingen via denna hemsida eller via telefon. 
+    Om ditt färdtjänstbevis ger dig möjlighet att boka under 
+    särskilda omständigheter, så som en extrautrustad buss, 
+    kommer du att få valet att lägga till det under din bokning.</p>
+    
+<button type="button" class="info-buttons" id="phone-button"><a href="bookbyphone.html"><img src="images/phone-white.svg" alt=""><span>Boka på telefon</span></a></button>
+
+<button type="button" class="info-buttons" id="to-booking-button"><a href="booking.html"><img src="images/bus-white.svg" alt=""><span>Boka online</span></a></button>
+    </div>
+</section>
+</div>
+
+<div class="help-containment">
+    <a href="#" class="help-button">Hjälp</a>
+</div>
+
+</main>
+<footer>
+
+        <!-- lila sektion i footern -->
+        <div class="footer-top">
+            <p class="footer-p">Färdtjänst för Lunds kommun</p>
+            <img src="images/logo.svg" alt="Hem" id="footer-logo">
+        </div>
+
+        <!-- blå sektion i footern -->
+        <div class="footer-bottom">
+
+            <div class="footer-content">
+                <div id="contact-info">
+                    <div class="icon-and-text">
+                    <img src="images/envelope.svg" alt="">
+                    <p class="footer-headers">Kontakt</p>
+                    </div>
+                    <p class="footer-text">E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a>
+                    </p>
+                    <p class="footer-text">Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a>
+                    </p>
+                    <a href="#" class="last-a">Lämna synpunkter</a>
+                </div>
+            </div>
+
+            <div class="footer-content">
+                <div id="about-us">
+                    <div class="icon-and-text">
+                    <img src="images/house.svg" alt="">
+                    <p class="footer-headers">Om oss</p>
+                    </div>
+                    <a href="#">Tillgänglighetsredogörelse</a>
+                    <a href="#">Om webbplatsen</a>
+                    <a href="#" class="last-a">Behandling av personuppgifter</a>
+                </div>
+            </div>
+
+            <div class="footer-content" id="last-footer-content">
+                <div id="social-media">
+                    <div class="icon-and-text">
+                    <img src="images/heart.svg" alt="" id="heart-icon">
+                    <p class="footer-headers">Sociala medier</p>
+                    </div>
+                    <div class="media-container">
+                        <img src="images/facebook.svg" alt="" id="facebook-icon">
+                        <a href="#">Facebook</a>
+                    </div>
+                    <div class="media-container">
+                        <img src="images/instagram.svg" alt="">
+                        <a href="#">Instagram</a>
+                    </div>
+                    <div class="media-container">
+                        <img src="images/youtube.svg" alt=""><a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
