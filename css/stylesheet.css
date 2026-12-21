@@ -1466,6 +1466,17 @@ header p {
     margin-top: 60px;
 }
 
+/* Menyn öppnas och delas upp */
+#hamburger-menu{
+    display: none;
+}
+
+.menu {
+    display: flex;
+}
+
+
+
 }
 
 @media(min-width: 1200px){
