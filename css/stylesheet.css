@@ -1193,6 +1193,7 @@ input[type="time"] {
     grid-template-rows: repeat(9, auto);
     width: 80%;
     margin-bottom: 40px;
+    max-width: 400px;
 }
 
 .booking-icon {
@@ -1533,6 +1534,33 @@ header p {
 
 .menu-arrow{
     background-color: var(--bright-accent);
+}
+
+#first-booking-header {
+    font-size: 2.2rem;
+}
+
+.fieldset-box legend {
+    font-size: 1.6rem;
+}
+
+.fieldset-box p {
+    font-size: 1.4rem;
+}
+
+.another-gray p {
+    font-size: 1.4rem;
+}
+
+/* Booked.html */
+
+.booked-trips-header h1 {
+    font-size: 2.2rem;
+}
+
+#empty-booking {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
 }
 
 
