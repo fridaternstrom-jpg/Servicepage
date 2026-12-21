@@ -48,6 +48,21 @@ infoCloseArrow.addEventListener("click", function () {
     infoCloseArrow.classList.toggle("visible");
 });
 
+/* För att byta namn i menyfältet */
+const moreInfo = document.querySelector("#moreinfo span");
+
+function shortText() {
+    if (window.matchMedia("(min-width: 900px)").matches) {
+        moreInfo.textContent = "Information";
+    } else {
+        moreInfo.textContent ="Information om färdtjänst";
+    }
+}
+
+shortText();
+
+window.addEventListener("resize", shortText);
+
 /* Skapar resor som finns i localStorage när sidan laddas */
 
 document.addEventListener("DOMContentLoaded", function () {

@@ -49,6 +49,21 @@ infoCloseArrow.addEventListener("click", function () {
 });
 
 
+/* För att byta namn i menyfältet */
+const moreMenuInfo = document.querySelector("#moreinfo span");
+
+function shortText() {
+    if (window.matchMedia("(min-width: 900px)").matches) {
+        moreMenuInfo.textContent = "Information";
+    } else {
+        moreMenuInfo.textContent ="Information om färdtjänst";
+    }
+}
+
+shortText();
+
+window.addEventListener("resize", shortText);
+
 /* För bokningsformuläret */
 
 const toDestination = document.querySelector("#to-destination");

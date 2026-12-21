@@ -621,6 +621,12 @@ fieldset {
     display: flex;
     flex-direction: column;
     align-items: center;
+    
+}
+
+.booking-form fieldset {
+    max-width: 650px;
+    margin: 0 auto;
 }
 
 .booking-form legend {
@@ -1026,6 +1032,7 @@ input[type="time"] {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    align-items: center;
 }
 
 .another-gray p {
@@ -1039,6 +1046,7 @@ input[type="time"] {
     display: flex;
     gap: 10px;
     justify-content: center;
+    align-items: center;
     padding: 15px 30px;
     background-color: var(--ok-color);
     border: solid 1px var(--gray-accent);
@@ -1047,6 +1055,11 @@ input[type="time"] {
     width: 70%;
     align-self: center;
     cursor: pointer;
+    max-width: 400px;
+}
+
+#book-trip:hover {
+    background-color: var(--done-color);
 }
 
 #book-trip img {
