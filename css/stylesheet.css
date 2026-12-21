@@ -374,6 +374,10 @@ fieldset {
     justify-content: space-between;
 }
 
+.menu-icons {
+    display: none;
+}
+
 
 #menu-containment {
     border: solid var(--gray-accent) 1px;
@@ -1467,49 +1471,64 @@ header p {
 }
 
 /* Menyn öppnas och delas upp */
-#hamburger-menu{
-    display: none;
+#nav-box {
+    display:none;
 }
 
 .menu {
     display: block;
-    background-color: var(--bright-accent);
     width: 100%;
 }
 
-.nav-container{
-    background-color: var(--bright-accent);
+.menu-icons {
+    display: block;
+    width: 2rem;
+}
+
+#nav-container{
     width: 100%;
+    background-color: var(--bright-accent);
 }
 
 .nav-choices {
     display: flex;
     width: 100%;
-    background-color: white;
+    justify-content: start;
+    gap: 10px;
+}
+
+.start-submenu,
+.info-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    border-right: solid 1px var(--gray-accent);
+    border-left: solid 1px var(--gray-accent);
+    border-bottom: solid 1px var(--gray-accent);
+    border-top: none;
+}
+
+.li-with-arrow {
+    display: flex;
 }
 
 .nav-li {
     background-color: var(--bright-accent);
-}
-
-.last-li{
-    border: none;
+    position: relative;
+    border:none;
 }
 
 .menu-arrow{
     background-color: var(--bright-accent);
 }
 
-.li-header{
-    border: 1px var(--gray-accent) solid;
-    width: 100%;
-}
-
 
 }
 
 @media(min-width: 1200px){
-.icon-and-text {
+
+/* För footern */
+    .icon-and-text {
     flex-direction: row;
     align-items: start;
     justify-content: center;
@@ -1534,5 +1553,24 @@ header p {
     white-space: nowrap;
 }
 
+/* För meny-sidan. Knapparna läggs på rad istället */
+#menu-containment {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    max-width: 1000px;
+    justify-content: center;
+    padding: 0 10px 80px 0;
+}
+
+#menu-containment h1 {
+    grid-column: 1;
+    grid-row: 1;
+    margin-left: 24px;
+}
+
+#menu-containment a {
+    grid-row: 2;
+    justify-self: center;
+}
 
 }

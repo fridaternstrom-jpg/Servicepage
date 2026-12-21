@@ -47,3 +47,7 @@ infoCloseArrow.addEventListener("click", function () {
     infoCloseArrow.classList.toggle("visible");
 });
 
+/* För att byta namn i menyfältet */
+
+
+

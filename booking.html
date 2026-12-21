@@ -22,49 +22,52 @@
 </div>
 <div id="nav-container">
     <div id="nav-box">
-        <button id="hamburger-menu" aria-label="Öppna menyn">
+        <button type="button" id="hamburger-menu" aria-label="Öppna menyn">
                 <span>Meny</span>
                 <img src="images/burgerbars.svg" alt="">
         </button>
-    <button class="close-menu" aria-label="Stäng menyn">
+    <button type="button" class="close-menu" aria-label="Stäng menyn">
         <span>Stäng</span>
         <img src="images/xmark.svg" alt="">
     </button>
     </div>
     
-        <nav class="menu">
-        <ul>
-            <li class="nav-li">
+    <nav class="menu">
+        <ul class="nav-choices">
+            <li class="nav-li" id="start-menu">
                 <div class="li-header">
-                    <a href="index.html" class="li-with-arrow"> <span>Startmeny</span> </a>
-                    <button id="start-menu-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
-                </button>
-            <button id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
-            </button>
-            </div>
+                    <a href="index.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
+                    <button type="button" id="start-menu-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
+                    </button>
+                    <button type="button" id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
+                    </button>
+                </div>
                 <ul class="start-submenu">
                     <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
                     <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
                     <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
                 </ul>
             </li>
-            <li class="nav-li li-wo-arrow"><a href="myprofile.html" class="li-header">Min profil</a></li>
+            <li class="nav-li li-wo-arrow">
+                <a href="myprofile.html" class="li-header"><img class="menu-icons" alt="" src="images/user-black.svg"><span>Min profil</span></a>
+            </li>
             <li class="nav-li last-li">
                 <div class="li-header">
-                <a href="info.html" class="li-with-arrow"> <span>Information om färdtjänst</span></a>
-                <button id="info-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
-                </button>
-                <button id="info-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
-            </button>
-            </div>
-        <ul class="info-submenu">
+                    <a href="info.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/book.svg"><span>Information om färdtjänst</span></a>
+                    <button type="button" id="info-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
+                    </button>
+                    <button type="button" id="info-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
+                    </button>
+                </div>
+                <ul class="info-submenu">
                     <li class="sub-li"><a href="#" class="li-sub"><span>Vanliga frågor</span></a></li>
                     <li class="sub-li last-li"><a href="#" class="li-sub"><span>Boka via telefon</span></a></li>
                 </ul>
-        </li>
+            </li>
         </ul>
-    </nav></div>
-</header>   
+    </nav>
+</div>
+</header>
     <!-- Brödsmulor -->
     <ol class="breadcrumbs">
         <li class="link-to"><a href="index.html">Start ></a></li>
