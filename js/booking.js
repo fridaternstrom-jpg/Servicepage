@@ -433,11 +433,11 @@ openNeeds.addEventListener("click", function (event) {
         noNeeds.classList.remove("activated");
         noNeedsCheck.classList.add("hidden");
         noNeeds.classList.add("alternatives");
+        noNeeds.classList.remove("before");
     }
     else {
         noNeeds.classList.add("activated");
         presetNeedsText.textContent = "Inga särskilda behov"
-        noNeeds.classList.add("activated");
     }
 
     reverseChoice([specialCar, extraHelp, closeNeeds, wheelChair],
@@ -451,11 +451,13 @@ closeNeeds.addEventListener("click", function () {
         specialCar.classList.contains("active")
     ) {
         presetNeedsText.textContent = "Behov är angivna"
+        noNeeds.classList.add("before");
     }
     reverseChoice([noNeedsCheck],
         [wheelChair, extraHelp, specialCar, closeNeeds])
     noNeeds.classList.remove("activated");
     noNeeds.classList.remove("alternatives");
+    noNeeds.classList.add("before");
     openNeeds.classList.remove("hidden");
 });
 
@@ -464,6 +466,7 @@ noNeeds.addEventListener("click", function () {
         reverseChoice([noNeedsCheck],
             [wheelChairCheck, extraHelpCheck, specialCarCheck])
         noNeeds.classList.add("activated");
+        noNeeds.classList.remove("before");
         wheelChair.classList.remove("active");
         extraHelp.classList.remove("active");
         specialCar.classList.remove("active");
@@ -478,6 +481,7 @@ wheelChair.addEventListener("click", function () {
         wheelChair.classList.add("active");
         noNeeds.classList.add("alternatives");
         noNeeds.classList.remove("activated");
+        noNeeds.classList.remove("before");
         noNeedsCheck.classList.add("hidden");
         wheelChairCheck.classList.remove("hidden")
     }
@@ -491,6 +495,7 @@ extraHelp.addEventListener("click", function () {
         extraHelp.classList.add("active");
         extraHelpCheck.classList.remove("hidden");
         noNeeds.classList.add("alternatives");
+        noNeeds.classList.remove("before");
         noNeeds.classList.remove("activated");
         noNeedsCheck.classList.add("hidden");
     }
@@ -505,6 +510,7 @@ specialCar.addEventListener("click", function () {
         specialCarCheck.classList.remove("hidden");
         noNeeds.classList.add("alternatives");
         noNeeds.classList.remove("activated");
+        noNeeds.classList.remove("before");
         noNeedsCheck.classList.add("hidden");
     }
 }
@@ -526,11 +532,13 @@ seatsArrowOpen.addEventListener("click", function (event) {
     if (twoSeats.classList.contains("active") ||
         threeSeats.classList.contains("active")) {
         oneSeat.classList.add("alternatives");
+        oneSeat.classList.remove("before");
         seatsText.textContent = "1 sittplats"
         oneSeatCheck.classList.add("hidden");
     } else {
         oneSeat.classList.add("activated");
         oneSeat.classList.remove("alternatives");
+        oneSeat.classList.remove("before");
     }
     reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen])
 });
@@ -545,6 +553,7 @@ seatsArrowClose.addEventListener("click", function () {
     }
     oneSeat.classList.remove("activated");
     oneSeat.classList.remove("alternatives");
+    oneSeat.classList.add("before");
     reverseChoice([oneSeatCheck, seatsArrowOpen], [twoSeats, threeSeats, seatsArrowClose]);
 });
 
@@ -565,6 +574,7 @@ twoSeats.addEventListener("click", function () {
     twoSeats.classList.add("active");
     oneSeat.classList.remove("activated");
     oneSeat.classList.add("alternatives");
+    oneSeat.classList.remove("before");
     threeSeats.classList.remove("active");
 });
 
@@ -574,6 +584,7 @@ threeSeats.addEventListener("click", function () {
     twoSeats.classList.remove("active");
     oneSeat.classList.remove("activated");
     oneSeat.classList.add("alternatives");
+    oneSeat.classList.remove("before");
 });
 
 const noPets = document.querySelector("#no-pets");
@@ -599,6 +610,7 @@ petsOpen.addEventListener("click", function (event) {
     if (petsPresent.classList.contains("active") ||
         assistancePetsPresent.classList.contains("active")) {
         noPets.classList.remove("activated");
+        noPets.classList.remove("before");
         noPetsCheck.classList.add("hidden");
         noPets.classList.add("alternatives");
         petsText.textContent = "Inga djur"
@@ -617,6 +629,7 @@ petsClose.addEventListener("click", function () {
     }
     noPets.classList.remove("activated");
     noPets.classList.remove("alternatives");
+    noPets.classList.add        ("before");
     reverseChoice([petsOpen], [petsClose, petsPresent, assistancePetsPresent]);
 });
 
@@ -636,6 +649,7 @@ petsPresent.addEventListener("click", function () {
     reverseChoice([petsPresentCheck], [assistancePetsCheck, noPetsCheck]);
     noPets.classList.remove("activated");
     noPets.classList.add("alternatives");
+    noPets.classList.remove("before");
     petsPresent.classList.add("active");
     assistancePetsPresent.classList.remove("active");
 });
@@ -644,6 +658,7 @@ assistancePetsPresent.addEventListener("click", function () {
     reverseChoice([assistancePetsCheck], [petsPresentCheck, noPetsCheck]);
     noPets.classList.remove("activated");
     noPets.classList.add("alternatives");
+    noPets.classList.remove("before");
     petsPresent.classList.remove("active");
     assistancePetsPresent.classList.add("active");
 });

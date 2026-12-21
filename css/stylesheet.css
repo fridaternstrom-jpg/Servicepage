@@ -818,7 +818,17 @@ input[type="time"] {
 
 /* Särskilt för förvalda knappar */
 
+#no-needs {
+    width: 100%;
+}
 
+#one-seat {
+    width: 100%;
+}
+
+#no-pets {
+    width: 100%;
+}
 
 
 #type-of-trip-text {
