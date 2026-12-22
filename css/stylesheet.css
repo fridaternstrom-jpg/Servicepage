@@ -1582,12 +1582,13 @@ align-items: center;
     font-family: "Funnel Sans", sans-serif;
 }
 
-#question-form button {
+#question-form button,
+#accesability-form button {
     width: 50%;
     align-self: center;
     margin-top: 10px;
-    padding: 5px;
-    font-size: 1.2rem;
+    padding: 10px 5px;
+    font-size: 1.4rem;
     background-color: var(--primary-color);
     color: white;
     cursor: pointer;
@@ -1609,7 +1610,36 @@ align-items: center;
     padding-bottom: 0;
 }
 
+/* Tillgänglighetsredovisningen */
+#accesability-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+}
 
+#accesability-text {
+    height: 250px;
+}
+
+/* Min profil-sida */
+
+.my-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.my-profile-header h1 {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.my-profile-header img {
+    width: 2.6rem;
+}
 
 
 
@@ -1662,6 +1692,7 @@ header p {
 .box-to-open {
     width: 450px;
 }
+
 
 
 }
