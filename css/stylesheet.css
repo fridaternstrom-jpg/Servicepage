@@ -1398,7 +1398,7 @@ margin: 10px 0 0;
     width: 100%;
 }
 
-.info-texts, .faq-texts {
+.info-texts, .box-texts {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1413,12 +1413,14 @@ margin: 10px 0 0;
     align-items: center;
 }
 
-.info-texts, .faq-texts h1{
+.info-texts h1,
+ .box-texts h1{
     margin-bottom: 5px;
     align-self: start;
 }
 
-.info-texts, .faq-texts h2{
+.info-texts h2, 
+.box-texts h2 {
     margin-top: 40px;
     margin-bottom: 3px;
     font-size: 1.8rem;
@@ -1441,6 +1443,11 @@ margin: 10px 0 0;
     font-size: 1.4rem;
     font-weight: 300;
     padding-bottom: 10px;
+}
+
+#link-to-real {
+    font-size: 1.4rem;
+    color: black;
 }
 
 .info-buttons {
@@ -1496,26 +1503,26 @@ align-items: center;
 
 /* FAQ-sidan */
 
-.faq-box {
+.box-to-open {
     border: 2px solid black;
     border-radius: 10px;
     margin-bottom: 40px;
+    width: 300px;
 }
 
-.faq-question {
-    align-self: center;
+.box-header {
     display: flex;
     justify-content: space-between;
 }
 
-.question {
+.the-header {
     font-size: 1.4rem;
     font-weight:500;
     padding: 10px;
     margin: 5px;
 }
 
-.answer {
+.the-text {
     font-size: 1.4rem;
     padding: 10px;
     margin: 5px;
@@ -1526,11 +1533,11 @@ align-items: center;
     margin-left: 20px;
 }
 
-.faq-box img {
+.box-to-open img {
     width: 3rem;
 }
 
-.faq-box button {
+.box-to-open button {
     background-color: white;
     border: none;
     margin-right: 5px;
@@ -1545,9 +1552,9 @@ align-items: center;
     padding-left: 5px;
 }
 
-.faq-answer {
+.box-text {
     display: flex;
-   flex-direction: column;
+    flex-direction: column;
 }
 
 .faq-close-button {
@@ -1556,6 +1563,50 @@ align-items: center;
 
 #faq-margins {
    padding-bottom: 10px;
+}
+
+#question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#question-form label {
+    font-size: 1.2rem;
+}
+
+#my-question {
+    width: 300px;
+    height: 200px;
+    font-size: 1.2rem;
+    font-family: "Funnel Sans", sans-serif;
+}
+
+#question-form button {
+    width: 50%;
+    align-self: center;
+    margin-top: 10px;
+    padding: 5px;
+    font-size: 1.2rem;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Info.html */
+#call-button-info {
+    width: 300px;
+    margin-bottom: 20px;
+}
+
+#first-box{
+    margin-top: 0;
+}
+
+#last-info-box {
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 
@@ -1605,6 +1656,11 @@ header p {
 #menu-containment {
     max-width: 600px;
     margin: 60px auto;
+}
+
+/* Info-sidan */
+.box-to-open {
+    width: 450px;
 }
 
 
