@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/stylesheet.css">
     <script src="https://kit.fontawesome.com/526849ee76.js" crossorigin="anonymous" defer></script>
-    <script src="js/booked.js" defer></script>
+    <script src="js/index.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap"
@@ -83,15 +83,47 @@
         </div>
 
         <section class="my-profile">
-            <div class="my-profile-container">
-                <h2>Personlig information</h2>
+                
                 <div class="user-info">
-                <img src="images/user-black.svg">
-                <h3>Namn</h3>
-                <p>Ylva Andersson</p>
+                <h2>Personlig information</h2>
+                    <div class="user-section">
+                        <img src="images/user-black.svg" alt="">
+                        <h3>Namn</h3>
+                        <p class="personal-info">Ylva Andersson</p>
+                    </div>
+                    <div class="user-section" alt="">
+                        <img src="images/phone-black.svg" alt="">
+                        <h3>Telefon:</h3>
+                        <p class="personal-info">070- 123 45 67</p>
+                    </div>
+                    <div class="user-section" alt="">
+                        <img src="images/envelope.svg" alt="">
+                        <h3>E-post:</h3>
+                        <p class="personal-info">ylva.andersson@mail.se</p>
+                    </div>
+                    <div class="user-section" alt="">
+                        <img src="images/credit-card.svg" alt="">
+                        <h3>Betalningsmedel:</h3>
+                        <p class="personal-info">MasterCard med nummer:<br>
+                        ************-***</p>
+                    </div>
                 </div>
 
-            </div>
+                <div class="user-info" id="lower-info">
+                    <h2>Intyg</h2>
+                    <div class="certificate" id="general-info">
+                        <h3>Färdtjänst</h3>
+                        <p>Giltigt t.o.m. <br>
+                            2028-01-31</p>
+                    </div>
+                    <div class="certificate" id="specific-info">
+                        <img src="images/wheelchair.svg" alt="">
+                        <h3>Bil med plats för rullstol</h3>
+                        <p>Giltigt t.o.m.
+                            2028-01-31</p>
+                    </div>
+                </div>
+
         </section>
 
         
