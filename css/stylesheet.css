@@ -1419,14 +1419,24 @@ margin: 10px 0 0;
     align-self: start;
 }
 
+.less-margin {
+    margin-top: 20px;
+}
+
 .info-texts h2, 
 .box-texts h2 {
-    margin-top: 40px;
+    margin-top: 20px;
     margin-bottom: 3px;
     font-size: 1.8rem;
     align-self: start;
 }
 
+.info-texts h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+    align-self: start;
+}
 .info-texts p{
     font-size: 1.4rem;
     font-weight: 300;
@@ -1437,6 +1447,7 @@ margin: 10px 0 0;
 
 .info-texts ul {
     margin-top: 0;
+    align-self: start;
 }
 
 .info-texts li{
@@ -1483,6 +1494,7 @@ align-items: center;
 .gray-line-here {
     margin: 0 auto;
     width: calc(100% - 18px);
+    padding-bottom: 30px;
     border-top: 1px solid var(--gray-accent);
 }
 
