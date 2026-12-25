@@ -17,9 +17,11 @@
 <body>
     <header>
     <div id="logo-box">
+        <a href="index.html" aria-label="Till startsidan">
         <img id="top-logo" alt="Hem" src="images/logo.svg">
+        </a>
     <p>Färdtjänst för Lunds kommun</p>
-</div>
+    </div>
 <div id="nav-container">
     <div id="nav-box">
         <button type="button" id="hamburger-menu" aria-label="Öppna menyn">
@@ -34,7 +36,7 @@
     
     <nav class="menu">
         <ul class="nav-choices">
-            <li class="nav-li" id="start-menu">
+            <li class="nav-li">
                 <div class="li-header">
                     <a href="index.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
                     <button type="button" id="start-menu-arrow" class="menu-arrow" aria-label="Fler val"><img src="images/chevron-down.svg" alt="">
@@ -43,9 +45,9 @@
                     </button>
                 </div>
                 <ul class="start-submenu">
-                    <li class="sub-li"><a href="#" class="li-sub"><span>Boka resa</span></a></li>
-                    <li class="sub-li"><a href="#" class="li-sub"><span>Se bokade resor</span></a></li>
-                    <li class="sub-li"><a href="#" class="li-sub"><span>Avboka resa</span></a></li>
+                    <li class="sub-li"><a href="booking.html" class="li-sub"><span>Boka resa</span></a></li>
+                    <li class="sub-li"><a href="booked.html" class="li-sub"><span>Se bokade resor</span></a></li>
+                    <li class="sub-li"><a href="booked.html" class="li-sub"><span>Avboka resa</span></a></li>
                 </ul>
             </li>
             <li class="nav-li li-wo-arrow">
@@ -60,8 +62,8 @@
                     </button>
                 </div>
                 <ul class="info-submenu">
-                    <li class="sub-li"><a href="#" class="li-sub"><span>Vanliga frågor</span></a></li>
-                    <li class="sub-li last-li"><a href="#" class="li-sub"><span>Boka via telefon</span></a></li>
+                    <li class="sub-li"><a href="faq.html" class="li-sub"><span>Vanliga frågor</span></a></li>
+                    <li class="sub-li last-li"><a href="bookbyphone.html" class="li-sub"><span>Boka via telefon</span></a></li>
                 </ul>
             </li>
         </ul>
@@ -441,15 +443,17 @@
 
 
         <div class="help-containment">
-            <a href="#" class="help-button">Hjälp</a>
+            <a href="faq.html" class="help-button">Hjälp</a>
         </div>
     </main>
-    <footer>
+   <footer>
 
         <!-- lila sektion i footern -->
         <div class="footer-top">
             <p class="footer-p">Färdtjänst för Lunds kommun</p>
+            <a href="index.html" aria-label="Till startsidan">
             <img src="images/logo.svg" alt="Hem" id="footer-logo">
+            </a>
         </div>
 
         <!-- blå sektion i footern -->
@@ -463,7 +467,7 @@
                     </div>
                     <p class="footer-text">E-post: <a href="#"><span class="no-break">we-go@lundskommun.go</span></a>
                     </p>
-                    <p class="footer-text">Bokningscentral: <a href="#"><span class="no-break">046-27 25 260</span></a>
+                    <p class="footer-text">Bokningscentral: <a href="tel:+460462725260"><span class="no-break">046-27 25 260</span></a>
                     </p>
                     <a href="#" class="last-a">Lämna synpunkter</a>
                 </div>
@@ -475,7 +479,7 @@
                     <img src="images/house.svg" alt="">
                     <p class="footer-headers">Om oss</p>
                     </div>
-                    <a href="#">Tillgänglighetsredogörelse</a>
+                    <a href="report.html">Tillgänglighetsredogörelse</a>
                     <a href="#">Om webbplatsen</a>
                     <a href="#" class="last-a">Behandling av personuppgifter</a>
                 </div>

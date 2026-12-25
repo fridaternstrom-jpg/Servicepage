@@ -29,7 +29,7 @@ body {
 }
 
 #top-logo {
-    width: 30%;
+    width: 8rem;
 }
 
 header p {
@@ -195,7 +195,7 @@ fieldset {
 }
 
 #footer-logo {
-    width: 25%;
+    width: 7rem;
     margin-bottom: 20px;
 }
 
