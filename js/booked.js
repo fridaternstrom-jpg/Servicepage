@@ -106,6 +106,8 @@ document.addEventListener("DOMContentLoaded", function () {
         thisTrip.classList.remove("for-bookings");
         document.querySelector(".booked-trips").appendChild(thisTrip);
 
+        
+
         /* Skapar en "Den här resan är ny! från sessionstorage" */
         if (newBookingIDs.includes(trip.id)) {
             const newTrip = thisTrip.querySelector(".new-trip");
@@ -152,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
         /* Särskilda behov, och alla som är i små blå rutor*/
         const blueBox = thisTrip.querySelector(".blue-infoboxes");
 
-        trip.needs.forEach(need => {
+        (trip.needs || []).forEach(need => {
             const newNeed = document.createElement("div");
             newNeed.classList.add("blue-p");
 
@@ -206,7 +208,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             recurringInfo.appendChild(recurringAlternatives);
         }
-
 
         if (trip.extraInfo.trim() !== "") {
             const infoField = thisTrip.querySelector(".info-field");

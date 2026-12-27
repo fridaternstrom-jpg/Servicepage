@@ -868,15 +868,17 @@ let typeOfTrip = "";
             extraInfo: moreInfo.value
         }
 
+        let returnTrip = null;
+
         if (fromDestinationReturn.value.trim() !== ""){
 
-       let depOrArrReturn = "";
+        let depOrArrReturn = "";
         if (departureReturn.classList.contains("active")) {
             depOrArrReturn = "Avgång";
         } else if (arrivalReturn.classList.contains("active")) {
             depOrArrReturn = "Ankomst";
         }
-        const returnTrip = {
+            returnTrip = {
             id: crypto.randomUUID(),
             from: fromDestinationReturn.value,
             to: toDestinationReturn.value,
@@ -903,8 +905,6 @@ let typeOfTrip = "";
             
                 returnTrip.needs.push("Specialutrustad bil behövs");
         }
-
-            bookedTrips.push(returnTrip);
         
         }
 
@@ -937,11 +937,16 @@ let typeOfTrip = "";
         /* Pushar den nya resan/resorna in i arrayen */
         bookedTrips.push(bookedTrip);
 
+        if (returnTrip !== null) {
+             bookedTrips.push(returnTrip);
+        }
+
         /* Lägger till de nya resorna i sessionstorage - för att kunna visa att de just bokats */
         let newBookingIDs = [bookedTrip.id];
-        if (returnTrip) {
+        if (returnTrip !== null) {
             newBookingIDs.push(returnTrip.id);
         }
+
         sessionStorage.setItem("newBookingIDs", JSON.stringify(newBookingIDs));
 
 
