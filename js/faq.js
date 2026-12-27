@@ -86,10 +86,12 @@ const dogClose = document.querySelector("#dog-close");
 const dogAnswer = document.querySelector("#dog-answer");
 
 dogOpen.addEventListener("click", function() {
+    dogOpen.setAttribute("aria-expanded", "true");
     hideUnhide([dogOpen], [dogClose, dogAnswer]);
 });
 
 dogClose.addEventListener("click", function() {
+    dogOpen.setAttribute("aria-expanded", "false");
     hideUnhide([dogClose, dogAnswer], [dogOpen]);
 });
 
@@ -98,10 +100,12 @@ const carClose = document.querySelector("#car-close");
 const carAnswer = document.querySelector("#car-answer");
 
 carOpen.addEventListener("click", function() {
+    carOpen.setAttribute("aria-expanded", "true");
     hideUnhide([carOpen], [carClose, carAnswer]);
 });
 
 carClose.addEventListener("click", function() {
+    carOpen.setAttribute("aria-expanded", "false");
     hideUnhide([carClose, carAnswer], [carOpen]);
 });
 
@@ -110,10 +114,12 @@ const costClose = document.querySelector("#cost-close");
 const costAnswer = document.querySelector("#cost-answer");
 
 costOpen.addEventListener("click", function() {
+    costOpen.setAttribute("aria-expanded", "true");
     hideUnhide([costOpen], [costClose, costAnswer]);
 });
 
 costClose.addEventListener("click", function() {
+    costOpen.setAttribute("aria-expanded", "false");
     hideUnhide([costClose, costAnswer], [costOpen]);
 });
 
@@ -122,10 +128,12 @@ const skaneClose = document.querySelector("#skane-close");
 const skaneAnswer = document.querySelector("#skane-answer");
 
 skaneOpen.addEventListener("click", function() {
+    skaneOpen.setAttribute("aria-expanded", "true");
     hideUnhide([skaneOpen], [skaneClose, skaneAnswer]);
 });
 
 skaneClose.addEventListener("click", function() {
+    skaneOpen.setAttribute("aria-expanded", "false");
     hideUnhide([skaneClose, skaneAnswer], [skaneOpen]);
 });
 
@@ -134,10 +142,12 @@ const howClose = document.querySelector("#how-close");
 const howAnswer = document.querySelector("#how-answer");
 
 howOpen.addEventListener("click", function() {
+    howOpen.setAttribute("aria-expanded", "true");
     hideUnhide([howOpen], [howClose, howAnswer]);
 });
 
 howClose.addEventListener("click", function() {
+    howOpen.setAttribute("aria-expanded", "false");
     hideUnhide([howClose, howAnswer], [howOpen]);
 });
 
@@ -146,11 +156,70 @@ const anyoneClose = document.querySelector("#anyone-close");
 const anyoneAnswer = document.querySelector("#anyone-answer");
 
 anyoneOpen.addEventListener("click", function() {
+    anyoneOpen.setAttribute("aria-expanded", "true");
     hideUnhide([anyoneOpen], [anyoneClose, anyoneAnswer]);
 });
 
 anyoneClose.addEventListener("click", function() {
+    anyoneOpen.setAttribute("aria-expanded", "false");
     hideUnhide([anyoneClose, anyoneAnswer], [anyoneOpen]);
+});
+
+const contactButton = document.querySelector("#contact-button");
+const formAnswer = document.querySelector("#form-answer");
+const myQuestion = document.querySelector("#my-question");
+const myEmail = document.querySelector("#my-email");
+const myAnswer = document.querySelector(".my-answer");
+const formErrors = document.querySelector("#form-errors");
+
+function validateForm() {
+    
+    formErrors.innerHTML = "";
+    myQuestion.style.border = "1px solid black";
+    myEmail.style.border = "1px solid black";
+    
+
+    let errorList = [];
+
+    if(myQuestion.value.trim() === ""){
+        errorList.push("Skriv din fråga i rutan ovan!");
+        myQuestion.style.border = "2px solid red";
+    }
+
+    if(myEmail.value.trim() === "") {
+        errorList.push("Skriv din e-postadress så att vi kan återkomma till dig!");
+         myEmail.style.border = "2px solid red";
+    }
+
+    if(errorList.length > 0){
+
+        errorList.forEach(error => {
+            let errorLi = document.createElement("li");
+            let errorText = document.createTextNode(error);
+            errorLi.appendChild(errorText);
+            formErrors.appendChild(errorLi);
+        });
+        myAnswer.classList.remove("hidden");
+        formErrors.classList.remove("hidden");
+        myAnswer.focus();
+        return false;
+    }
+    return true;
+}
+
+
+
+contactButton.addEventListener("click", function(event){
+    event.preventDefault();
+    formErrors.classList.add("hidden");
+    formAnswer.classList.add("hidden");
+    myAnswer.classList.add("hidden");
+
+    if(validateForm() === true){
+        myAnswer.classList.remove("hidden");
+        formAnswer.classList.remove("hidden");
+        myAnswer.focus();
+    }
 });
 
 

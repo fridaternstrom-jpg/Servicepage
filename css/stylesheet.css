@@ -1416,8 +1416,7 @@ margin: 10px 0 0;
     margin-top: 20px;
 }
 
-.info-texts h2, 
-.box-texts h2 {
+.info-texts h2 {
     margin-top: 20px;
     margin-bottom: 3px;
     font-size: 1.8rem;
@@ -1515,7 +1514,7 @@ margin: 10px 0 0;
 }
 
 .the-header {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight:500;
     padding: 10px;
     margin: 5px;
@@ -1568,6 +1567,7 @@ margin: 10px 0 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    align-items: center;
 }
 
 #question-form label {
@@ -1593,6 +1593,14 @@ margin: 10px 0 0;
     cursor: pointer;
     border-radius: 5px;
 }
+
+#my-email{
+    width: 100%;
+    max-width: 300px;
+    padding: 5px;
+}
+
+.my-answer
 
 /* Info.html */
 #call-button-info {
