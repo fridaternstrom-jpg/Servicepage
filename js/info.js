@@ -11,6 +11,7 @@ const infoArrow = document.querySelector("#info-arrow");
 const infoCloseArrow = document.querySelector("#info-close-arrow");
 
     hamburgerMenu.addEventListener("click", function() {
+    hamburgerMenu.setAttribute("aria-expanded", "true");
     menuEl.classList.toggle("open");
     hamburgerMenu.classList.toggle("hidden");
     closeMenu.classList.toggle("visible");
@@ -18,30 +19,35 @@ const infoCloseArrow = document.querySelector("#info-close-arrow");
 });
 
   closeMenu.addEventListener("click", function () {
+    hamburgerMenu.setAttribute("aria-expanded", "false");
     menuEl.classList.toggle("open");
     closeMenu.classList.toggle("visible");
     hamburgerMenu.classList.toggle("hidden");
 });
 
 startMenuArrow.addEventListener("click", function () {
+    startMenuArrow.setAttribute("aria-expanded", "true");
 startSubMenu.classList.toggle("open");
 startMenuArrow.classList.toggle("hidden");
 startMenuArrowClose.classList.toggle("visible");
 });
 
 startMenuArrowClose.addEventListener("click", function () {
+    startMenuArrow.setAttribute("aria-expanded", "false");
     startSubMenu.classList.toggle("open");
 startMenuArrow.classList.toggle("hidden");
 startMenuArrowClose.classList.toggle("visible");
 });
 
 infoArrow.addEventListener("click", function () {
+    infoArrow.setAttribute("aria-expanded", "true");
     infoSubMenu.classList.toggle("open");
     infoArrow.classList.toggle("hidden");
     infoCloseArrow.classList.toggle("visible");
 });
 
 infoCloseArrow.addEventListener("click", function () {
+    infoArrow.setAttribute("aria-expanded", "false");
     infoSubMenu.classList.toggle("open");
     infoArrow.classList.toggle("hidden");
     infoCloseArrow.classList.toggle("visible");

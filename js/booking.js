@@ -11,42 +11,49 @@ const infoSubMenu = document.querySelector(".info-submenu");
 const infoArrow = document.querySelector("#info-arrow");
 const infoCloseArrow = document.querySelector("#info-close-arrow");
 
-hamburgerMenu.addEventListener("click", function () {
+ hamburgerMenu.addEventListener("click", function() {
+    hamburgerMenu.setAttribute("aria-expanded", "true");
     menuEl.classList.toggle("open");
     hamburgerMenu.classList.toggle("hidden");
     closeMenu.classList.toggle("visible");
-
+    
 });
 
-closeMenu.addEventListener("click", function () {
+  closeMenu.addEventListener("click", function () {
+    hamburgerMenu.setAttribute("aria-expanded", "false");
     menuEl.classList.toggle("open");
     closeMenu.classList.toggle("visible");
     hamburgerMenu.classList.toggle("hidden");
 });
 
 startMenuArrow.addEventListener("click", function () {
-    startSubMenu.classList.toggle("open");
-    startMenuArrow.classList.toggle("hidden");
-    startMenuArrowClose.classList.toggle("visible");
+    startMenuArrow.setAttribute("aria-expanded", "true");
+startSubMenu.classList.toggle("open");
+startMenuArrow.classList.toggle("hidden");
+startMenuArrowClose.classList.toggle("visible");
 });
 
 startMenuArrowClose.addEventListener("click", function () {
+    startMenuArrow.setAttribute("aria-expanded", "false");
     startSubMenu.classList.toggle("open");
-    startMenuArrow.classList.toggle("hidden");
-    startMenuArrowClose.classList.toggle("visible");
+startMenuArrow.classList.toggle("hidden");
+startMenuArrowClose.classList.toggle("visible");
 });
 
 infoArrow.addEventListener("click", function () {
+    infoArrow.setAttribute("aria-expanded", "true");
     infoSubMenu.classList.toggle("open");
     infoArrow.classList.toggle("hidden");
     infoCloseArrow.classList.toggle("visible");
 });
 
 infoCloseArrow.addEventListener("click", function () {
+    infoArrow.setAttribute("aria-expanded", "false");
     infoSubMenu.classList.toggle("open");
     infoArrow.classList.toggle("hidden");
     infoCloseArrow.classList.toggle("visible");
 });
+
 
 
 /* För att byta namn i menyfältet */
@@ -185,7 +192,6 @@ function validateRecurring() {
     recurringErrors.innerHTML = "";
     recurringErrors.classList.add("hidden");
     let errorArr = [];
-    console.log("vi är här");
 
 
     if (recurringDate.value === "" && !recurringCheck.checked) {
@@ -743,15 +749,18 @@ function validateForm() {
         }
     }
 
-    errorArr.forEach(error => {
+        if (errorArr.length > 0) {
+        
+
+        errorArr.forEach(error => {
         const errorLi = document.createElement("li");
         const errorText = document.createTextNode(error);
 
         errorLi.appendChild(errorText);
         errorEl.appendChild(errorLi);
     });
-    if (errorArr.length > 0) {
         errorBox.classList.remove("hidden");
+        errorBox.focus();
         return false;
     }
     return true;
