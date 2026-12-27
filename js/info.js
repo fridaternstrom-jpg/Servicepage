@@ -86,10 +86,12 @@ const allergyAnswer = document.querySelector("#allergy-answer");
 
 allergyOpen.addEventListener("click", function() {
     hideUnhide([allergyOpen], [allergyClose, allergyAnswer]);
+    allergyClose.setAttribute("aria-expanded", "true");
 });
 
 allergyClose.addEventListener("click", function() {
     hideUnhide([allergyClose, allergyAnswer], [allergyOpen]);
+    allergyOpen.setAttribute("aria-expanded", "false");
 });
 
 const petsOpen = document.querySelector("#pets-open");
@@ -98,10 +100,12 @@ const petsAnswer = document.querySelector("#pets-answer");
 
 petsOpen.addEventListener("click", function() {
     hideUnhide([petsOpen], [petsClose, petsAnswer]);
+    petsClose.setAttribute("aria-expanded", "true");
 });
 
 petsClose.addEventListener("click", function() {
     hideUnhide([petsClose, petsAnswer], [petsOpen]);
+    petsOpen.setAttribute("aria-expanded", "false");
 });
 
 const luggageOpen = document.querySelector("#luggage-open");
@@ -110,10 +114,12 @@ const luggageAnswer = document.querySelector("#luggage-answer");
 
 luggageOpen.addEventListener("click", function() {
     hideUnhide([luggageOpen], [luggageClose, luggageAnswer]);
+    luggageClose.setAttribute("aria-expanded", "true");
 });
 
 luggageClose.addEventListener("click", function() {
     hideUnhide([luggageClose, luggageAnswer], [luggageOpen]);
+    luggageOpen.setAttribute("aria-expanded", "false");
 });
 
 const complaintsOpen = document.querySelector("#complaints-open");
@@ -122,10 +128,12 @@ const complaintsAnswer = document.querySelector("#complaints-answer");
 
 complaintsOpen.addEventListener("click", function() {
     hideUnhide([complaintsOpen], [complaintsClose, complaintsAnswer]);
+    complaintsClose.setAttribute("aria-expanded", "true");
 });
 
 complaintsClose.addEventListener("click", function() {
     hideUnhide([complaintsClose, complaintsAnswer], [complaintsOpen]);
+    complaintsOpen.setAttribute("aria-expanded", "false");
 });
 
 const publicOpen = document.querySelector("#public-open");
@@ -134,10 +142,12 @@ const publicAnswer = document.querySelector("#public-answer");
 
 publicOpen.addEventListener("click", function() {
     hideUnhide([publicOpen], [publicClose, publicAnswer]);
+    publicClose.setAttribute("aria-expanded", "true");
 });
 
 publicClose.addEventListener("click", function() {
     hideUnhide([publicClose, publicAnswer], [publicOpen]);
+    publicOpen.setAttribute("aria-expanded", "false");
 });
 
 const companionOpen = document.querySelector("#companion-open");
@@ -146,10 +156,12 @@ const companionAnswer = document.querySelector("#companion-answer");
 
 companionOpen.addEventListener("click", function() {
     hideUnhide([companionOpen], [companionClose, companionAnswer]);
+    companionClose.setAttribute("aria-expanded", "true");
 });
 
 companionClose.addEventListener("click", function() {
     hideUnhide([companionClose, companionAnswer], [companionOpen]);
+    companionOpen.setAttribute("aria-expanded", "false");
 });
 
 const fellowOpen = document.querySelector("#fellow-open");
@@ -158,10 +170,12 @@ const fellowAnswer = document.querySelector("#fellow-answer");
 
 fellowOpen.addEventListener("click", function() {
     hideUnhide([fellowOpen], [fellowClose, fellowAnswer]);
+    fellowClose.setAttribute("aria-expanded", "true");
 });
 
 fellowClose.addEventListener("click", function() {
     hideUnhide([fellowClose, fellowAnswer], [fellowOpen]);
+    fellowOpen.setAttribute("aria-expanded", "false");
 });
 
 const termsOpen = document.querySelector("#terms-open");
@@ -170,10 +184,12 @@ const termsAnswer = document.querySelector("#terms-answer");
 
 termsOpen.addEventListener("click", function() {
     hideUnhide([termsOpen], [termsClose, termsAnswer]);
+    termsClose.setAttribute("aria-expanded", "true");
 });
 
 termsClose.addEventListener("click", function() {
     hideUnhide([termsClose, termsAnswer], [termsOpen]);
+    termsOpen.setAttribute("aria-expanded", "false");
 });
 
 const travelOpen = document.querySelector("#travel-open");
@@ -182,10 +198,12 @@ const travelAnswer = document.querySelector("#travel-answer");
 
 travelOpen.addEventListener("click", function() {
     hideUnhide([travelOpen], [travelClose, travelAnswer]);
+    travelClose.setAttribute("aria-expanded", "true");
 });
 
 travelClose.addEventListener("click", function() {
     hideUnhide([travelClose, travelAnswer], [travelOpen]);
+    travelOpen.setAttribute("aria-expanded", "false");
 });
 
 const warrantyOpen = document.querySelector("#warranty-open");
@@ -194,10 +212,12 @@ const warrantyAnswer = document.querySelector("#warranty-answer");
 
 warrantyOpen.addEventListener("click", function() {
     hideUnhide([warrantyOpen], [warrantyClose, warrantyAnswer]);
+    warrantyClose.setAttribute("aria-expanded", "true");
 });
 
 warrantyClose.addEventListener("click", function() {
     hideUnhide([warrantyClose, warrantyAnswer], [warrantyOpen]);
+    warrantyOpen.setAttribute("aria-expanded", "false");
 });
 
 const countryOpen = document.querySelector("#country-open");
@@ -206,10 +226,12 @@ const countryAnswer = document.querySelector("#country-answer");
 
 countryOpen.addEventListener("click", function() {
     hideUnhide([countryOpen], [countryClose, countryAnswer]);
+    countryClose.setAttribute("aria-expanded", "true");
 });
 
 countryClose.addEventListener("click", function() {
     hideUnhide([countryClose, countryAnswer], [countryOpen]);
+    countryOpen.setAttribute("aria-expanded", "false");
 });
 
 const sickOpen = document.querySelector("#sick-open");
@@ -218,8 +240,10 @@ const sickAnswer = document.querySelector("#sick-answer");
 
 sickOpen.addEventListener("click", function() {
     hideUnhide([sickOpen], [sickClose, sickAnswer]);
+    sickClose.setAttribute("aria-expanded", "true");
 });
 
 sickClose.addEventListener("click", function() {
     hideUnhide([sickClose, sickAnswer], [sickOpen]);
+    sickOpen.setAttribute("aria-expanded", "false");
 });

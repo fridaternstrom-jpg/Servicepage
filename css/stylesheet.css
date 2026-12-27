@@ -1685,7 +1685,7 @@ label[for="my-email"]{
 }
 
 .my-profile-header h1 {
-    font-size: 1.5rem;
+    font-size: 2.2rem;
     font-weight: 400;
 }
 
@@ -1705,7 +1705,7 @@ label[for="my-email"]{
     margin: 0 10px;
     border: solid 2px var(--gray-accent);
     border-radius: 10px;
-    padding: 10px 20px;
+    padding: 10px 20px 30px;
     display: flex;
     flex-direction: column;
     gap: 20px;

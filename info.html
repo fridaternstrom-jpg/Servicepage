@@ -106,7 +106,7 @@
       minuter före avtalad tid. Om bilen skulle vara mer än tio minuter
        försenad: ring beställningscentralen:</p>
     
-<button type="button" class="info-buttons" id="call-button-info"><a href="tel:+460462725260"><img src="images/phone-white.svg" alt=""><span>Telefon: 046-272 52 60</span></a></button>
+<a class="info-buttons" id="call-button-info" href="tel:+460462725260"><img src="images/phone-white.svg" alt=""><span>Telefon: 046-272 52 60</span></a>
     
 <p>Bilen hämtar dig vid din port, eller vid entrén på markplan. Färdtjänsten
      omfattar hela Skåne, om du ska åka utanför Skåne gäller andra regler.</p>
@@ -116,21 +116,23 @@
 <section class="box-texts">
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Allergier</p>
-                <button type="button" id="allergy-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Allergier</h3>
+                <button type="button" id="allergy-open" aria-label="Öppna för att läsa mer" aria-expanded="false">
+                    <img src="images/chevron-down.svg" alt="">
+                </button>
             </div>
             <div class="box-text hidden" id="allergy-answer">
                 <p class="the-text">Ni är fler som reser i samma bil -visa därför hänsyn och bär
                      inte något som kan framkalla en allergisk reaktion hos en medresenär.
                 </p>
-                <button type="button" id="allergy-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="allergy-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Assistanshund och sällskapsdjur</p>
-                <button type="button" id="pets-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Assistanshund och sällskapsdjur</h3>
+                <button type="button" id="pets-open" aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="pets-answer">
                 <p class="the-text">Två sällskapsdjur får medföras. För sällskapsdjur betalas en avgift per resa som motsvarar egenavgiften
@@ -144,93 +146,93 @@
                          samåkning gäller. Assistanshunden ska spännas fast i bilens
                           kombiutrymme.
                 </p>
-                <button type="button" id="pets-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="pets-close" class="faq-close-button hidden" aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Bagage</p>
-                <button type="button" id="luggage-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Bagage</h3>
+                <button type="button" id="luggage-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="luggage-answer">
                 <p class="the-text">Du får lov att ha med dig två handbagage
                       där den ena väger maximalt 15 kg, alternativt bagage där den totala
                        vikten är 20 kg. Detta gäller utöver eventuella hjälpmedel.
                 </p>
-                <button type="button" id="luggage-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="luggage-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Klagomål</p>
-                <button type="button" id="complaints-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Klagomål</h3>
+                <button type="button" id="complaints-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="complaints-answer">
                 <p class="the-text">Om du vill framföra en synpunkt på din resa eller reklamera
                      vänder du dig direkt till trafikföretagets kundtjänst, vardagar klockan 08.00-16.00 <br><br>Telefon: <a href="tel:+460462725266">046-2725266</a>
                 </p>
-                <button type="button" id="complaints-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="complaints-close" class="faq-close-button hidden" aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Kollektivtrafik</p>
-                <button type="button" id="public-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Kollektivtrafik</h3>
+                <button type="button" id="public-open" aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="public-answer">
                 <p class="the-text">Tillståndet att resa med färdtjänst ger dig och en ledsagare rätt att resa kostnadsfritt med Skånetrafikens bussar och tåg. Det är samma reskort som gäller.
                 </p>
-                <button type="button" id="public-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="public-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Ledsagare</p>
-                <button type="button" id="companion-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Ledsagare</h3>
+                <button type="button" id="companion-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="companion-answer">
                 <p class="the-text">Ledsagare är en person som hjälper dig under resan och som åker från och till samma adress som du. Du har rätt att ta med dig ledsagare inom färdtjänsten om det är beslutat i ditt färdtjänsttillstånd.
 Om du har rätt till ledsagare enligt annan lagstiftning innebär det inte att du automatiskt har rätt till ledsagare inom färdtjänsten.
                 </p>
-                <button type="button" id="companion-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="companion-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Medresenär</p>
-                <button type="button" id="fellow-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Medresenär</h3>
+                <button type="button" id="fellow-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="fellow-answer">
                 <p class="the-text">Du får ta med dig två medresenärer, inklusive ledsagare, alternativt tre barn under 19 år, som får följa med mot en fastställd avgift.
                      Dessa måste stiga på och av vid samma adress som du. <br><br>Medresenären betalar samma avgift som du enligt gällande taxa. 
                      Är medresenärer dina barn får du ta med fler än ett barn så länge det finns plats i bilen.
                 </p>
-                <button type="button" id="fellow-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="fellow-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Resevillkor</p>
-                <button type="button" id="terms-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Resevillkor</h3>
+                <button type="button" id="terms-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="terms-answer">
                 <p class="the-text">Resevillkoren för färdtjänst i Lunds kommun har uppdaterats. Läs mer om vad det innebär för dig som reser med färdtjänsten.
                 <br><br><a href="https://lund.se/download/18.3c99667918b37dfa53c3a91/1697615393786/Resevillkor%20f%C3%B6r%20f%C3%A4rdtj%C3%A4nst%20i%20Lunds%20kommun.pdf">Resevillkor</a>
                 </p>
-                <button type="button" id="terms-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="terms-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Resor utanför Skåne</p>
-                <button type="button" id="travel-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Resor utanför Skåne</h3>
+                <button type="button" id="travel-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="travel-answer">
                 <p class="the-text">När du som reser med färdtjänsten reser i en kommun utanför Skåne kan du beställa en vanlig taxi och spara originalkvittot.</p>
@@ -239,14 +241,14 @@ Om du har rätt till ledsagare enligt annan lagstiftning innebär det inte att d
                 <p class="the-text"> Om antalet resor överskrider 12 enkelresor per kalenderår krävs särskilt beslut innan resan påbörjas. <br><br>Kontakta oss så hjälper vi dig vidare.</p><br>
                 <p class="the-text"><a href="https://lund.se/download/18.317c5bc619c98754e883550f/1773834033801/Ans%C3%B6kan%20om%20f%C3%A4rdtj%C3%A4nst%20inom%20kommuner%20utanf%C3%B6r%20Sk%C3%A5ne%202026.pdf">Ansök om ersättning för resa utanför Skåne</a>
                 </p>
-                <button type="button" id="travel-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="travel-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Restidsgaranti</p>
-                <button type="button" id="warranty-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Restidsgaranti</h3>
+                <button type="button" id="warranty-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="warranty-answer">
                 <p class="the-text">Om fordonet är mer än 20 minuter försenat gäller restidsgarantin. Den innebär att egenavgiften för resan stryks.</p>
@@ -255,14 +257,14 @@ Om du har rätt till ledsagare enligt annan lagstiftning innebär det inte att d
                 <p class="the-text">
                 <a href="https://lund.se/download/18.317c5bc619c98754e8835516/1773834296566/Ans%C3%B6kan%20om%20ers%C3%A4ttning%20f%C3%B6r%20f%C3%A4rdtj%C3%A4nstresa%20med%20taxi%202026.pdf">Ansök om ersättning för färdtjänstresa med taxi</a>
                 </p>
-                <button type="button" id="warranty-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="warranty-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Riksfärdtjänst</p>
-                <button type="button" id="country-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Riksfärdtjänst</h3>
+                <button type="button" id="country-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="country-answer">
                 <p class="the-text">
@@ -274,14 +276,14 @@ Om du har rätt till ledsagare enligt annan lagstiftning innebär det inte att d
                         resa.
                 </p>
                 <p class="the-text"><a href="https://lund.se/omsorg-och-stod/fardtjanst-och-riksfardtjanst/riksfardtjanst">Läs mer och ansök här</a></p>
-                <button type="button" id="country-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="country-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 
         <div class="box-to-open">
             <div class="box-header">
-                <p class="the-header">Sjukresor</p>
-                <button type="button" id="sick-open"><img src="images/chevron-down.svg" alt="" aria-label="Öppna för att läsa mer"></button>
+                <h3 class="the-header">Sjukresor</h3>
+                <button type="button" id="sick-open"  aria-label="Öppna för att läsa mer" aria-expanded="false"><img src="images/chevron-down.svg" alt=""></button>
             </div>
             <div class="box-text hidden" id="sick-answer">
                 <p class="the-text">
@@ -289,14 +291,14 @@ Om du har rätt till ledsagare enligt annan lagstiftning innebär det inte att d
                     </p>
                 <p class="the-text">Skånetrafiken ansvarar för sjukresor i Skåne. Kontakta dem för mer information</p>
                 <p class="the-text"><a href="https://www.skanetrafiken.se/serviceresor/sjukresor/">Så fungerar sjukresor</a></p>
-                <button type="button" id="sick-close" class="faq-close-button hidden"><img src="images/chevron-up.svg" alt="" aria-label="Stäng"></button>
+                <button type="button" id="sick-close" class="faq-close-button hidden"  aria-label="Stäng" aria-expanded="false"><img src="images/chevron-up.svg" alt=""></button>
             </div> 
         </div>
 </section>
 </div>
 
 <div class="help-containment">
-    <a href="faq".html" class="help-button">Hjälp</a>
+    <a href="faq.html" class="help-button">Hjälp</a>
 </div>
 
 </main>
