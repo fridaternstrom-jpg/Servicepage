@@ -10,13 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-    <title>We-go Vanliga frågor</title>
+    <title>Vanliga frågor</title>
 </head>
 
 <body>
 <header>
     <div id="logo-box">
-        <a href="index.html">
+        <a href="start.html">
         <img id="top-logo" alt="Till startsidan" src="images/logo.svg">
         </a>
     <p>Färdtjänst för Lunds kommun</p>
@@ -37,7 +37,7 @@
         <ul class="nav-choices">
             <li class="nav-li">
                 <div class="li-header">
-                    <a href="index.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
+                    <a href="start.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
                     <button type="button" id="start-menu-arrow" class="menu-arrow" aria-label="Fler val" aria-expanded="false"><img src="images/chevron-down.svg" alt="">
                     </button>
                     <button type="button" id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
@@ -71,7 +71,7 @@
 </header>
  <!-- Brödsmulor -->
     <ol class="breadcrumbs">
-        <li class="link-to"><a href="index.html">Start ></a></li>
+        <li class="link-to"><a href="start.html">Start ></a></li>
         <li class="you-are-here">Vanliga frågor</li>
     </ol>
 
@@ -181,11 +181,13 @@
     <label for="my-question">Skriv din fråga här</label>
     <textarea id="my-question" name="my-question"></textarea>
     <label for="my-email">Din e-postadress</label>
-    <input type="email" id="my-email" name="my-email">
+    <input type="email" id="my-email" name="my-email" autocomplete="email">
     <button type="submit" id="contact-button">Skicka</button>
             <div class="my-answer hidden" tabindex="-1">
+                <img src="images/error-red.svg" id="form-error-icon" class="hidden" alt="">
                 <ul id="form-errors"></ul>
-                <p id="form-answer">Tack för att du hör av dig till oss! Vi svarar på din fråga så snart vi kan</p>
+                <img src="images/check-green.svg" id="check-sent" class="hidden">
+                <p id="form-answer">Din fråga är skickad!<br>Vi återkommer till dig så snart vi kan</p>
             </div>
         </form>
     </div>
@@ -202,8 +204,8 @@
         <!-- lila sektion i footern -->
         <div class="footer-top">
             <p class="footer-p">Färdtjänst för Lunds kommun</p>
-            <a href="index.html" aria-label="Till startsidan">
-            <img src="images/logo.svg" alt="Hem" id="footer-logo">
+            <a href="start.html">
+            <img src="images/logo.svg" alt="Till startsidan" id="footer-logo">
             </a>
         </div>
 

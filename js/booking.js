@@ -182,6 +182,7 @@ typeOfTripArrow.addEventListener("click", function (event) {
     }
     typeOfTripArrow.classList.add("hidden");
     typeOfTripArrowHide.classList.remove("hidden");
+    typeOfTripArrowHide.setAttribute("aria-expanded","true");
 });
 
 function validateRecurring() {
@@ -267,7 +268,8 @@ typeOfTripArrowHide.addEventListener("click", function () {
             singleTrip.classList.add("before");
             reverseChoice([typeOfTripArrow], [typeOfTripArrowHide, ChoicesForRecurrentTrips])
         }
-    }
+    } 
+    typeOfTripArrow.setAttribute("aria-expanded","false");
 });
 
 
@@ -463,6 +465,7 @@ openNeeds.addEventListener("click", function (event) {
 
     reverseChoice([specialCar, extraHelp, closeNeeds, wheelChair],
         [openNeeds]);
+    closeNeeds.setAttribute("aria-expanded", "true");
 });
 
 closeNeeds.addEventListener("click", function () {
@@ -480,6 +483,7 @@ closeNeeds.addEventListener("click", function () {
     noNeeds.classList.remove("alternatives");
     noNeeds.classList.add("before");
     openNeeds.classList.remove("hidden");
+    openNeeds.setAttribute("aria-expanded", "false");
 });
 
 noNeeds.addEventListener("click", function () {
@@ -561,7 +565,8 @@ seatsArrowOpen.addEventListener("click", function (event) {
         oneSeat.classList.remove("alternatives");
         oneSeat.classList.remove("before");
     }
-    reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen])
+    reverseChoice([twoSeats, threeSeats, seatsArrowClose], [seatsArrowOpen]);
+    seatsArrowClose.setAttribute("aria-expanded", "true");
 });
 
 seatsArrowClose.addEventListener("click", function () {
@@ -576,6 +581,7 @@ seatsArrowClose.addEventListener("click", function () {
     oneSeat.classList.remove("alternatives");
     oneSeat.classList.add("before");
     reverseChoice([oneSeatCheck, seatsArrowOpen], [twoSeats, threeSeats, seatsArrowClose]);
+    seatsArrowOpen.setAttribute("aria-expanded", "false");
 });
 
 oneSeat.addEventListener("click", function () {
@@ -617,15 +623,7 @@ const assistancePetsCheck = document.querySelector("#check-assistance-present");
 const petsOpen = document.querySelector("#pets-arrow-down");
 const petsClose = document.querySelector("#pets-arrow-up");
 const petsText = document.querySelector("#pets-text");
-/* function reverseChoice(activate, elementsToHide) {
-    activate.forEach(function (hiddenElement) {
-        hiddenElement.classList.remove("hidden");
-    });
 
-    elementsToHide.forEach(function (seenElement) {
-        seenElement.classList.add("hidden");
-    });
-} */
 petsOpen.addEventListener("click", function (event) {
     event.stopPropagation();
     if (petsPresent.classList.contains("active") ||
@@ -640,6 +638,7 @@ petsOpen.addEventListener("click", function (event) {
         noPets.classList.remove("alternatives");
     }
     reverseChoice([petsPresent, assistancePetsPresent, petsClose], [petsOpen]);
+    petsClose.setAttribute("aria-expanded", "true");
 });
 
 petsClose.addEventListener("click", function () {
@@ -652,6 +651,7 @@ petsClose.addEventListener("click", function () {
     noPets.classList.remove("alternatives");
     noPets.classList.add        ("before");
     reverseChoice([petsOpen], [petsClose, petsPresent, assistancePetsPresent]);
+    petsOpen.setAttribute("aria-expanded", "false");
 });
 
 noPets.addEventListener("click", function () {

@@ -171,6 +171,9 @@ const myQuestion = document.querySelector("#my-question");
 const myEmail = document.querySelector("#my-email");
 const myAnswer = document.querySelector(".my-answer");
 const formErrors = document.querySelector("#form-errors");
+const questionForm = document.querySelector("#question-form");
+const errorIcon = document.querySelector("#form-error-icon");
+const sentIcon = document.querySelector("#check-sent");
 
 function validateForm() {
     
@@ -201,6 +204,9 @@ function validateForm() {
         });
         myAnswer.classList.remove("hidden");
         formErrors.classList.remove("hidden");
+        myAnswer.style.border = "2px solid red";
+        errorIcon.classList.remove("hidden");
+
         myAnswer.focus();
         return false;
     }
@@ -213,12 +219,18 @@ contactButton.addEventListener("click", function(event){
     event.preventDefault();
     formErrors.classList.add("hidden");
     formAnswer.classList.add("hidden");
+    sentIcon.classList.add("hidden");
+    errorIcon.classList.add("hidden");
     myAnswer.classList.add("hidden");
+    myAnswer.style.border = "2px solid black"
 
     if(validateForm() === true){
         myAnswer.classList.remove("hidden");
         formAnswer.classList.remove("hidden");
+        sentIcon.classList.remove("hidden");
         myAnswer.focus();
+
+        questionForm.reset();
     }
 });
 

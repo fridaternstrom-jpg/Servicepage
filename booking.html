@@ -11,13 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap"
         rel="stylesheet">
-    <title>We-go Boka resa</title>
+    <title>Boka resa</title>
 </head>
 
 <body>
     <header>
     <div id="logo-box">
-        <a href="index.html">
+        <a href="start.html">
         <img id="top-logo" alt="Till startsidan" src="images/logo.svg">
         </a>
     <p>Färdtjänst för Lunds kommun</p>
@@ -38,7 +38,7 @@
         <ul class="nav-choices">
             <li class="nav-li">
                 <div class="li-header">
-                    <a href="index.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
+                    <a href="start.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
                     <button type="button" id="start-menu-arrow" class="menu-arrow" aria-label="Fler val" aria-expanded="false"><img src="images/chevron-down.svg" alt="">
                     </button>
                     <button type="button" id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
@@ -72,7 +72,7 @@
 </header>
     <!-- Brödsmulor -->
     <ol class="breadcrumbs">
-        <li class="link-to"><a href="index.html">Start ></a></li>
+        <li class="link-to"><a href="start.html">Start ></a></li>
         <li class="you-are-here">Boka resa</li>
     </ol>
 
@@ -127,7 +127,7 @@
                             </div>
                         </button>
 
-                            <button id="trip-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                            <button id="trip-arrow-down" class="choice-arrow" aria-expanded="false" type="button" aria-label="Öppna val">
                                 <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
@@ -233,7 +233,7 @@
                         </div>
 
                         <div class="fieldset-icon">
-                            <button id="trip-arrow-up" class="choice-arrow hidden" type="button">
+                            <button id="trip-arrow-up" class="choice-arrow hidden" type="button" aria-expanded="false">
                                 <img src="images/chevron-up.svg" alt="Stäng val">
                             </button>
 
@@ -294,7 +294,7 @@
                             </div>
                         </button>
 
-                            <button id="needs-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                            <button id="needs-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val" aria-expanded="false">
                                 <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
@@ -321,7 +321,7 @@
                         </button>
 
                         <div class="fieldset-icon">
-                            <button id="needs-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val">
+                            <button id="needs-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val" aria-expanded="false">
                                 <img src="images/chevron-up.svg" alt="">
                             </button>
                         </div>
@@ -342,7 +342,7 @@
                             </div>
                         </button>
 
-                            <button id="seats-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                            <button id="seats-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val" aria-expanded="false">
                                 <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
@@ -362,7 +362,7 @@
                         </button>
 
                         <div class="fieldset-icon">
-                            <button id="seats-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val">
+                            <button id="seats-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val" aria-expanded="false">
                                 <img src="images/chevron-up.svg" alt="">
                             </button>
                         </div>
@@ -382,7 +382,7 @@
                             </div>
                         </button>
 
-                            <button id="pets-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val">
+                            <button id="pets-arrow-down" class="choice-arrow" type="button" aria-label="Öppna val" aria-expanded="false">
                                 <img src="images/chevron-down.svg" alt="">
                             </button>
                         </div>
@@ -402,7 +402,7 @@
                         </button>
 
                         <div class="fieldset-icon">
-                            <button id="pets-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val">
+                            <button id="pets-arrow-up" class="choice-arrow hidden" type="button" aria-label="Stäng val" aria-expanded="false">
                                 <img src="images/chevron-up.svg" alt="">
                             </button>
                         </div>
@@ -452,8 +452,8 @@
         <!-- lila sektion i footern -->
         <div class="footer-top">
             <p class="footer-p">Färdtjänst för Lunds kommun</p>
-            <a href="index.html" aria-label="Till startsidan">
-            <img src="images/logo.svg" alt="Hem" id="footer-logo">
+            <a href="start.html">
+            <img src="images/logo.svg" alt="Till startsidan" id="footer-logo">
             </a>
         </div>
 

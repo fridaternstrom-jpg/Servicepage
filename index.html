@@ -10,103 +10,70 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-    <title>We-go Startmeny</title>
+    <title>Logga in på We-go</title>
 </head>
-
 <body>
 <header>
-    <div id="logo-box">
-        <a href="index.html">
+<div id="logo-box">
+        <a href="start.html">
         <img id="top-logo" alt="Till startsidan" src="images/logo.svg">
         </a>
     <p>Färdtjänst för Lunds kommun</p>
     </div>
-<div id="nav-container">
-    <div id="nav-box">
-        <button type="button" id="hamburger-menu" aria-expanded="false">
-                <span>Meny</span>
-                <img src="images/burgerbars.svg" alt="">
-        </button>
-    <button type="button" class="close-menu">
-        <span>Stäng</span>
-        <img src="images/xmark.svg" alt="">
-    </button>
-    </div>
-    
-    <nav class="menu">
-        <ul class="nav-choices">
-            <li class="nav-li">
-                <div class="li-header">
-                    <a href="index.html" class="li-with-arrow"> <img class="menu-icons" alt="" src="images/bus.svg"><span>Startmeny</span> </a>
-                    <button type="button" id="start-menu-arrow" class="menu-arrow" aria-label="Fler val" aria-expanded="false"><img src="images/chevron-down.svg" alt="">
-                    </button>
-                    <button type="button" id="start-menu-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
-                    </button>
-                </div>
-                <ul class="start-submenu">
-                    <li class="sub-li"><a href="booking.html" class="li-sub"><span>Boka resa</span></a></li>
-                    <li class="sub-li"><a href="booked.html" class="li-sub"><span>Se bokade resor</span></a></li>
-                    <li class="sub-li"><a href="booked.html" class="li-sub"><span>Avboka resa</span></a></li>
-                </ul>
-            </li>
-            <li class="nav-li li-wo-arrow">
-                <a href="myprofile.html" class="li-header"><img class="menu-icons" alt="" src="images/user-black.svg"><span>Min profil</span></a>
-            </li>
-            <li class="nav-li last-li">
-                <div class="li-header">
-                    <a href="info.html" class="li-with-arrow" id="moreinfo"> <img class="menu-icons" alt="" src="images/book.svg"><span>Information om färdtjänst</span></a>
-                    <button type="button" id="info-arrow" class="menu-arrow" aria-label="Fler val" aria-expanded="false"><img src="images/chevron-down.svg" alt="">
-                    </button>
-                    <button type="button" id="info-close-arrow" class="menu-arrow" aria-label="Stäng val"><img src="images/chevron-up.svg" alt="">
-                    </button>
-                </div>
-                <ul class="info-submenu">
-                    <li class="sub-li"><a href="faq.html" class="li-sub"><span>Vanliga frågor</span></a></li>
-                    <li class="sub-li last-li"><a href="bookbyphone.html" class="li-sub"><span>Boka via telefon</span></a></li>
-                </ul>
-            </li>
-        </ul>
-    </nav>
-</div>
 </header>
 
-
 <main>
-<div id="menu-containment">
-<h1>Menyval</h1>
-<a href="booking.html" class="big-button">
-    <img src="images/bus.svg">
-    <span>Boka resa</span>
-</a>
-<a href="booked.html" class="big-button">
-    <img src="images/calendar.svg">
-    <span>Se bokade resor</span>
-</a>
-<a href="booked" class="big-button">
-    <img src="images/xmark.svg">
-    <span>Avboka</span>
-</a>
-</div>
+    <div id="form-content">
+        <form class="log-in-form">
+            <fieldset>
+                <legend>
+                    <h1 id="log-in">Logga in för att kunna boka färdtjänst</h1>
+                </legend>
+                <div id="form-inputs">
+                <label for="customer-nr">Kundnummer:</label>
+                <input type="text" inputmode="numeric" id="customer-nr" name="customer-nr" maxlength="6">
+                <p class="form-info">6 siffror</p>
+                <label for="PIN">PIN-kod:</label>
+                <input type="password"  inputmode="numeric" id="PIN" name="PIN" maxlength="4">
+                <p class="form-info">4 siffror</p>
+                <div class="log-in-error hidden" tabindex="-1">
+                    <img src="images/error-red.svg"  alt="">
+                    <p>Inloggningen misslyckades!</p>
+                    <ul id="no-log-in"> 
+                    </ul>
+                </div>
+                <button type="button" id="log-in-button">Logga in</button>
+            </div>
+            </fieldset>
+        </form>
+    </div>
+    <section class="info-text">
+        <div class="gray-line-section">
+            <div class="info-text-container">
+        <h2 class="info-header">Information om färdtjänst</h2>
+        <a href="info.html">Du kan läsa mer om hur färdtjänst i Lunds kommun fungerar här</a>
+            </div>
+        </div>
+        <div class="gray-line-section" id="gray-bottom">
+            <div class="info-text-container">
+                <h2 class="info-header" id="header-bottom">Ansök om färdtjänst</h2>
+                <a href="signup.html">Vem kan få färdtjänst och hur ansöker jag?</a>
+            </div>
+        </div>
+</section>
 
-<div id="profile-button-containment">
-    <a href="myprofile.html" class="purple-button">
-        <img src="images/userwhite.svg">
-        <span>Min profil</span>
-    </a>
-</div>
-    
+
 <div class="help-containment">
     <a href="faq.html" class="help-button">Hjälp</a>
 </div>
 </main>
-
 <footer>
 
         <!-- lila sektion i footern -->
         <div class="footer-top">
             <p class="footer-p">Färdtjänst för Lunds kommun</p>
-            <a href="index.html" aria-label="Till startsidan">
-            <img src="images/logo.svg" alt="Hem" id="footer-logo">
+            <a href="start.html" aria-label="Till startsidan">
+            <img src="images/logo.svg" id="footer-logo">
             </a>
         </div>
 

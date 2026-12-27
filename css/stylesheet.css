@@ -82,6 +82,29 @@ fieldset {
     margin-right: 10px;
 }
 
+.log-in-error {
+    border: red solid 2px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.log-in-error img {
+    width: 3rem;
+}
+
+.log-in-error p {
+    font-size: 1.3rem;
+    margin:0;
+}
+
+#no-log-in li {
+    font-size: 1.2rem;
+}
+
+
 #log-in-button {
     margin-top: 30px;
     background-color: var(--primary-color);
@@ -1570,8 +1593,15 @@ margin: 10px 0 0;
     align-items: center;
 }
 
-#question-form label {
+label[for="my-question"] {
     font-size: 1.2rem;
+}
+
+label[for="my-email"]{
+    font-size: 1.2rem;
+    align-self: start;
+    margin-top: 20px;
+    margin-left: 66px;
 }
 
 #my-question {
@@ -1600,7 +1630,22 @@ margin: 10px 0 0;
     padding: 5px;
 }
 
-.my-answer
+.my-answer {
+    border: solid black 2px;
+    padding: 20px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.my-answer img{
+    width: 3rem;
+    align-self: center;
+}
+
+#form-answer {
+    margin-top: 20px;
+}
 
 /* Info.html */
 #call-button-info {
@@ -1812,6 +1857,26 @@ header p {
 /* Info-sidan */
 .box-to-open {
     width: 450px;
+}
+
+/* FAQ-sidan */
+
+#question-form {
+    width: 100%;
+}
+
+#my-question {
+    width: 100%;
+}
+
+#my-email {
+    font-size: 1.4rem;
+    align-self: start;
+    margin-bottom: 30px;
+}
+
+label[for="my-email"] {
+    margin-left: 0;
 }
 
 
